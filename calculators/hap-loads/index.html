@@ -2312,9 +2312,9 @@ body .form-card .fld label{ white-space: nowrap; text-align: center; }
 html[dir="ltr"] body .form-card .fld label{ text-align: center; }
 
 /* fixed physical layout in both languages: back + undo/redo at left; language, theme, guide at right */
-.corner-cluster{ left:auto !important; right:18px !important; inset-inline-start:auto !important; }
+.corner-cluster{ left:auto !important; right:18px !important; }
 html[dir="ltr"] .corner-cluster{ flex-direction:row-reverse !important; }
-.guide-btn{ left:auto !important; right:18px !important; inset-inline-start:auto !important; }
+.guide-btn{ left:auto !important; right:18px !important; }
 html[dir="ltr"] .back-btn, html[dir="rtl"] .back-btn{ left:var(--corner-x) !important; right:auto !important; direction:ltr; }
 html[dir="ltr"] .hist-undo, html[dir="rtl"] .hist-undo{ left:var(--corner-x) !important; right:auto !important; }
 html[dir="ltr"] .hist-redo, html[dir="rtl"] .hist-redo{ left:calc(var(--corner-x) + 48px) !important; right:auto !important; }
