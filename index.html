@@ -1218,7 +1218,49 @@
       scroll-behavior:auto !important;
     }
   }
-  </style>
+  
+  /* ---------- TABS (Contact | CV | Tools) ---------- */
+  .main-tabs{
+    display:flex;
+    gap:2px;
+    padding:2px;
+    margin:0 0 16px;
+    background:var(--fill);
+    border-radius:10px;
+  }
+  .main-tab{
+    flex:1;
+    appearance:none;
+    -webkit-appearance:none;
+    border:none;
+    background:none;
+    color:var(--text);
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    padding:7px 6px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:background .2s ease, box-shadow .2s ease;
+  }
+  .main-tab.active{
+    background:var(--card);
+    box-shadow:0 1px 4px rgba(0,0,0,.18);
+  }
+  .main-tab:focus-visible{ box-shadow:var(--ring); outline:none; }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+  .row-label .row-sub{
+    display:block;
+    margin:0;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.3;
+    color:var(--secondary);
+    white-space:normal;
+  }
+  .row-icon svg.fa-ico, .row-icon > svg{ flex-shrink:0; }
+</style>
 </head>
 <body>
   <!-- ================= INLINE SVG SPRITE (no icon fonts, no network) ================= -->
@@ -1344,6 +1386,12 @@
       </symbol>
 
       <!-- brand + solid glyphs -->
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>
+      </symbol>
+      <symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M2.5 13v2M21.5 13v2"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/>
+      </symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12.04 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.75-1.4A9.5 9.5 0 1 0 12.04 2.5zm0 1.9a7.6 7.6 0 1 1-3.9 14.1l-.35-.2-2.6.75.7-2.53-.21-.36a7.6 7.6 0 0 1 6.36-11.76z"/>
         <path fill="currentColor" d="M9.2 7.4c-.2 0-.5.06-.73.33-.24.27-.9.9-.9 2.2 0 1.3.94 2.53 1.07 2.71.13.18 1.83 2.95 4.48 4.02 2.2.88 2.65.7 3.12.66.47-.05 1.55-.63 1.77-1.25.22-.62.22-1.14.15-1.25-.06-.11-.24-.18-.5-.31-.26-.13-1.55-.77-1.79-.86-.24-.09-.41-.13-.59.13-.17.27-.68.87-.83 1.05-.15.18-.31.2-.57.07-.26-.13-1.1-.41-2.1-1.3-.78-.7-1.3-1.55-1.45-1.82-.15-.27-.02-.42.11-.55.12-.12.29-.33.43-.5.14-.16.19-.28.28-.46.09-.18.05-.34-.02-.47-.06-.13-.58-1.42-.8-1.94-.2-.51-.41-.44-.57-.45z"/>
@@ -1395,6 +1443,15 @@
       </div>
     </div>
 
+    <!-- ================= TABS ================= -->
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab active" id="tabBtnContact" type="button" role="tab" aria-selected="true" data-tab="contact" data-i18n="tabContact">Contact</button>
+      <button class="main-tab" id="tabBtnCv" type="button" role="tab" aria-selected="false" data-tab="cv" data-i18n="tabCv">CV</button>
+      <button class="main-tab" id="tabBtnTools" type="button" role="tab" aria-selected="false" data-tab="tools" data-i18n="tabTools">Tools</button>
+    </div>
+
+    <!-- ===== TAB: Contact ===== -->
+    <div class="tab-panel active" id="tabContact" role="tabpanel">
     <!-- ================= QUICK ACTIONS ================= -->
     <div class="quick-actions">
       <button class="quick-action" id="copyNumberBtn" type="button">
@@ -1415,8 +1472,17 @@
       </button>
     </div>
 
-    <!-- ================= CONTACT / LINKS (inset list) ================= -->
     <div class="card">
+      <button class="row" id="projectsBtn" type="button">
+        <span class="row-icon" style="--tile:#30b0c7"><svg aria-hidden="true"><use href="#i-projects"/></svg></span>
+        <span class="row-label" data-i18n="projects">Projects</span>
+        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <button class="row" id="certificatesBtn" type="button">
+        <span class="row-icon" style="--tile:#5856d6"><svg aria-hidden="true"><use href="#i-cert"/></svg></span>
+        <span class="row-label"><span data-i18n="certifications">Certifications</span> <small id="certCount"></small></span>
+        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
       <a class="row" href="https://wa.me/201094517814" target="_blank" rel="noopener">
         <span class="row-icon" style="--tile:#25d366"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
         <span class="row-label" data-i18n="whatsapp">WhatsApp</span>
@@ -1457,23 +1523,11 @@
         <span class="row-label" data-i18n="website">Website</span>
         <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>
-      <button class="row" id="certificatesBtn" type="button">
-        <span class="row-icon" style="--tile:#5856d6"><svg aria-hidden="true"><use href="#i-cert"/></svg></span>
-        <span class="row-label"><span data-i18n="certifications">Certifications</span> <small id="certCount"></small></span>
-        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-      </button>
-      <button class="row" id="projectsBtn" type="button">
-        <span class="row-icon" style="--tile:#30b0c7"><svg aria-hidden="true"><use href="#i-projects"/></svg></span>
-        <span class="row-label" data-i18n="projects">Projects</span>
-        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-      </button>
-      <button class="row" id="calcBtn" type="button">
-        <span class="row-icon" style="--tile:#ff2d55"><svg aria-hidden="true"><use href="#i-calc"/></svg></span>
-        <span class="row-label"><span data-i18n="calculations">Calculations</span> <small id="calcCount"></small></span>
-        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-      </button>
+    </div>
     </div>
 
+    <!-- ===== TAB: CV ===== -->
+    <div class="tab-panel" id="tabCv" role="tabpanel">
     <!-- ================= CV ================= -->
     <div class="group-title" data-i18n="cvTitle">Curriculum Vitae</div>
     <div class="cv-actions">
@@ -1487,6 +1541,24 @@
 
     <div class="cv-viewer" id="cvViewer">
       <iframe id="cvFrame" src="" title="CV Preview"></iframe>
+    </div>
+
+    </div>
+
+    <!-- ===== TAB: Tools (engineering tools only) ===== -->
+    <div class="tab-panel" id="tabTools" role="tabpanel">
+      <div class="group-title"><span data-i18n="toolsTitle">Engineering Tools</span> <span id="toolsCount"></span></div>
+      <div class="card" id="toolsList"></div>
+      <div id="toolsEmpty" data-i18n="noCalcs" style="display:none; text-align:center; color:var(--secondary); font-size:13px; font-weight:600;">No tools yet</div>
+    </div>
+
+    <!-- الزرار القديم للحسابات: مخفي، محتفظ بيه علشان كود الـ overlay القديم يفضل شغال -->
+    <div hidden>
+      <button class="row" id="calcBtn" type="button">
+        <span class="row-icon" style="--tile:#ff2d55"><svg aria-hidden="true"><use href="#i-calc"/></svg></span>
+        <span class="row-label"><span data-i18n="calculations">Calculations</span> <small id="calcCount"></small></span>
+        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
     </div>
 
     <footer data-i18n="footer">Mechanical Power Engineering</footer>
@@ -1659,6 +1731,10 @@
         close: 'Close',
         qrSite: 'Website',
         qrContact: 'Contact',
+        tabContact: 'Contact',
+        tabCv: 'CV',
+        tabTools: 'Tools',
+        toolsTitle: 'Engineering Tools',
         toastCopied: 'Number copied',
         toastCopyFail: "Couldn't copy the number",
         toastSaved: 'Contact saved',
@@ -1726,6 +1802,10 @@
         close: 'إغلاق',
         qrSite: 'الموقع',
         qrContact: 'جهة الاتصال',
+        tabContact: 'تواصل',
+        tabCv: 'السيرة الذاتية',
+        tabTools: 'الأدوات',
+        toolsTitle: 'الأدوات الهندسية',
         toastCopied: 'تم نسخ الرقم',
         toastCopyFail: 'تعذر نسخ الرقم',
         toastSaved: 'تم حفظ جهة الاتصال',
@@ -1820,7 +1900,7 @@
       'calculator': 'calc', 'eye': 'eye', 'eye-slash': 'eye-off', 'file-download': 'download',
       'arrow-right': 'arrow-right', 'xmark': 'close', 'chevron-right': 'chevron', 'cube': 'cube',
       'fan': 'fan', 'briefcase': 'briefcase', 'folder': 'folder', 'play': 'play', 'gear': 'gear',
-      'drafting-compass': 'compass', 'droplet': 'droplet', 'file-pdf': 'file', 'file': 'file'
+      'right-left': 'swap', 'robot': 'robot', 'drafting-compass': 'compass', 'droplet': 'droplet', 'file-pdf': 'file', 'file': 'file'
     };
     function svgIcon(id, cls){
       return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true" focusable="false"><use href="#i-' + id + '"/></svg>';
@@ -2310,8 +2390,31 @@
       return url + (url.indexOf('?') === -1 ? '?' : '&') + 'lang=' + lang;
     }
 
+    function renderToolsTab(){
+      const list = document.getElementById('toolsList');
+      const cnt = document.getElementById('toolsCount');
+      const empty = document.getElementById('toolsEmpty');
+      if (!list) return;
+      cnt.textContent = calcData.length ? '(' + calcData.length + ')' : '';
+      empty.style.display = calcData.length ? 'none' : 'block';
+      list.style.display = calcData.length ? '' : 'none';
+      list.innerHTML = calcData.map((c) => {
+        const title = itemTitle(c, c.url);
+        const sub = c['subtitle_' + lang] || c.subtitle || '';
+        const color = c.color || '#8E8E93';
+        const icon = c.icon || 'fa-calculator';
+        return `
+      <a class="row" href="${escapeHtml(calcHref(c.url))}">
+        <span class="row-icon" style="--tile:${escapeHtml(color)}">${faIcon(icon)}</span>
+        <span class="row-label">${escapeHtml(title)}${sub ? `<span class="row-sub">${escapeHtml(sub)}</span>` : ''}</span>
+        <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </a>`;
+      }).join('');
+    }
+
     function renderCalcs(){
       calcCountEl.textContent = calcData.length ? '(' + calcData.length + ')' : '';
+      renderToolsTab();
       if (!calcData.length) {
         calcGrid.innerHTML = '';
         calcGrid.style.display = 'none';
@@ -2348,7 +2451,7 @@
     // الرابط: #calculations (الرجوع من صفحة حاسبة بيفتح القسم تلقائيًا)
     function syncCalcFromHash(){
       if ((window.location.hash || '').toLowerCase() === '#calculations') {
-        openCalcOverlay();
+        setMainTab('tools');
       } else if (calcOverlay.classList.contains('open')) {
         closeCalcOverlay(false);
       }
@@ -2967,6 +3070,20 @@
     const langLabel = document.getElementById('langLabel');
     const metaDescEl = document.querySelector('meta[name="description"]');
 
+    function setMainTab(name){
+      document.querySelectorAll('.main-tab').forEach((b) => {
+        const on = b.getAttribute('data-tab') === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === 'tab' + name.charAt(0).toUpperCase() + name.slice(1));
+      });
+    }
+    document.querySelectorAll('.main-tab').forEach((b) => {
+      b.addEventListener('click', () => setMainTab(b.getAttribute('data-tab')));
+    });
+
     function applyLang(){
       root.lang = lang;
       root.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -2995,6 +3112,7 @@
       }
       if (projectsOverlay.classList.contains('open')) refreshProjectsView();
       if (calcOverlay.classList.contains('open')) renderCalcs();
+      renderToolsTab();
     }
 
     langToggle.addEventListener('click', () => {
