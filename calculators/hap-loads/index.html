@@ -2322,5 +2322,582 @@ html[dir="rtl"] .back-btn .chev-icon, html[dir="rtl"] .top-nav .chev-icon{ trans
 html[dir="ltr"] .entry-fab{ left:20px !important; right:auto !important; }
 html[dir="ltr"] .top-fab{ right:18px !important; left:auto !important; }
 </style>
+<!-- import Type picker: shown right after an import file is chosen (PDF / Word), before the existing import steps. Additive only. -->
+<style id="import-type-picker-css">
+.itp-chips{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px; }
+.itp-chip{ min-width:0; min-height:78px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:12px 4px; border-radius:14px; background:var(--fill); color:var(--text); font-family:inherit; font-size:15px; font-weight:800; border:2.5px solid transparent; box-sizing:border-box; cursor:pointer; text-align:center; }
+.itp-chip span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.itp-chip small{ font-size:10.5px; font-weight:500; color:var(--secondary); line-height:1.3; }
+.itp-chip.sel{ background:var(--sel-wash); border-color:var(--blue); color:var(--blue); }
+.itp-chip.sel small{ color:var(--blue); }
+.itp-chip.add{ color:var(--blue); border:2.5px dashed rgba(0,122,255,.45); background:transparent; }
+.itp-chip.add.sel{ border-style:solid; background:var(--sel-wash); }
+.itp-chip.add .pl{ font-size:22px; line-height:1; }
+.itp-chip{ position:relative; }
+.itp-x{ position:absolute; top:-7px; inset-inline-start:-7px; width:22px; height:22px; border-radius:50%; background:var(--red); color:#fff; font-size:15px; font-weight:700; line-height:1; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,.3); cursor:pointer; }
+.itp-del{ margin-top:12px; padding:10px 12px; border-radius:12px; background:rgba(255,59,48,.08); font-size:13px; line-height:1.7; color:var(--text); }
+.itp-del .mrow{ margin-top:8px; }
+.itp-del .b-red{ background:var(--red); color:#fff; }
+.itp-q{ font-size:15px; font-weight:700; margin:0 0 2px; color:var(--text); padding-inline-end:36px; }
+.itp-add{ display:none; margin-top:12px; }
+.itp-add.on{ display:block; }
+/* version label stays in the DOM (cache / update logic) but is not shown */
+#swv{ display:none !important; }
+</style>
+<script id="import-type-picker">
+(function(){
+  var KEY='hap-custom-types';
+  var PRESETS=[['AHU','Air Handling Unit'],['FCU','Fan Coil Unit'],['DCU','Duct Concealed Unit'],['HWS','High Wall Split']];
+  var T={
+    ar:{q:'إيه نوع النظام اللي انت شغال بيه؟',sub:'ده الـ Type اللي هيتطبق على الصفوف اللي هتستوردها دلوقتي بس، والصفوف الموجودة في الجدول مش هتتغير.',def:'افتراضي',add:'إضافة',ok:'متابعة',cancel:'إلغاء',ph:'اكتب اسم النوع',delq:function(n){return 'شيل النوع «'+n+'»؟ الصفوف اللي اتستوردت بيه قبل كده هتفضل زي ما هي.';},del:'شيل',rm:'شيل النوع'},
+    en:{q:'What type of system are you working with?',sub:'This Type will apply only to the rows you import now. Existing rows in the table will not change.',def:'Default',add:'Add',ok:'Continue',cancel:'Cancel',ph:'Type name',delq:function(n){return 'Remove the type "'+n+'"? Rows already imported with it stay as they are.';},del:'Remove',rm:'Remove type'}
+  };
+  window.__hapImpType=null;
+  var gateOpen=false, pendingInput=null;
+  function lang(){ return document.documentElement.getAttribute('lang')==='en'?'en':'ar'; }
+  function loadCustom(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&x;}):[]; }catch(e){ return []; } }
+  function saveCustom(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  // override the type of freshly parsed rows only (existing sheet rows are never touched)
+  if(window.HAP_PARSE && typeof HAP_PARSE.parseDocument==='function'){
+    var origParse=HAP_PARSE.parseDocument;
+    HAP_PARSE.parseDocument=function(){
+      var res=origParse.apply(this,arguments), t=window.__hapImpType;
+      if(t&&res){ (res.rows||[]).forEach(function(r){ r.type=t; }); (res.systems||[]).forEach(function(s){ s.type=t; }); }
+      return res;
+    };
+  }
+  if(typeof window.wordTableGroups==='function'){
+    var origGroups=window.wordTableGroups;
+    window.wordTableGroups=function(){
+      var res=origGroups.apply(this,arguments), t=window.__hapImpType;
+      if(t&&res){ res.forEach(function(g){ (g.entries||[]).forEach(function(e){ e.type=t; }); }); }
+      return res;
+    };
+  }
+
+  function close(){ var b=document.getElementById('itpBack'); if(b) b.remove(); gateOpen=false; }
+  function abort(){ var inp=pendingInput; pendingInput=null; close(); if(inp){ try{ inp.value=''; }catch(e){} } }
+  function proceed(type){
+    var inp=pendingInput; pendingInput=null; close();
+    window.__hapImpType=type||null;
+    if(!inp) return;
+    inp.__itpPass=true;
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+
+  function openPicker(inp){
+    if(gateOpen) return;
+    gateOpen=true; pendingInput=inp;
+    var L=T[lang()], custom=loadCustom(), sel='__default', adding=false, delName=null;
+    var back=document.createElement('div'); back.className='mback open'; back.id='itpBack'; var DIR=lang()==='en'?'ltr':'rtl';
+    function render(){
+      var h='<div class="msheet" role="dialog" aria-modal="true" dir="'+DIR+'" lang="'+lang()+'" style="text-align:start">'+
+        '<button class="mx" type="button" id="itpX" aria-label="'+esc(L.cancel)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+        '<div class="mtitle">Type</div><p class="itp-q">'+esc(L.q)+'</p><div class="msub">'+esc(L.sub)+'</div>'+
+        '<div class="itp-chips">'+
+        '<button type="button" class="itp-chip'+(sel==='__default'&&!adding?' sel':'')+'" data-v="__default"><span>'+esc(L.def)+'</span></button>';
+      PRESETS.forEach(function(p){ h+='<button type="button" class="itp-chip'+(sel===p[0]&&!adding?' sel':'')+'" data-v="'+p[0]+'"><span>'+p[0]+'</span><small>'+p[1]+'</small></button>'; });
+      custom.forEach(function(c){ h+='<button type="button" class="itp-chip'+(sel===c&&!adding?' sel':'')+'" data-v="'+esc(c)+'" title="'+esc(c)+'"><span class="itp-x" data-x="'+esc(c)+'" role="button" aria-label="'+esc(L.rm)+'">\u00d7</span><span>'+esc(c)+'</span></button>'; });
+      h+='<button type="button" class="itp-chip add'+(adding?' sel':'')+'" data-v="__add"><span class="pl">+</span><small>'+esc(L.add)+'</small></button></div>'+
+        '<div class="itp-add'+(adding?' on':'')+'"><input class="minput" id="itpName" type="text" maxlength="40" autocomplete="off" placeholder="'+esc(L.ph)+'" dir="ltr"></div>'+
+        (delName!==null?'<div class="itp-del">'+esc(L.delq(delName))+'<div class="mrow"><button class="btn b-ghost" type="button" id="itpDelNo">'+esc(L.cancel)+'</button><button class="btn b-red" type="button" id="itpDelYes">'+esc(L.del)+'</button></div></div>':'')+
+        '<div class="mrow"><button class="btn b-ghost" type="button" id="itpCancel">'+esc(L.cancel)+'</button><button class="btn b-main" type="button" id="itpOk">'+esc(L.ok)+'</button></div></div>';
+      var keep=(back.querySelector('#itpName')||{}).value||'';
+      back.innerHTML=h;
+      var nm=back.querySelector('#itpName'); if(nm){ nm.value=keep; if(adding) nm.focus(); nm.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); done(); } }); }
+      back.querySelectorAll('.itp-x').forEach(function(x){ x.addEventListener('click',function(ev){ ev.stopPropagation(); delName=x.getAttribute('data-x'); render(); }); });
+      var dy=back.querySelector('#itpDelYes'), dn=back.querySelector('#itpDelNo');
+      if(dn) dn.addEventListener('click',function(){ delName=null; render(); });
+      if(dy) dy.addEventListener('click',function(){ custom=custom.filter(function(c){return c!==delName;}); saveCustom(custom); if(sel===delName) sel='__default'; delName=null; render(); });
+      back.querySelectorAll('.itp-chip').forEach(function(b){ b.addEventListener('click',function(){ var v=b.getAttribute('data-v'); if(v==='__add'){ adding=true; } else { adding=false; sel=v; } render(); }); });
+      back.querySelector('#itpX').addEventListener('click',abort);
+      back.querySelector('#itpCancel').addEventListener('click',abort);
+      back.querySelector('#itpOk').addEventListener('click',done);
+    }
+    function done(){
+      if(adding){
+        var nm=back.querySelector('#itpName'), name=((nm&&nm.value)||'').trim();
+        if(!name){ if(nm) nm.focus(); return; }
+        var all=PRESETS.map(function(p){return p[0];}).concat(custom), found=null;
+        all.forEach(function(x){ if(x.toLowerCase()===name.toLowerCase()) found=x; });
+        if(found){ proceed(found); return; }
+        custom.push(name); saveCustom(custom); proceed(name); return;
+      }
+      proceed(sel==='__default'?null:sel);
+    }
+    back.addEventListener('click',function(e){ if(e.target===back) abort(); });
+    document.body.appendChild(back); render();
+  }
+
+  // display-only: rows kept under "no floor" are numbered after the last filled row of the other floors
+  function renumberNoFloor(){
+    try{
+      var rows=document.querySelectorAll('#tbody tr[data-row]'), others=0, noFloor=[];
+      rows.forEach(function(tr){
+        if(tr.dataset.floor===''){ noFloor.push(tr); }
+        else if(tr.classList.contains('filled')){ others++; }
+      });
+      if(others>0){
+        var k=0;
+        noFloor.forEach(function(tr){
+          var td=tr.querySelector('td.rownum');
+          if(td && td.textContent){ k++; td.textContent=String(others+k); }
+        });
+      }
+    }catch(e){}
+  }
+  if(typeof window.buildTable==='function'){
+    var origBuild=window.buildTable;
+    window.buildTable=function(){
+      var res=origBuild.apply(this,arguments);
+      renumberNoFloor();
+      return res;
+    };
+    renumberNoFloor(); // the first render can happen before this script runs
+  }
+
+  // runs before the existing import handlers (capture phase on document)
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(!t||(t.id!=='filePdf'&&t.id!=='fileImpW')) return;
+    if(t.__itpPass){ t.__itpPass=false; return; }
+    if(!t.files||!t.files.length) return;
+    e.stopImmediatePropagation();
+    openPicker(t);
+  },true);
+})();
+</script>
+
+<!-- zone grouping, remove-last-field, header pinning. Additive only. -->
+<style id="zone-tools-css">
+/* pinned column header: opaque, above every cell, second row follows the measured height of the first */
+#tbl thead th{ z-index:6; }
+#tbl thead tr:nth-child(2) th{ top:var(--zt-h1,34px); }
+.tbl-scroll{ max-height:min(470px, calc(100vh - 90px)); max-height:min(470px, calc(100dvh - 90px)); }
+body.edit-on .tbl-card .tbl-scroll{ max-height:none; }
+#tbl td.zcol{ color:var(--text); }
+#printArea td.zcell{ color:#000000; }
+/* remove-last-field button next to the + button */
+.fld-add{ gap:10px; }
+.fld-add .fab-mini[disabled]{ opacity:.35; pointer-events:none; }
+/* entry window tabs */
+.zt-tabs{ display:flex; gap:6px; padding:2px 14px 8px; justify-content:center; }
+.zt-tab{ border:none; background:var(--fill); color:var(--text); font:inherit; font-size:13px; font-weight:700; padding:7px 16px; border-radius:10px; cursor:pointer; }
+.zt-tab.on{ background:var(--blue); color:#fff; }
+.zt-panel{ display:none; padding:0 14px 14px; }
+.form-card.zt-on > .rownav-row, .form-card.zt-on > .floor-row, .form-card.zt-on > .stack-row{ display:none; }
+.form-card.zt-on > .zt-panel{ display:block; }
+.zt-sel, .zt-name{ width:100%; box-sizing:border-box; min-height:40px; padding:8px 10px; border-radius:10px; border:none; background:var(--fill); color:var(--text); font:inherit; font-size:14px; font-weight:600; }
+#ztZone{ background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:15px 15px; background-position:right 12px center; padding-inline-end:36px; }
+html[dir="rtl"] #ztZone{ background-position:left 12px center; }
+.zt-top{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+.zt-top .zt-name{ grid-column:1 / -1; }
+.zt-grid{ display:grid; grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr); gap:6px; direction:ltr; align-items:start; }
+.zt-grid > *{ direction:inherit; }
+.zt-h{ font-size:13px; font-weight:800; text-align:center; color:var(--text); padding:2px 0 6px; }
+.zt-list{ border-top:1px solid var(--separator); min-height:200px; max-height:300px; overflow:auto; }
+.zt-r{ display:flex; align-items:center; gap:6px; padding:9px 6px; border-bottom:1px solid var(--separator); font-size:13px; font-weight:600; color:var(--text); cursor:pointer; text-align:start; }
+.zt-r.sel{ background:var(--sel-wash); }
+.zt-r.dis{ opacity:.45; cursor:default; }
+.zt-r .zt-t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; unicode-bidi:plaintext; text-align:start; }
+.zt-r small{ color:var(--secondary); font-size:10px; font-weight:500; }
+.zt-r .zt-n{ color:var(--blue); font-weight:800; min-width:18px; text-align:center; }
+.zt-mid{ display:flex; flex-direction:column; gap:8px; padding-top:110px; }
+.zt-mb{ border:none; border-radius:10px; padding:8px 0; font:inherit; font-size:11px; font-weight:700; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+.zt-mb b{ font-size:17px; line-height:1.1; }
+.zt-add{ background:var(--blue); color:#fff; }
+.zt-rem{ background:var(--fill); color:var(--red); }
+.zt-mb[disabled]{ opacity:.35; pointer-events:none; }
+.zt-empty{ font-size:12px; color:var(--secondary); text-align:center; padding:30px 8px; line-height:1.7; }
+.zt-foot{ margin-top:12px; }
+.zt-foot .btn{ width:100%; }
+</style>
+<script id="zone-tools">
+(function(){
+  function lang(){ return document.documentElement.getAttribute('lang')==='en'?'en':'ar'; }
+  var T={
+    ar:{data:'Data',zone:'Zone',newz:'New zone',nm:'اسم الزون',done:'تم',pick:'اختار غرف الأول',used:'الاسم ده مستخدم في الدور ده',
+        empty:'ادوس على غرفة وبعدين Add',hap:'HAP',saved:function(n){return 'اتحفظ الزون: '+n;},
+        rmq:function(n){return 'شيل الحقل «'+n+'» من الفورم والجدول؟ القيم اللي فيه هتتمسح خالص.';},rmyes:'شيل',no:'إلغاء',rmt:'شيل آخر حقل اتضاف',rmd:function(n){return 'اتشال الحقل: '+n;}},
+    en:{data:'Data',zone:'Zone',newz:'New zone',nm:'Zone name',done:'Done',pick:'Select rooms first',used:'This name is already used on this floor',
+        empty:'Tap a room, then Add',hap:'HAP',saved:function(n){return 'Zone saved: '+n;},
+        rmq:function(n){return 'Remove the field "'+n+'" from the form and the table? Its values will be deleted completely.';},rmyes:'Remove',no:'Cancel',rmt:'Remove last added field',rmd:function(n){return 'Field removed: '+n;}}
+  };
+  function L(){ return T[lang()]; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function msg(m,err){ try{ toast(m,!!err); }catch(e){} }
+
+  /* ---------- 1. remove the last field added with + ---------- */
+  function entryCols(){ try{ return addCols().filter(function(c){ return c&&c.entry; }); }catch(e){ return []; } }
+  var minusBtn=null;
+  function updMinus(){ if(minusBtn) minusBtn.disabled=!entryCols().length; }
+  (function setupMinus(){
+    var box=document.querySelector('.fld-add'); if(!box) return;
+    minusBtn=document.createElement('button'); minusBtn.type='button'; minusBtn.id='btnDelField'; minusBtn.className='fab-mini danger'; minusBtn.textContent='\u2212';
+    minusBtn.setAttribute('aria-label','remove last added field'); minusBtn.title=L().rmt;
+    box.appendChild(minusBtn);
+    minusBtn.addEventListener('click',function(){
+      var cols=entryCols(); if(!cols.length) return;
+      var last=cols[cols.length-1];
+      var back=document.createElement('div'); back.className='mback open'; var dir=lang()==='en'?'ltr':'rtl';
+      back.innerHTML='<div class="msheet" role="dialog" dir="'+dir+'" style="text-align:start"><div class="mtitle">'+esc(last.name)+'</div><div class="msub">'+esc(L().rmq(last.name))+'</div><div class="mrow"><button class="btn b-ghost" type="button" id="ztNo">'+esc(L().no)+'</button><button class="btn b-main" type="button" id="ztYes" style="background:var(--red)">'+esc(L().rmyes)+'</button></div></div>';
+      document.body.appendChild(back);
+      function close(){ back.remove(); }
+      back.addEventListener('click',function(e){ if(e.target===back) close(); });
+      back.querySelector('#ztNo').addEventListener('click',close);
+      back.querySelector('#ztYes').addEventListener('click',function(){
+        close();
+        try{
+          histPush();
+          var list=addCols(), at=list.indexOf(last); if(at>=0) list.splice(at,1);
+          var key='ac:'+last.id;
+          Object.keys(state.rows||{}).forEach(function(f){ var m=state.rows[f]; Object.keys(m).forEach(function(i){ if(m[i]&&Object.prototype.hasOwnProperty.call(m[i],key)) delete m[i][key]; }); });
+          var ov=state.ov||{}; Object.keys(ov).forEach(function(k){ if(k.slice(-key.length-1)==='|'+key) delete ov[k]; });
+          save(); renderEntryAddFields(); buildTable(); updMinus();
+          msg(L().rmd(last.name));
+        }catch(e){ msg(String(e&&e.message||e),true); }
+      });
+    });
+    if(typeof window.renderEntryAddFields==='function'){
+      var origRender=window.renderEntryAddFields;
+      window.renderEntryAddFields=function(){ var r=origRender.apply(this,arguments); updMinus(); return r; };
+    }
+    updMinus();
+  })();
+
+  /* ---------- 2. zone name merged in the Zone column ---------- */
+  function hapZones(f){
+    var out=[], trs=Array.prototype.slice.call(document.querySelectorAll('#tbody tr[data-row]'));
+    trs.forEach(function(tr,i){
+      if(f!==undefined&&tr.dataset.floor!==f) return;
+      var td=tr.querySelector('td.zcol'), e=getEntry(tr.dataset.floor,+tr.dataset.row);
+      if(!td||td.rowSpan<2||!e||e.zn) return;
+      var name=e.zref||td.textContent.trim(); if(!/^Z\d+$/.test(name)) return;
+      var members=trs.slice(i,i+td.rowSpan).map(function(t){return {e:getEntry(t.dataset.floor,+t.dataset.row),idx:+t.dataset.row};});
+      out.push({name:name,members:members});
+    });
+    return out;
+  }
+  function zoneLabels(){
+    var used={}, map={}, max=0;
+    hapZones().forEach(function(z){used[z.name]=true;max=Math.max(max,+z.name.slice(1));});
+    var names=[];Object.keys(state.rows||{}).forEach(function(f){Object.keys(state.rows[f]||{}).forEach(function(i){var e=state.rows[f][i];if(e&&e.zn&&names.indexOf(e.zn)<0) names.push(e.zn);});});
+    names.forEach(function(n){if(/^Z[1-9]\d*$/.test(n)&&!used[n]){map[n]=n;used[n]=true;max=Math.max(max,+n.slice(1));}});
+    names.forEach(function(n){if(!map[n]){var label='Z'+(++max);map[n]=label;used[label]=true;}});
+    return {map:map,next:'Z'+(max+1)};
+  }
+  function zoneLabel(n){return zoneLabels().map[n]||n;}
+  function runsOf(items){
+    /* items: [{zn, ok, key}] in row order -> runs of consecutive items with the same non-empty zn */
+    var runs=[], cur=null;
+    items.forEach(function(it,i){
+      if(it&&it.zn){ if(cur&&cur.name===it.zn&&cur.end===i-1){ cur.end=i; } else { cur={name:it.zn,start:i,end:i}; runs.push(cur); } }
+      else cur=null;
+    });
+    return runs;
+  }
+  function applyScreen(){
+    try{
+      var trs=Array.prototype.slice.call(document.querySelectorAll('#tbody tr[data-row]'));
+      trs.forEach(function(tr){var e=getEntry(tr.dataset.floor,+tr.dataset.row),td=tr.querySelector('td.zcol');if(e&&e.zref&&td&&td.rowSpan>1)td.textContent=e.zref;});
+      var items=trs.map(function(tr){
+        var e=getEntry(tr.dataset.floor,parseInt(tr.dataset.row,10));
+        return (e&&e.zn&&tr.classList.contains('filled'))?{zn:e.zn,f:tr.dataset.floor}:null;
+      });
+      /* a run never crosses a floor band: compare floor too */
+      var runs=[], cur=null;
+      items.forEach(function(it,i){
+        if(it){ if(cur&&cur.name===it.zn&&cur.f===it.f&&cur.end===i-1) cur.end=i; else { cur={name:it.zn,f:it.f,start:i,end:i}; runs.push(cur); } } else cur=null;
+      });
+      runs.forEach(function(r){
+        var tds=[]; for(var i=r.start;i<=r.end;i++) tds.push(trs[i].querySelector('td.zcol'));
+        if(tds[0]&&getEntry(r.f,+trs[r.start].dataset.row).zm){tds[0].textContent=zoneLabel(r.name);return;}
+        if(tds.some(function(t){ return !t; })) return;
+        if(tds.some(function(t){ return t.rowSpan>1; })) return;
+        tds[0].textContent=zoneLabel(r.name); tds[0].rowSpan=tds.length;
+        for(var j=1;j<tds.length;j++) tds[j].parentNode.removeChild(tds[j]);
+      });
+    }catch(e){}
+  }
+  if(typeof window.buildTable==='function'){
+    var origBuild2=window.buildTable;
+    window.buildTable=function(){ var r=origBuild2.apply(this,arguments); applyScreen(); measureHead(); return r; };
+    applyScreen();
+  }
+
+  /* print (browser print view and report print): rewrite the Zone cells of the printed table */
+  function fixPrintDom(rows){
+    try{
+      if(!rows||!zoneOn()) return;
+      var bands=floorBands(rows), trs=Array.prototype.slice.call(document.querySelectorAll(document.querySelector('#printArea table.rp-table')?'#printArea table.rp-table tbody tr':'#printArea table tbody tr'));
+      if(trs.length!==bands.length+1) return;
+      var items=bands.map(function(b){ return (b.entry&&(b.entry.zn||b.entry.zref))?{zn:b.entry.zn||b.entry.zref}:null; });
+      runsOf(items).forEach(function(r){
+        var tds=[]; for(var i=r.start;i<=r.end;i++) tds.push(trs[i].querySelector('td.zcell'));
+        if(tds[0]&&tds[0].rowSpan>1){tds[0].textContent=zoneLabel(r.name);return;}
+        if(tds.some(function(t){ return !t||t.rowSpan>1; })) return;
+        tds[0].textContent=zoneLabel(r.name); tds[0].rowSpan=tds.length;
+        for(var j=1;j<tds.length;j++) tds[j].parentNode.removeChild(tds[j]);
+      });
+    }catch(e){}
+  }
+  ['openPrintView','openReportPrint'].forEach(function(n){
+    var o=window[n]; if(typeof o!=='function') return;
+    window[n]=function(rows){ var r=o.apply(this,arguments); fixPrintDom(rows); return r; };
+  });
+
+  /* PDF export */
+  function fixPdfBody(opts){
+    try{
+      var bands=window.__ztBands; if(!bands||!opts||!opts.body||!zoneOn()) return;
+      var body=opts.body; if(body.length!==bands.length+1) return;
+      var z=Math.max(visibleColIdx().indexOf(2),0);
+      var items=bands.map(function(b){ return (b.entry&&(b.entry.zn||b.entry.zref))?{zn:b.entry.zn||b.entry.zref}:null; });
+      runsOf(items).forEach(function(r){
+        var cells=[]; for(var i=r.start;i<=r.end;i++) cells.push(body[i][z]);
+        if(cells[0]&&cells[0].rowSpan>1){cells[0].content=zoneLabel(r.name);return;}
+        if(cells.some(function(c){ return !c||typeof c!=='object'||c.rowSpan!==1; })) return;
+        cells[0].content=zoneLabel(r.name); cells[0].rowSpan=cells.length;
+        for(var j=r.start+1;j<=r.end;j++) body[j].splice(z,1);
+      });
+    }catch(e){}
+  }
+  function hookPdf(){
+    try{
+      var API=window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API;
+      if(API&&API.autoTable&&!API.__ztHooked){ var oa=API.autoTable; API.autoTable=function(o){ fixPdfBody(o); return oa.apply(this,arguments); }; API.__ztHooked=true; }
+    }catch(e){}
+  }
+  if(typeof window.buildPdf==='function'){
+    var origPdf=window.buildPdf;
+    window.buildPdf=function(rows){
+      try{ window.__ztBands=floorBands(rows); }catch(e){ window.__ztBands=null; }
+      hookPdf();
+      try{ return origPdf.apply(this,arguments); } finally { window.__ztBands=null; }
+    };
+  }
+
+  /* Excel export */
+  var xlRows=[], xlLast=0;
+  if(typeof window.xlApplyExtras==='function'){
+    var origX=window.xlApplyExtras;
+    window.xlApplyExtras=function(doc,row,r,entry){
+      if(r<=xlLast) xlRows=[];
+      xlLast=r; xlRows.push({r:r,zn:(entry&&!entry.zm&&entry.zn)||'',ref:entry&&(entry.zn||entry.zref)||'',head:entry&&!entry.hapMerge});
+      var result=origX.apply(this,arguments);
+      if(entry&&entry.zm){var cells=row.getElementsByTagName('c');for(var i=0;i<cells.length;i++)if(cells[i].getAttribute('r')==='D'+r){setCell(cells[i],entry.__ztSys!==undefined?entry.__ztSys:entry.sys||'',false);break;}}
+      if(entry&&entry.ze&&num(entry.hap)===null){Array.prototype.forEach.call(row.getElementsByTagName('c'),function(c){if(c.getAttribute('r')==='J'+r)setCell(c,'',false);});}
+      return result;
+    };
+  }
+  if(typeof window.xlInsertZoneColumn==='function'){
+    var origZ=window.xlInsertZoneColumn;
+    window.xlInsertZoneColumn=function(doc,spans){
+      var rows=xlRows; xlRows=[]; xlLast=0;
+      var manual=[], cur=null;
+      rows.forEach(function(x,i){
+        if(x.zn){ if(cur&&cur.name===x.zn&&cur.r2===x.r-1){ cur.r2=x.r; } else { cur={name:x.zn,r1:x.r,r2:x.r,_m:true}; manual.push(cur); } } else cur=null;
+      });
+      
+      var combined=(spans||[]).concat(manual);
+      var res=origZ.call(this,doc,combined);
+      try{
+        var sorted=combined.slice().sort(function(a,b){ return a.r1-b.r1; }), n=0;
+        var rowEls={}; Array.prototype.forEach.call(doc.getElementsByTagName('row'),function(el){ rowEls[el.getAttribute('r')]=el; });
+        sorted.forEach(function(sp){
+          var label=sp._m?zoneLabel(sp.name):'Z'+(++n);
+          var el=rowEls[String(sp.r1)]; if(!el) return;
+          var cells=el.getElementsByTagName('c');
+          for(var i=0;i<cells.length;i++){ if(cells[i].getAttribute('r')==='F'+sp.r1){ setCell(cells[i],label,false); break; } }
+        });
+      }catch(e){}
+      rows.forEach(function(x){if(!x.ref)return;var row=Array.prototype.find.call(doc.getElementsByTagName('row'),function(r){return r.getAttribute('r')===String(x.r);});if(row)Array.prototype.forEach.call(row.getElementsByTagName('c'),function(c){if(c.getAttribute('r')==='F'+x.r&&(c.textContent||x.head))setCell(c,zoneLabel(x.ref),false);});});
+      return res;
+    };
+  }
+
+  /* keep the zone name when a row is saved again from the entry form */
+  if(typeof window.setEntry==='function'){
+    var origSet=window.setEntry;
+    window.setEntry=function(f,i,e){
+      try{ var old=getEntry(f,i); if(old&&old.zn&&e&&!e.zn) e.zn=old.zn;if(old&&old.zref&&e)e.zref=old.zref; }catch(x){}
+      return origSet.apply(this,arguments);
+    };
+  }
+
+  /* ---------- 3. Zone tab in the entry window ---------- */
+  var card=document.querySelector('.form-card'), head=document.getElementById('ewinHead');
+  var S={floor:'',rooms:[],zoneOrig:null,members:[],selL:[],selR:[],hapZone:false,managed:false,pendingLoad:undefined};
+  function floorsAll(){ var a=floorList().slice(); a.push(''); return a; }
+  function floorLabel(f){ return f===''?i18nT('noFloor'):f; }
+  function loadRooms(){
+    var m=(state.rows&&state.rows[S.floor])||{}, idxs=Object.keys(m).map(Number).sort(function(a,b){return a-b;}), rooms=[];
+    idxs.forEach(function(i){ var e=m[i]; if(e&&!isEmptyEntry(e)) rooms.push({e:e,idx:i}); });
+    rooms.forEach(function(r,k){
+      var nx=rooms[k+1];
+      r.hap=!!r.e.hapMerge||!!(nx&&nx.e.hapMerge&&(nx.e.sys||'')===(r.e.sys||'')&&nx.idx===r.idx+1);
+    });
+    S.rooms=rooms;
+  }
+  function zoneNames(){ var seen=[], out=[]; S.rooms.forEach(function(r){ if(r.e.zn&&seen.indexOf(r.e.zn)<0){ seen.push(r.e.zn); out.push(r.e.zn); } }); return out; }
+  function pickZone(name){
+    S.selL=[]; S.selR=[];
+    S.hapZone=false;S.managed=false;S.pendingLoad=undefined;
+    if(name===null){ S.zoneOrig=null; S.members=[]; S.name=zoneLabels().next; }
+    else if(name.indexOf('__hap:')===0){ var z=hapZones(S.floor)[+name.slice(6)]; S.hapZone=true;S.zoneOrig=name;S.members=z?z.members.map(function(m){return S.rooms.filter(function(r){return r.idx===m.idx;})[0];}).filter(Boolean):[];S.name=z?z.name:''; }
+    else { S.zoneOrig=name; S.members=S.rooms.filter(function(r){ return r.e.zn===name; }); S.name=name;S.managed=S.members.some(function(r){return !!r.e.zm;}); }
+  }
+
+  function renderZ(){
+    var p=document.getElementById('ztPanel'); if(!p) return;
+    var l=L(), dir=lang()==='en'?'ltr':'rtl';
+    var fl=floorsAll().map(function(f){ return '<option value="'+esc(f)+'"'+(f===S.floor?' selected':'')+'>'+esc(floorLabel(f))+'</option>'; }).join('');
+    var zn=zoneNames(), hz=hapZones(S.floor), title=function(n){return 'Zone '+zoneLabel(n).slice(1);}, zo='<option value="__new"'+(S.zoneOrig===null?' selected':'')+'>'+esc(l.newz)+'</option>'+zn.map(function(z){ return '<option value="'+esc(z)+'"'+(S.zoneOrig===z?' selected':'')+'>'+esc(title(z))+'</option>'; }).join('')+hz.map(function(z,i){return '<option value="__hap:'+i+'"'+(S.zoneOrig==='__hap:'+i?' selected':'')+'>'+esc('Zone '+z.name.slice(1))+'</option>';}).join('');
+    var inZone=function(r){ return S.members.indexOf(r)>=0; };
+    var left=S.rooms.filter(function(r){ return !inZone(r); }).map(function(r){
+      var dis=r.hap||(r.e.zn&&r.e.zn!==S.zoneOrig), tag=r.hap?l.hap:(r.e.zn&&r.e.zn!==S.zoneOrig?zoneLabel(r.e.zn):'');
+      return '<div class="zt-r'+(dis?' dis':'')+(S.selL.indexOf(r)>=0?' sel':'')+'" data-k="'+S.rooms.indexOf(r)+'"><span class="zt-t">'+esc(r.e.space||'')+'</span><small>'+esc(tag||r.e.sys||'')+'</small></div>';
+    }).join('');
+    var right=S.members.map(function(r,i){
+      return '<div class="zt-r'+(S.selR.indexOf(r)>=0?' sel':'')+'" data-k="'+S.rooms.indexOf(r)+'"><span class="zt-n">'+(i+1)+'</span><span class="zt-t">'+esc(r.e.space||'')+'</span><small>'+esc(r.e.sys||'')+'</small></div>';
+    }).join('')||'<div class="zt-empty">'+esc(l.empty)+'</div>';
+    p.setAttribute('dir',dir);
+    p.innerHTML='<div class="zt-top"><select class="zt-sel" id="ztFloor">'+fl+'</select><select class="zt-sel" id="ztZone">'+zo+'</select>'+
+      '</div>'+
+      '<div class="zt-grid"><div><div class="zt-h">Spaces</div><div class="zt-list" id="ztL" dir="'+dir+'">'+left+'</div></div>'+
+      '<div class="zt-mid"><button type="button" class="zt-mb zt-add" id="ztAdd"'+(S.selL.length?'':' disabled')+'><b>\u2192</b>Add</button><button type="button" class="zt-mb zt-rem" id="ztRem"'+(S.selR.length?'':' disabled')+'><b>\u2190</b>Remove</button></div>'+
+      '<div><div class="zt-h">Zone</div><div class="zt-list" id="ztR" dir="'+dir+'">'+right+'</div></div></div>'+
+      '<div class="zt-foot">'+''+'<button type="button" class="btn b-main" id="ztDone"'+''+'>'+esc(l.done)+'</button></div>';
+    var q=function(s){ return p.querySelector(s); };
+    var zs=q('#ztZone'), current=zs.value, opts=Array.prototype.slice.call(zs.options,1).sort(function(a,b){return parseInt(a.textContent.slice(5),10)-parseInt(b.textContent.slice(5),10);}); opts.forEach(function(o){zs.appendChild(o);});zs.value=current;
+    q('#ztFloor').addEventListener('change',function(){ S.floor=this.value; loadRooms(); pickZone(null); renderZ(); });
+    q('#ztZone').addEventListener('change',function(){ pickZone(this.value==='__new'?null:this.value); renderZ(); });
+    p.querySelectorAll('#ztL .zt-r:not(.dis)').forEach(function(el){ el.addEventListener('click',function(){ var r=S.rooms[+el.getAttribute('data-k')], i=S.selL.indexOf(r); if(i<0) S.selL.push(r); else S.selL.splice(i,1); renderZ(); }); });
+    p.querySelectorAll('#ztR .zt-r').forEach(function(el){ el.addEventListener('click',function(){ var r=S.rooms[+el.getAttribute('data-k')], i=S.selR.indexOf(r); if(i<0) S.selR.push(r); else S.selR.splice(i,1); renderZ(); }); });
+    q('#ztAdd').addEventListener('click',function(){ S.selL.forEach(function(r){ if(S.members.indexOf(r)<0){if(S.pendingLoad!==undefined){var v=num(r.e.hap);if(v!==null)S.pendingLoad=String(Number(S.pendingLoad||0)+v);}S.members.push(r);} }); S.selL=[]; renderZ(); });
+    q('#ztRem').addEventListener('click',removeMembers);
+    q('#ztDone').addEventListener('click',applyZone);
+  }
+  function removeMembers(){
+    var remaining=S.members.filter(function(r){return S.selR.indexOf(r)<0;});
+    var back=document.createElement('div');back.className='mback open';back.id='ztLoadDialog';
+    var en=lang()==='en';
+    back.innerHTML='<div class="msheet" role="dialog" dir="'+(en?'ltr':'rtl')+'" style="text-align:start"><div class="mtitle">'+(en?'Remaining rooms load':'حمل الغرف الباقية')+'</div><div class="msub">'+(remaining.length?remaining.map(function(r){return esc(r.e.space||'');}).join('<br>'):(en?'No rooms remain. Removed rooms will have an empty load.':'مفيش غرف باقية. حمل الغرف الخارجة هيبقى فاضي.'))+'</div>'+(remaining.length?'<label for="ztLoadValue">HAP Load (kW)</label><input class="minput" id="ztLoadValue" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"><div id="ztLoadError" style="color:var(--red);font-size:12px"></div>':'')+'<div class="mrow"><button type="button" class="btn b-ghost" id="ztLoadCancel">'+(en?'Cancel':'إلغاء')+'</button><button type="button" class="btn b-main" id="ztLoadOk">'+(en?'Apply':'تطبيق')+'</button></div></div>';
+    document.body.appendChild(back);
+    function close(){back.remove();}
+    back.querySelector('#ztLoadCancel').onclick=close;
+    back.onclick=function(e){if(e.target===back)close();};
+    back.querySelector('#ztLoadOk').onclick=function(){
+      var input=back.querySelector('#ztLoadValue'),v=input?input.value.trim():'';
+      if(input&&(v===''||!isFinite(Number(v))||Number(v)<0)){back.querySelector('#ztLoadError').textContent=en?'Enter a valid load of zero or more.':'اكتب حمل صحيح صفر أو أكبر.';input.focus();return;}
+      S.pendingLoad=input?String(Number(v)):null;S.members=remaining;S.selR=[];close();renderZ();
+    };
+    var input=back.querySelector('#ztLoadValue');if(input)input.focus();
+  }
+
+  function applyZone(){
+    var l=L(), f=S.floor, name=(S.name||'').trim(), hz=S.hapZone?hapZones(S.floor)[+S.zoneOrig.slice(6)]:null;
+    if(hz)name=hz.name;
+    if(!S.members.length&&S.zoneOrig===null){ msg(l.pick,true); return; }
+    if(S.members.length&&name!==S.zoneOrig&&zoneNames().indexOf(name)>=0){ msg(l.used,true); return; }
+    try{
+      histPush();
+      var map=state.rows[f]||{}, keys=Object.keys(map).map(Number).sort(function(a,b){return a-b;}), max=keys.length?keys[keys.length-1]:-1;
+      var arr=[]; for(var i=0;i<=max;i++) arr.push(map[i]||null);
+      var mem=S.members.map(function(r){ return r.e; }), oldName=S.zoneOrig;
+      hapZones().forEach(function(z){z.members.forEach(function(r){r.e.zref=z.name;});});
+      if(hz)hz.members.forEach(function(r){r.e.zn=name;});
+      /* rooms that left the zone */
+      S.rooms.forEach(function(r){ if(((hz&&hz.members.some(function(m){return m.e===r.e;}))||(oldName!==null&&r.e.zn===oldName))&&mem.indexOf(r.e)<0){delete r.e.zn;if(hz||r.e.zm||S.pendingLoad!==undefined){r.e.hap='';r.e.ze=true;delete r.e.hapMerge;delete r.e.zm;delete r.e.zs;delete r.e.zref;}} });
+      if(hz||S.managed||S.pendingLoad!==undefined){
+        if(hz)hz.members.forEach(function(r,i){if(mem.indexOf(r.e)>=0&&r.e.zs===undefined)r.e.zs=i?'':r.e.hap;});
+        mem.forEach(function(e){if(e.zs===undefined)e.zs=e.hap;});if(S.pendingLoad!==undefined)mem.forEach(function(e,i){e.zs=i?'':S.pendingLoad;});rebuildManaged(mem,name);
+      }else if(mem.some(function(e){return e.zm;})){
+        mem.forEach(function(e){if(e.zs===undefined)e.zs=e.hap;});if(S.pendingLoad!==undefined)mem.forEach(function(e,i){e.zs=i?'':S.pendingLoad;});rebuildManaged(mem,name);
+      }else mem.forEach(function(e){ e.zn=name; });
+      var res=[], oldIdx=new Map();
+      arr.forEach(function(e,i){ if(e) oldIdx.set(e,i); });
+      var anchor=-1; arr.forEach(function(e,i){ if(e&&mem.indexOf(e)>=0&&anchor<0) anchor=i; });
+      arr.forEach(function(e,i){
+        if(e&&mem.indexOf(e)>=0){ if(i===anchor) mem.forEach(function(m){ res.push(m); }); return; }
+        res.push(e);
+      });
+      var newIdx=new Map(); res.forEach(function(e,i){ if(e) newIdx.set(e,i); });
+      var obj={}; res.forEach(function(e,i){ if(e) obj[i]=e; });
+      state.rows[f]=obj;
+      /* formula overrides are keyed by floor|row|column: follow the rows that moved */
+      var ov=state.ov||{}, pre=f+'|', moves={};
+      oldIdx.forEach(function(oi,e){ var ni=newIdx.get(e); if(ni!==undefined&&ni!==oi) moves[oi]=ni; });
+      if(state.ov){
+        var fin={};
+        Object.keys(ov).forEach(function(k){ if(k.indexOf(pre)!==0) fin[k]=ov[k]; });
+        Object.keys(ov).forEach(function(k){
+          if(k.indexOf(pre)!==0) return;
+          var rest=k.slice(pre.length), c=rest.indexOf('|'), ri=parseInt(rest.slice(0,c),10);
+          var ni=(!isNaN(ri)&&Object.prototype.hasOwnProperty.call(moves,ri))?moves[ri]:ri;
+          fin[isNaN(ri)?k:pre+ni+rest.slice(c)]=ov[k];
+        });
+        state.ov=fin;
+      }
+      save(); buildTable();
+      try{ if(curFloor===f) gotoRow(curIdx); }catch(e){}
+      msg(l.saved(name||''));
+      loadRooms(); pickZone(S.members.length?name:null); renderZ();
+    }catch(e){ msg(String(e&&e.message||e),true); }
+  }
+  function showTab(t){
+    if(!card) return;
+    card.classList.toggle('zt-on',t==='z');
+    Array.prototype.forEach.call(document.querySelectorAll('#ztTabs .zt-tab'),function(b){ b.classList.toggle('on',b.getAttribute('data-t')===t); });
+    if(t==='z'){ S.floor=(typeof curFloor==='string')?curFloor:''; loadRooms(); pickZone(null); renderZ(); }
+  }
+  (function setupTabs(){
+    if(!card||!head) return;
+    var tabs=document.createElement('div'); tabs.className='zt-tabs'; tabs.id='ztTabs';
+    tabs.innerHTML='<button type="button" class="zt-tab on" data-t="d" id="ztTabD"></button><button type="button" class="zt-tab" data-t="z" id="ztTabZ"></button>';
+    var panel=document.createElement('div'); panel.className='zt-panel'; panel.id='ztPanel';
+    head.parentNode.insertBefore(tabs,head.nextSibling); tabs.parentNode.insertBefore(panel,tabs.nextSibling);
+    function labels(){ document.getElementById('ztTabD').textContent=L().data; document.getElementById('ztTabZ').textContent=L().zone; minusBtn&&(minusBtn.title=L().rmt); tabs.setAttribute('dir',lang()==='en'?'ltr':'rtl'); }
+    labels();
+    new MutationObserver(function(){ labels(); if(card.classList.contains('zt-on')) renderZ(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
+    tabs.addEventListener('click',function(e){ var b=e.target.closest('.zt-tab'); if(b) showTab(b.getAttribute('data-t')); });
+  })();
+
+  /* Managed HAP membership is independent of System names. */
+  function managedCopy(e){
+    if(!e||!e.zm) return e;
+    var c=Object.assign({},e);c.__ztSys=e.sys||'';c.sys='__zt_group_'+e.zm;return c;
+  }
+  var rawEntryCells=window.entryCells;
+  window.entryCells=function(e){var a=rawEntryCells.apply(this,arguments);if(e&&e.zm)a[0]=e.__ztSys!==undefined?e.__ztSys:e.sys||'';return a;};
+  var rawFloorMap=window.floorMap, xlManaged=false;
+  window.floorMap=function(f){var m=rawFloorMap.apply(this,arguments);if(!xlManaged||!m)return m;var o={};Object.keys(m).forEach(function(i){o[i]=managedCopy(m[i]);});return o;};
+  if(typeof window.buildXlsx==='function'){var rawXlsx=window.buildXlsx;window.buildXlsx=async function(){xlManaged=true;try{return await rawXlsx.apply(this,arguments);}finally{xlManaged=false;}};}
+  var rawBuildManaged=window.buildTable;
+  window.buildTable=function(){
+    var old=state.rows, temp={};Object.keys(old||{}).forEach(function(f){temp[f]={};Object.keys(old[f]).forEach(function(i){temp[f][i]=managedCopy(old[f][i]);});});
+    state.rows=temp;try{return rawBuildManaged.apply(this,arguments);}finally{state.rows=old;document.querySelectorAll('#tbody tr[data-row]').forEach(function(tr){var e=getEntry(tr.dataset.floor,+tr.dataset.row);if(e&&e.zm){var td=tr.querySelector('td[data-field="sys"]');if(td)td.textContent=e.sys||'';}});}
+  };
+  ['openPrintView','openReportPrint','buildPdf'].forEach(function(n){var raw=window[n];if(typeof raw==='function')window[n]=function(rows){var args=Array.prototype.slice.call(arguments);args[0]=rows.map(managedCopy);return raw.apply(this,args);};});
+  var keepManaged=window.setEntry;
+  window.setEntry=function(f,i,e){var old=getEntry(f,i);if(old&&old.zm&&e){['zm','zs','hapMerge','hap','zn','zref'].forEach(function(k){e[k]=old[k];});}return keepManaged.apply(this,arguments);};
+  function rebuildManaged(mem,id){
+    var sum=0;mem.forEach(function(e){if(e.zs!==undefined){var n=num(e.zs);if(n!==null)sum+=n;}});
+    mem.forEach(function(e,i){e.zm=id;e.zn=id;e.hap=String(sum);if(i)e.hapMerge=true;else delete e.hapMerge;});
+  }
+  /* ---------- 4. pinned header: measure the first header row ---------- */
+  function measureHead(){
+    try{
+      var t=document.getElementById('tbl'), tr=t&&t.tHead&&t.tHead.rows[0]; if(!tr) return;
+      var h=tr.getBoundingClientRect().height; if(h>0) t.style.setProperty('--zt-h1',h+'px');
+    }catch(e){}
+  }
+  window.addEventListener('resize',measureHead);
+  if(document.readyState==='complete') measureHead(); else window.addEventListener('load',measureHead);
+  measureHead();
+})();
+</script>
 </body>
 </html>
