@@ -34,5 +34,14 @@
     "icon": "fa-robot",
     "color": "#AF52DE",
     "url": "calculators/ai/"
+  },
+  {
+    "title_en": "HAP Load",
+    "title_ar": "هاب لود",
+    "subtitle_en": "HAP Loads Data Entry",
+    "subtitle_ar": "إدخال بيانات أحمال HAP",
+    "icon": "fa-fan",
+    "color": "#30B0C7",
+    "url": "calculators/hap-loads/"
   }
 ]
