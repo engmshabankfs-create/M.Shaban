@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#007aff"><link rel="icon" href="../esp-pwa/icons/icon-192.png"><link rel="apple-touch-icon" href="../esp-pwa/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هاب لود">
-<meta name="google" content="notranslate"><meta name="hap-build" content="hap-0.1m">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#007aff"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="هاب لود">
+<meta name="google" content="notranslate"><meta name="hap-build" content="hap-0.1p">
 <title>HAP Loads - نافذة إدخال الأحمال</title>
 <style>
 /* =====================================================================
@@ -3229,8 +3229,15 @@ body:not(.edit-on) .tbl-card .tbl-scroll{ height:calc(100vh - var(--edge-top) - 
     if(t) t.textContent=txt;
     if(b) b.setAttribute('aria-label',txt);
   }
-  window.addEventListener('beforeinstallprompt',function(e){ try{ window.__bip=e; }catch(x){} });
-  window.addEventListener('appinstalled',function(){ var w=document.getElementById('instWrap'); if(w) w.style.display='none'; });
+  /* installed state is remembered (same idea as the other tools): set when the app is installed or opened as an app,
+     cleared when the browser offers the install prompt again (= it was uninstalled) */
+  var IK='hapInstalledApp';
+  function flag(v){ try{ if(v) localStorage.setItem(IK,'1'); else localStorage.removeItem(IK); }catch(x){} }
+  function flagged(){ try{ return localStorage.getItem(IK)==='1'; }catch(x){ return false; } }
+  function isStd(){ return !!((window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: window-controls-overlay)').matches))||navigator.standalone); }
+  function showInst(on){ var w=document.getElementById('instWrap'); if(w) w.style.display=on?'':'none'; }
+  window.addEventListener('beforeinstallprompt',function(e){ try{ window.__bip=e; }catch(x){} flag(false); showInst(true); });
+  window.addEventListener('appinstalled',function(){ flag(true); showInst(false); });
   function boot(){
     var bar=document.getElementById('appbar'); if(!bar) return setTimeout(boot,250);
     if(document.getElementById('btnInstall')) { paint(); return; }
@@ -3239,8 +3246,15 @@ body:not(.edit-on) .tbl-card .tbl-scroll{ height:calc(100vh - var(--edge-top) - 
     wrap.innerHTML='<button type="button" id="btnInstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 17v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V17"/></svg></button><span class="inst-tip" id="instTip"></span>';
     var th=document.getElementById('btnTheme');
     if(th&&th.parentNode===cluster) cluster.insertBefore(wrap,th.nextSibling); else cluster.appendChild(wrap);
-    var installed=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
-    if(installed) wrap.style.display='none';
+    if(isStd()){ flag(true); wrap.style.display='none'; }
+    else if(flagged()&&!window.__bip){ wrap.style.display='none'; }
+    try{
+      if(navigator.getInstalledRelatedApps&&!isStd()){
+        navigator.getInstalledRelatedApps().then(function(a){
+          if(a&&a.length){ flag(true); showInst(false); }
+        }).catch(function(){});
+      }
+    }catch(x){}
     wrap.querySelector('#btnInstall').addEventListener('click',function(){
       var ev=window.__bip;
       if(ev&&typeof ev.prompt==='function'){ try{ ev.prompt(); if(ev.userChoice) ev.userChoice.then(function(){ window.__bip=null; }); return; }catch(x){} }
@@ -4108,6 +4122,54 @@ body.ent-docked #btnEntryMenu, body:has(.form-card.ewin-open) #btnEntryMenu{ opa
     try{ await restyle(this); }catch(e){}
     return orig.apply(this,arguments);
   };
+})();
+</script>
+<style id="refresh-btn-css">
+#btnRefresh{ display:inline-flex; align-items:center; justify-content:center; height:33px; width:33px; min-width:33px; padding:0; border:0; border-radius:17px; background:var(--fill); color:var(--text); cursor:pointer; flex:none; }
+#btnRefresh svg{ width:15px; height:15px; }
+#btnRefresh:active{ transform:scale(.95); }
+#btnRefresh[disabled]{ opacity:.6; cursor:default; }
+#btnRefresh.spin svg{ animation:hapSpin .8s linear infinite; }
+@keyframes hapSpin{ to{ transform:rotate(360deg); } }
+</style>
+<script id="refresh-btn">
+(function(){
+  function isEn(){ return document.documentElement.getAttribute('lang')==='en'; }
+  var AR='\u062a\u062d\u062f\u064a\u062b \u0625\u062c\u0628\u0627\u0631\u064a (Ctrl+Shift+R)', EN='Force refresh (Ctrl+Shift+R)';
+  function paint(){ var b=document.getElementById('btnRefresh'); if(!b) return; var t=isEn()?EN:AR; b.title=t; b.setAttribute('aria-label',t); }
+  /* same as Ctrl+Shift+R: drop this tool's service worker and its caches, re-fetch the files, reload.
+     Only this tool's service worker and its hap-* caches are touched; localStorage / IndexedDB are never cleared. */
+  async function hardRefresh(b){
+    if(b.disabled) return; b.disabled=true; b.classList.add('spin');
+    try{
+      if('serviceWorker' in navigator){
+        var regs=await navigator.serviceWorker.getRegistrations();
+        var here=new URL('./',location.href).href;
+        await Promise.all(regs.filter(function(r){ return r.scope===here; }).map(function(r){ return r.unregister(); }));
+      }
+    }catch(e){}
+    try{
+      if(window.caches){
+        var ks=await caches.keys();
+        await Promise.all(ks.filter(function(k){ return k.indexOf('hap-')===0; }).map(function(k){ return caches.delete(k); }));
+      }
+    }catch(e){}
+    try{
+      await Promise.all(['./','./index.html','./sw.js','./manifest.webmanifest'].map(function(u){ return fetch(u,{cache:'reload'}).catch(function(){}); }));
+    }catch(e){}
+    location.reload();
+  }
+  function boot(){
+    var lang=document.getElementById('btnLang'); if(!lang) return setTimeout(boot,250);
+    if(document.getElementById('btnRefresh')){ paint(); return; }
+    var b=document.createElement('button'); b.type='button'; b.id='btnRefresh';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+    lang.parentNode.insertBefore(b,lang.nextSibling);
+    b.addEventListener('click',function(){ hardRefresh(b); });
+    paint();
+    try{ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']}); }catch(x){}
+  }
+  boot();
 })();
 </script>
 </body>

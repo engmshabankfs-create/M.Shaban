@@ -1,5 +1,5 @@
-const CACHE="ai-0.5";
-const SHELL=["./", "./index.html", "./manifest.webmanifest", "../esp-pwa/icons/icon-192.png", "../esp-pwa/icons/icon-512.png", "../esp-pwa/icons/maskable-192.png", "../esp-pwa/icons/maskable-512.png", "../esp-pwa/icons/apple-touch-icon.png"];
+const CACHE="ai-0.8";
+const SHELL=["./", "./index.html", "./manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 const MEDIA=/\.(mp4|m4v|webm|mov|ogv|mp3|m4a|aac|wav|ogg)(\?.*)?$/i;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});
 self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting()});
