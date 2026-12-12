@@ -413,6 +413,30 @@ footer strong{ color:var(--text); font-weight:700; }
 }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
+/* ---------------- الفروع المحفوظة والمجموع ---------------- */
+.brlist{ display:flex; flex-wrap:wrap; gap:7px; }
+.brchip{
+  display:inline-flex; align-items:center; gap:5px;
+  background:var(--bg); border-radius:999px; padding:4px 5px 4px 12px;
+  font-size:13.5px; font-weight:700; color:var(--text);
+  font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate;
+}
+[data-theme="dark"] .brchip{ background:#2c2c2e; }
+.brchip .brx{
+  border:0; background:rgba(120,120,128,.2); color:var(--secondary);
+  width:21px; height:21px; border-radius:999px; cursor:pointer;
+  font:inherit; font-size:15px; line-height:1; padding:0;
+  display:grid; place-items:center;
+}
+.brchip .brx:active{ transform:scale(.9); }
+.brempty{ font-size:13px; font-weight:500; color:var(--secondary); line-height:1.6; }
+.pills.two{ grid-template-columns:repeat(2,1fr); }
+#clearBranches{
+  background:var(--fill); color:var(--text);
+  font-size:14px; padding:12px 14px;
+}
+#mainDia{ font-size:13.5px; text-align:center; }
+
 /* ---------------- موبايل صغير ---------------- */
 @media (max-width:380px){
   .pill{ font-size:12.5px; padding:9px 6px; }
@@ -511,6 +535,25 @@ footer strong{ color:var(--text); font-weight:700; }
 
     <div class="result" id="result" aria-live="polite"></div>
 
+    <div class="card" id="totalCard">
+      <div class="row stack">
+        <div class="row-top">
+          <span class="row-icon icon-count"><span class="i-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5.5H6.6l5.6 6.5-5.6 6.5H18"/></svg></span></span>
+          <span class="row-label" data-i18n="branches"></span>
+        </div>
+        <div class="brlist" id="branchList"></div>
+        <div class="brempty" id="branchEmpty" data-i18n="noBranches"></div>
+        <div class="pills two">
+          <div class="pill"><small data-i18n="total"></small><b id="totalCount">0</b></div>
+          <div class="pill"><small data-i18n="mainDia"></small><b id="mainDia">—</b></div>
+        </div>
+        <button class="btn" id="clearBranches" type="button">
+          <span class="i-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 7h15.6M9.4 7V4.8h5.2V7M6.4 7l.9 12.2h9.4L17.6 7"/></svg></span>
+          <span data-i18n="clearBranches"></span>
+        </button>
+      </div>
+    </div>
+
     <div class="card notice">
       <div class="row">
         <span class="row-icon icon-warn"><span class="i-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.1l9.2 16.2a1.2 1.2 0 01-1 1.8H3.8a1.2 1.2 0 01-1-1.8z" /><path d="M12 8.2v5.4" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.25" fill="#fff"/></svg></span></span>
@@ -557,7 +600,10 @@ footer strong{ color:var(--text); font-weight:700; }
         errSp:'غير متاح', errSpMsg:'اختيار المسافة 3.7 متر أو أكبر متاح في Ordinary Hazard فقط.',
         noCover:'الجدول لا يغطي العدد المدخل', noCoverMsg:'راجع Section 8.2 أو التصميم الهيدروليكي. لا يتم استنتاج قطر أكبر من القيم المدرجة.',
         copy:'نسخ النتيجة', share:'مشاركة', reset:'مسح', copied:'تم نسخ النتيجة', shareTitle:'القطر المقترح',
-        ariaLang:'تغيير اللغة', ariaTheme:'تبديل الوضع الداكن'
+        ariaLang:'تغيير اللغة', ariaTheme:'تبديل الوضع الداكن',
+        branches:'فروع محفوظة — المجموع', noBranches:'لسه مفيش فروع. احسب أي فرع وهيتحفظ هنا تلقائيًا.',
+        total:'إجمالي الرشاشات', mainDia:'قطر ماسورة المين', clearBranches:'مسح كل الفروع',
+        removeBranch:'حذف الفرع', mainNoCover:'خارج نطاق الجدول'
       },
       en: {
         pageTitle:'Sprinkler Pipe Calculator | M. Shaban', title:'Sprinkler Pipe Size Calculator', tagline:'Mohamed Shaban — Mechanical Engineer',
@@ -571,7 +617,10 @@ footer strong{ color:var(--text); font-weight:700; }
         errSp:'Not available', errSpMsg:'Adjacent-sprinkler distance of 3.7 meters or more is available for Ordinary Hazard only.',
         noCover:'Table does not cover this count', noCoverMsg:'See Section 8.2 or a hydraulic design. No larger size is inferred beyond the listed values.',
         copy:'Copy Result', share:'Share', reset:'Reset', copied:'Result copied', shareTitle:'Suggested pipe size',
-        ariaLang:'Switch language', ariaTheme:'Toggle dark mode'
+        ariaLang:'Switch language', ariaTheme:'Toggle dark mode',
+        branches:'Saved branches — total', noBranches:'No branches yet. Calculate a branch and it is saved here automatically.',
+        total:'Total sprinklers', mainDia:'Main pipe size', clearBranches:'Clear all branches',
+        removeBranch:'Remove branch', mainNoCover:'Out of table range'
       }
     };
     let lang = 'ar', lastText = '';
@@ -610,6 +659,7 @@ footer strong{ color:var(--text); font-weight:700; }
       move(); el._move=move;
     }
     const countEl=$('count'), scenarioSelect=$('scenario'), spacingOption=$('spacingOption'), resEl=$('result');
+    const brListEl=$('branchList'), brEmptyEl=$('branchEmpty'), totalEl=$('totalCount'), mainEl=$('mainDia');
     function syncHazard(){
       const o=$('hazardSeg').dataset.value==='ordinary';
       spacingOption.hidden=!o; spacingOption.disabled=!o;
@@ -630,6 +680,43 @@ footer strong{ color:var(--text); font-weight:700; }
     }
     function warn(a,b){ show('<div class="card rcard"><div class="size sm">'+a+'</div><div class="msg">'+b+'</div></div>'); }
 
+    // ---------- الفروع المحفوظة + قطر ماسورة المين ----------
+    const BR_KEY='sprinkler.branches.v1';
+    let branches=[];
+    function loadBranches(){ try{ const r=JSON.parse(localStorage.getItem(BR_KEY)||'[]'); branches=Array.isArray(r)?r.filter(n=>Number.isInteger(n)&&n>0):[]; }catch(_){ branches=[]; } }
+    function saveBranches(){ try{ localStorage.setItem(BR_KEY,JSON.stringify(branches)); }catch(_){} }
+    function addBranch(v){ branches.push(v); saveBranches(); renderBranches(); }
+    function removeBranch(i){ branches.splice(i,1); saveBranches(); renderBranches(); }
+    /* نفس اختيار الجدول المستخدم في calculate() — بدون أي تغيير في القيم أو المعادلات */
+    function mainSize(total){
+      const mat=$('materialSeg').dataset.value, haz=$('hazardSeg').dataset.value, scenario=scenarioSelect.value;
+      let list=(haz==='ordinary'?ordinary:light)[mat];
+      if(scenario==='ceiling'){ list=(haz==='ordinary'?ceilingOrdinary:ceilingLight)[mat]; }
+      if(scenario==='spacing'){
+        if(haz!=='ordinary') return null;
+        list=ordinary[mat].map(x=>({...x,n:spacing[mat][x.d]??x.n}));
+      }
+      return list.find(x=>total<=x.n)||null;
+    }
+    function renderBranches(){
+      const L=I18N[lang];
+      brListEl.innerHTML='';
+      branches.forEach((n,i)=>{
+        const chip=document.createElement('span'); chip.className='brchip';
+        const num=document.createElement('span'); num.textContent=n; chip.appendChild(num);
+        const x=document.createElement('button'); x.type='button'; x.className='brx'; x.textContent='\u00d7';
+        x.setAttribute('aria-label', L.removeBranch); x.onclick=()=>removeBranch(i);
+        chip.appendChild(x); brListEl.appendChild(chip);
+      });
+      brEmptyEl.hidden=branches.length>0;
+      const total=branches.reduce((a,b)=>a+b,0);
+      totalEl.textContent=total;
+      if(!total){ mainEl.textContent='\u2014'; return; }
+      const item=mainSize(total);
+      mainEl.textContent=item?item.d+' ('+item.mm+' mm)':L.mainNoCover;
+    }
+    $('clearBranches').onclick=()=>{ branches=[]; saveBranches(); renderBranches(); };
+
     function calculate(){
       const L=I18N[lang], v=Number(countEl.value), mat=$('materialSeg').dataset.value, scenario=scenarioSelect.value, haz=$('hazardSeg').dataset.value;
       lastText='';
@@ -643,6 +730,7 @@ footer strong{ color:var(--text); font-weight:700; }
       }
       const item=list.find(x=>v<=x.n);
       if(!item){ warn(L.noCover,L.noCoverMsg); return; }
+      addBranch(v);
       lastText=L.shareTitle+': '+item.d+' ('+item.mm+' mm)\n'+mat.toUpperCase()+' | '+label+'\n'+v+' '+L.spr+' (≤ '+item.n+')\n— M. Shaban';
       show(
         '<div class="card rcard"><span class="tag">'+label+'</span><div class="lbl">'+L.sugg+'</div><div class="size">'+item.d+'</div>'
@@ -669,8 +757,10 @@ footer strong{ color:var(--text); font-weight:700; }
       document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
       $('langLabel').textContent=t('langBtn');
       resEl.classList.remove('on'); resEl.innerHTML='';
+      renderBranches();
     }
     $('langToggle').addEventListener('click',()=>{ lang = lang==='ar' ? 'en' : 'ar'; applyLang(); });
+    loadBranches();
     applyLang();
   </script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5eb6768af018741',t:'MTc5NTM4Njg5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5eb6768af018741',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
@@ -705,7 +795,123 @@ function decide(){if(std()){ls(function(){localStorage.setItem(K,"1")});return}
 if(ls(function(){return localStorage.getItem(K)})==="1"){if(dp){ls(function(){localStorage.removeItem(K)})}else{waiting=true;return}}
 var done=false;function show(){if(done)return;done=true;ls(function(){localStorage.removeItem(K)});setTimeout(build,1200)}function hide(){if(done)return;done=true;ls(function(){localStorage.setItem(K,"1")})}
 if(navigator.getInstalledRelatedApps){var to=setTimeout(show,2000);try{navigator.getInstalledRelatedApps().then(function(a){clearTimeout(to);if(a&&a.length)hide();else show()}).catch(function(){clearTimeout(to);show()})}catch(e){clearTimeout(to);show()}}else show()}
-if(document.readyState==="complete")decide();else window.addEventListener("load",decide)})();</script><style id="appbar-css">
+if(document.readyState==="complete")decide();else window.addEventListener("load",decide)})();</script><style id="install-icon-css">
+/* install: icon in the top bar instead of the floating banner */
+#swb #swi{ display:none !important; }
+#swb:not(:has(#swu)):not(.inst-open){ display:none !important; }
+#swb.inst-open #swi{ display:flex !important; }
+/* version label stays in the DOM (cache / update logic) but is not shown */
+#swv{ display:none !important; }
+.inst-wrap{ position:relative; display:none; align-items:center; }
+#btnInstall{ display:inline-flex; align-items:center; justify-content:center; height:33px; width:33px; min-width:33px; padding:0; border:0; border-radius:17px; background:var(--fill); color:var(--text); cursor:pointer; }
+#btnInstall svg{ width:15px; height:15px; }
+#btnInstall:active{ transform:scale(.95); }
+.inst-tip{ position:absolute; top:calc(100% + 8px); inset-inline-end:0; background:rgba(15,23,42,.95); color:#fff; font:600 11.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif; padding:6px 10px; border-radius:9px; white-space:nowrap; opacity:0; transform:translateY(-3px); pointer-events:none; transition:opacity .12s ease, transform .12s ease; z-index:9; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.inst-wrap:hover .inst-tip,.inst-wrap:focus-within .inst-tip{ opacity:1; transform:none; }
+@media (max-width:560px){ .inst-tip{ display:none; } }
+</style>
+<script id="install-icon">
+(function(){
+  var AR='\u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0644\u0644\u0639\u0645\u0644 \u0628\u062f\u0648\u0646 \u0625\u0646\u062a\u0631\u0646\u062a';
+  var EN='You can install it to work without internet';
+  var IK='sprinklerInstalledApp';
+  var wrap=null,bip=null;
+  function isAr(){ var h=document.documentElement; return (h.getAttribute('lang')||'').toLowerCase().indexOf('ar')===0||h.getAttribute('dir')==='rtl'; }
+  function paint(){ var b=document.getElementById('btnInstall'),t=document.getElementById('instTip'); var txt=isAr()?AR:EN; if(t)t.textContent=txt; if(b)b.setAttribute('aria-label',txt); }
+  /* installed state is remembered: set when the app is installed or opened as an app,
+     cleared when the browser offers the install prompt again (= it was uninstalled) */
+  function flag(v){ try{ if(v)localStorage.setItem(IK,'1'); else localStorage.removeItem(IK); }catch(x){} }
+  function flagged(){ try{ return localStorage.getItem(IK)==='1'; }catch(x){ return false; } }
+  function isStd(){ return !!((window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: window-controls-overlay)').matches))||navigator.standalone===true); }
+  /* browsers that install from the browser menu but never fire beforeinstallprompt (iOS Safari) */
+  function manualOk(){ return ('standalone' in navigator); }
+  function showInst(on){ if(isStd()) on=false; if(wrap) wrap.style.display=on?'inline-flex':'none'; }
+  window.addEventListener('beforeinstallprompt',function(e){ if(isStd()) return; bip=e; flag(false); showInst(true); });
+  window.addEventListener('appinstalled',function(){ flag(true); showInst(false); });
+  function boot(){
+    var bar=document.getElementById('appbar'); if(!bar) return setTimeout(boot,250);
+    if(document.getElementById('instWrap')){ paint(); return; }
+    var group=bar.querySelector('.ab-end')||bar;
+    wrap=document.createElement('span'); wrap.className='inst-wrap'; wrap.id='instWrap';
+    wrap.innerHTML='<button type="button" id="btnInstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 17v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V17"/></svg></button><span class="inst-tip" id="instTip"></span>';
+    group.appendChild(wrap);
+    if(isStd()){ flag(true); showInst(false); }
+    else if(flagged()&&!bip){ showInst(false); }
+    else if(bip||manualOk()){ showInst(true); }
+    else { showInst(false); }
+    try{
+      if(navigator.getInstalledRelatedApps&&!isStd()){
+        navigator.getInstalledRelatedApps().then(function(a){ if(a&&a.length){ flag(true); showInst(false); } }).catch(function(){});
+      }
+    }catch(x){}
+    wrap.querySelector('#btnInstall').addEventListener('click',function(){
+      var ev=bip;
+      if(ev&&typeof ev.prompt==='function'){ try{ ev.prompt(); if(ev.userChoice) ev.userChoice.then(function(c){ bip=null; if(c&&c.outcome==='accepted'){ flag(true); showInst(false); } }); return; }catch(x){} }
+      var sb=document.getElementById('swb'); if(sb) sb.classList.add('inst-open');
+      var i=document.querySelector('#swi button.i'); if(i){ try{ i.click(); }catch(x){} }
+    });
+    paint();
+    try{ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']}); }catch(x){}
+  }
+  boot();
+})();
+</script><style id="guide-video-css">
+/* video button in the top bar + the sheet it opens (same look as the HAP tool) */
+#btnVideo{ display:inline-flex; align-items:center; gap:6px; height:33px; padding:0 11px; border:0; border-radius:17px; background:var(--fill); color:var(--blue); font:700 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif; cursor:pointer; white-space:nowrap; }
+#btnVideo svg{ width:14px; height:14px; flex:none; display:block; }
+#btnVideo:active{ transform:scale(.95); }
+.vid-wrap{ display:inline-flex; align-items:center; }
+@media (max-width:560px){ #btnVideo{ width:33px; min-width:33px; padding:0; } #btnVideo span{ display:none; } }
+.vback{ position:fixed; inset:0; z-index:2147483200; background:rgba(0,0,0,.42); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s ease; }
+.vback.open{ opacity:1; pointer-events:auto; }
+@media (min-width:560px){ .vback{ align-items:center; } }
+.vsheet{ position:relative; background:var(--card); width:100%; max-width:440px; border-radius:20px 20px 0 0; padding:18px 16px 22px; box-shadow:0 -8px 30px rgba(0,0,0,.25); transform:translateY(16px); transition:transform .26s cubic-bezier(.32,.72,0,1); }
+.vback.open .vsheet{ transform:none; }
+@media (min-width:560px){ .vsheet{ border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.28); } }
+.vtitle{ font-size:17px; font-weight:800; color:var(--text); margin:0 0 12px; padding-inline-end:38px; }
+.vclose{ position:absolute; top:10px; inset-inline-end:10px; width:30px; height:30px; border-radius:50%; border:1px solid var(--separator); background:var(--fill); color:var(--secondary); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+.vclose svg{ width:13px; height:13px; display:block; }
+.vclose:hover{ background:var(--red); color:#fff; border-color:transparent; }
+.vid{ display:block; width:100%; border-radius:14px; background:#000; }
+</style>
+<script id="guide-video">
+(function(){
+  var FILE='usage-guide.mp4';
+  var AR='\u0634\u0631\u062d \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645';
+  var EN='How to use';
+  var btn=null,back=null,vid=null;
+  function isAr(){ var h=document.documentElement; return (h.getAttribute('lang')||'').toLowerCase().indexOf('ar')===0||h.getAttribute('dir')==='rtl'; }
+  function paint(){ var t=isAr()?AR:EN;
+    if(btn){ var s=btn.querySelector('span'); if(s)s.textContent=t; btn.setAttribute('aria-label',t); btn.title=t; }
+    var h=document.getElementById('vidTitle'); if(h)h.textContent=t; }
+  function build(){
+    if(back) return;
+    back=document.createElement('div'); back.className='vback'; back.id='vback';
+    back.innerHTML='<div class="vsheet" role="dialog" aria-modal="true" aria-labelledby="vidTitle"><div class="vtitle" id="vidTitle"></div><button type="button" class="vclose" id="vidClose" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video class="vid" id="vidEl" controls playsinline preload="metadata" src="'+FILE+'"></video></div>';
+    document.body.appendChild(back);
+    vid=back.querySelector('#vidEl');
+    back.querySelector('#vidClose').addEventListener('click',close);
+    back.addEventListener('click',function(e){ if(e.target===back) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.keyCode===27) close(); });
+  }
+  function open(){ build(); paint(); back.classList.add('open');
+    try{ vid.currentTime=0; var p=vid.play(); if(p&&p.catch)p.catch(function(){}); }catch(x){} }
+  function close(){ if(!back) return; back.classList.remove('open'); try{ vid.pause(); }catch(x){} }
+  function boot(){
+    var bar=document.getElementById('appbar'); if(!bar) return setTimeout(boot,250);
+    if(document.getElementById('btnVideo')){ paint(); return; }
+    var group=bar.querySelector('.ab-end')||bar;
+    var w=document.createElement('span'); w.className='vid-wrap'; w.id='vidWrap';
+    w.innerHTML='<button type="button" id="btnVideo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.2l6-3.2v10l-6-3.2"/></svg><span></span></button>';
+    group.appendChild(w);
+    btn=w.querySelector('#btnVideo');
+    btn.addEventListener('click',open);
+    paint();
+    try{ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']}); }catch(x){}
+  }
+  boot();
+})();
+</script><style id="appbar-css">
 :root{--ab-h:42px}
 #appbar{position:fixed;top:0;left:0;right:0;z-index:2147482000;box-sizing:border-box;height:calc(var(--swh,0px) + var(--ab-h));padding:var(--swh,0px) 9px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr;background:var(--card,#fff);background:color-mix(in srgb,var(--card,#fff) 97%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-bottom:1px solid var(--separator,#e5e5ea)}
 #appbar .ab-group{display:flex;align-items:center;gap:6px;min-width:0}
@@ -753,7 +959,7 @@ function fill(){var ok=true;
  ok=place(CFG.theme,B,'round')&&ok;
  if(CFG.guide)ok=place(CFG.guide,B,'pill')&&ok;
  /* keep order: lang, refresh, theme, guide */
- var ls=[CFG.lang,'#refreshBtn',CFG.theme,CFG.guide].filter(Boolean).map(function(s){return document.querySelector(s)});
+ var ls=['#instWrap',CFG.lang,'#refreshBtn',CFG.theme,CFG.guide,'#vidWrap'].filter(Boolean).map(function(s){return document.querySelector(s)});
  ls.forEach(function(e){if(e&&e.parentNode===B)B.appendChild(e)});
  return ok}
 function init(){document.body.insertBefore(bar,document.body.firstChild);lab();fill();
