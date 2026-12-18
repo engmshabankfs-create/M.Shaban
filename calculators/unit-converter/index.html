@@ -2842,7 +2842,7 @@ window.LOGO_DARK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApQAAADuCAMAAA
   };
 
   const state = {
-    lang: 'ar',
+    lang: (localStorage.getItem('uc_lang') === 'en' ? 'en' : 'ar'),
     theme: localStorage.getItem('uc_theme') || 'light',
     catId: null,
     fromId: null,
