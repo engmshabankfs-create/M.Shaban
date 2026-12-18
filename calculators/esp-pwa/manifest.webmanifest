@@ -1,6 +1,6 @@
 {
   "name": "ESP Calculator - Mohamed Shaban",
-  "short_name": "ESP Calc",
+  "short_name": "ESP",
   "start_url": "./esp.html",
   "scope": "./",
   "id": "./esp.html",
