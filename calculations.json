@@ -2,54 +2,48 @@
   {
     "title_en": "ESP Calculator",
     "title_ar": "حاسبة الضغط الإستاتيكي",
-    "subtitle_en": "Duct Static Pressure",
-    "subtitle_ar": "فقد الضغط في مجاري الهواء",
     "icon": "fa-fan",
+    "icon_img": "calculators/esp-pwa/icons/icon-192.png",
     "color": "#FF9F0A",
     "url": "calculators/esp-pwa/esp.html"
   },
   {
     "title_en": "Sprinkler Pipe Size",
     "title_ar": "أقطار مواسير الرشاشات",
-    "subtitle_en": "Fire Fighting",
-    "subtitle_ar": "مكافحة الحريق",
     "icon": "fa-droplet",
+    "icon_img": "calculators/sprinkler/icons/icon-192.png",
     "color": "#0A84FF",
     "url": "calculators/sprinkler/"
   },
   {
     "title_en": "Giant Unit Converter",
     "title_ar": "محوّل الوحدات العملاق",
-    "subtitle_en": "50 categories • 500+ units",
-    "subtitle_ar": "50 فئة • +500 وحدة",
     "icon": "fa-right-left",
+    "icon_img": "calculators/unit-converter/icons/icon-192.png",
     "color": "#34C759",
     "url": "calculators/unit-converter/"
   },
   {
     "title_en": "Most Popular Free AI Websites",
     "title_ar": "أشهر مواقع الذكاء الاصطناعي المجانية",
-    "subtitle_en": "10 categories • 500 sites",
-    "subtitle_ar": "10 أقسام • 500 موقع",
     "icon": "fa-robot",
+    "icon_img": "calculators/ai/icons/icon-192.png",
     "color": "#AF52DE",
     "url": "calculators/ai/"
   },
   {
-    "title_en": "HAP Load",
-    "title_ar": "هاب لود",
-    "subtitle_en": "HAP Loads Data Entry",
-    "subtitle_ar": "إدخال بيانات أحمال HAP",
+    "title_en": "HAP Loads Data Entry",
+    "title_ar": "إدخال بيانات أحمال HAP",
     "icon": "fa-fan",
+    "icon_img": "calculators/hap-loads/icons/icon-192.png",
     "color": "#30B0C7",
     "url": "calculators/hap-loads/"
   },
   {
     "title_en": "Cooling Loads Rules of Thumb",
     "title_ar": "أحمال التبريد الاسترشادية",
-    "subtitle_en": "Rules of Thumb • 26 types",
-    "subtitle_ar": "قيم استرشادية • 26 نوع مبنى",
     "icon": "fa-snowflake",
+    "icon_img": "calculators/cooling-loads/icons/icon-192.png",
     "color": "#5AC8FA",
     "url": "calculators/cooling-loads/"
   }
