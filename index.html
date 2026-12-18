@@ -1260,6 +1260,11 @@
     white-space:normal;
   }
   .row-icon svg.fa-ico, .row-icon > svg{ flex-shrink:0; }
+
+  /* tool app icons: each tool shows its own icon instead of the generic glyph */
+  .row-icon.has-app{ background:none; padding:0; overflow:hidden; }
+  html .row-icon.has-app{ background:none; }
+  .row-icon.has-app img{ width:34px; height:34px; border-radius:9px; object-fit:cover; display:block; }
 </style>
 </head>
 <body>
@@ -2403,9 +2408,13 @@
         const sub = c['subtitle_' + lang] || c.subtitle || '';
         const color = c.color || '#8E8E93';
         const icon = c.icon || 'fa-calculator';
+        const iconImg = c.icon_img || '';
+        const iconHtml = iconImg
+          ? `<span class="row-icon has-app"><img src="${escapeHtml(iconImg)}" alt="" loading="lazy"></span>`
+          : `<span class="row-icon" style="--tile:${escapeHtml(color)}">${faIcon(icon)}</span>`;
         return `
       <a class="row" href="${escapeHtml(calcHref(c.url))}">
-        <span class="row-icon" style="--tile:${escapeHtml(color)}">${faIcon(icon)}</span>
+        ${iconHtml}
         <span class="row-label">${escapeHtml(title)}${sub ? `<span class="row-sub">${escapeHtml(sub)}</span>` : ''}</span>
         <svg class="row-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>`;
