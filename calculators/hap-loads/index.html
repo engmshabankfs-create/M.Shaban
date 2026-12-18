@@ -3121,7 +3121,7 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
 </style>
 <style id="appbar-tiles">
 #appbar .bar-tile{ display:inline-flex !important; align-items:center; justify-content:center; width:33px !important; min-width:33px !important; height:33px !important; min-height:33px !important; padding:0 !important; border-radius:17px !important; background:var(--fill) !important; box-shadow:none !important; flex:none !important; gap:0 !important; }
-#appbar .ab-start > #btnBack{ order:1 } #appbar .ab-start > .hist-undo{ order:2 } #appbar .ab-start > .hist-redo{ order:3 } #appbar .ab-start > #btnPrint{ order:4 }
+#appbar .ab-start > #btnBack{ order:1 } #appbar .ab-start > .hist-undo{ order:2 } #appbar .ab-start > .hist-redo{ order:3 } #appbar .ab-start > #btnPrintBar{ order:4 }
 #appbar .ab-end #instWrap{ order:1 } #appbar .ab-end #btnEntryPencil{ order:2 } #appbar .ab-end #btnHome{ order:3 } #appbar .ab-end #btnGuide{ order:4 } #appbar .ab-end #btnRefresh{ order:5 } #appbar .ab-end #btnTheme{ order:6 } #appbar .ab-end #btnLang{ order:7 }
 #appbar .bar-tile svg{ width:15px !important; height:15px !important; }
 #appbar .bar-tile > span{ display:none !important; }
@@ -3136,7 +3136,16 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
   function fill(){
     grab('#btnBack',a); grab('.hist-undo',a); grab('.hist-redo',a);
     var pb=document.getElementById('btnPrint');
-    if(pb){ if(!pb.classList.contains('bar-tile'))pb.classList.add('bar-tile'); if(pb.parentNode!==a)a.appendChild(pb); }
+    if(pb){ pb.style.setProperty('display','none','important'); pb.setAttribute('aria-hidden','true'); }
+    var pbar=document.getElementById('btnPrintBar');
+    if(!pbar){
+      pbar=document.createElement('button'); pbar.type='button'; pbar.id='btnPrintBar'; pbar.className='bar-tile';
+      pbar.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/><circle cx="17" cy="12" r=".75" fill="currentColor" stroke="none"/></svg>';
+      var pt=(document.documentElement.lang||'').indexOf('ar')===0?'\u0637\u0628\u0627\u0639\u0629':'Print';
+      pbar.title=pt; pbar.setAttribute('aria-label',pt);
+      pbar.addEventListener('click',function(){ var t=document.getElementById('btnPrint'); if(t) t.click(); });
+    }
+    if(pbar.parentNode!==a) a.appendChild(pbar);
     var cl=document.querySelector('.corner-cluster'); if(cl&&cl.parentNode!==b) b.appendChild(cl);
     var host=cl||b;
     var hm=document.getElementById('btnHome');
@@ -3145,7 +3154,7 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
     /* right side, left to right: install, entry pencil, home, video, refresh, theme, language */
     ['#btnHome','#btnGuide'].forEach(function(sel){ var el=document.querySelector(sel); if(el&&el.parentNode!==host)host.appendChild(el); });
     /* left side, left to right: back, undo, redo, print */
-    ['#btnBack','.hist-undo','.hist-redo','#btnPrint'].forEach(function(sel){ var el=document.querySelector(sel); if(el&&el.parentNode!==a)a.appendChild(el); });
+    ['#btnBack','.hist-undo','.hist-redo','#btnPrintBar'].forEach(function(sel){ var el=document.querySelector(sel); if(el&&el.parentNode!==a)a.appendChild(el); });
     return !!(document.querySelector('.hist-undo')&&document.querySelector('.hist-redo'));
   }
   if(!fill()){
