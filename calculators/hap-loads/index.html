@@ -3119,6 +3119,13 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
 }
 @media (max-width:999px){ body.ent-docked{ padding-left:0 !important; } }
 </style>
+<style id="appbar-tiles">
+#appbar .bar-tile{ display:inline-flex !important; align-items:center; justify-content:center; width:33px !important; min-width:33px !important; height:33px !important; min-height:33px !important; padding:0 !important; border-radius:17px !important; background:var(--fill) !important; box-shadow:none !important; flex:none !important; gap:0 !important; }
+#appbar .ab-start > #btnBack{ order:1 } #appbar .ab-start > .hist-undo{ order:2 } #appbar .ab-start > .hist-redo{ order:3 } #appbar .ab-start > #btnPrint{ order:4 }
+#appbar .ab-end #instWrap{ order:1 } #appbar .ab-end #btnEntryPencil{ order:2 } #appbar .ab-end #btnHome{ order:3 } #appbar .ab-end #btnGuide{ order:4 } #appbar .ab-end #btnRefresh{ order:5 } #appbar .ab-end #btnTheme{ order:6 } #appbar .ab-end #btnLang{ order:7 }
+#appbar .bar-tile svg{ width:15px !important; height:15px !important; }
+#appbar .bar-tile > span{ display:none !important; }
+</style>
 <script id="appbar-js">
 (function(){
   var bar=document.createElement('header'); bar.id='appbar';
@@ -3128,13 +3135,22 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
   function grab(sel,to){ var el=document.querySelector(sel); if(el&&el.parentNode!==to) to.appendChild(el); return !!el; }
   function fill(){
     grab('#btnBack',a); grab('.hist-undo',a); grab('.hist-redo',a);
+    var pb=document.getElementById('btnPrint');
+    if(pb){ if(!pb.classList.contains('bar-tile'))pb.classList.add('bar-tile'); if(pb.parentNode!==a)a.appendChild(pb); }
     var cl=document.querySelector('.corner-cluster'); if(cl&&cl.parentNode!==b) b.appendChild(cl);
-    grab('#btnGuide',b);
+    var host=cl||b;
+    var hm=document.getElementById('btnHome');
+    if(hm){ if(!hm.classList.contains('bar-tile'))hm.classList.add('bar-tile'); if(hm.parentNode!==host)host.appendChild(hm); }
+    var gd=document.getElementById('btnGuide'); if(gd&&gd.parentNode!==host)host.appendChild(gd);
+    /* right side, left to right: install, entry pencil, home, video, refresh, theme, language */
+    ['#btnHome','#btnGuide'].forEach(function(sel){ var el=document.querySelector(sel); if(el&&el.parentNode!==host)host.appendChild(el); });
+    /* left side, left to right: back, undo, redo, print */
+    ['#btnBack','.hist-undo','.hist-redo','#btnPrint'].forEach(function(sel){ var el=document.querySelector(sel); if(el&&el.parentNode!==a)a.appendChild(el); });
     return !!(document.querySelector('.hist-undo')&&document.querySelector('.hist-redo'));
   }
   if(!fill()){
     var n=0, iv=setInterval(function(){ if(fill()||++n>40) clearInterval(iv); },150);
-    new MutationObserver(function(){ fill(); }).observe(document.body,{childList:true});
+    new MutationObserver(function(){ fill(); }).observe(bar,{childList:true,subtree:true});
   }
 })();
 </script>
