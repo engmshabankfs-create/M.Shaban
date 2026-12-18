@@ -1,6 +1,6 @@
 {
-  "name": "محوّل الوحدات العملاق",
-  "short_name": "Unit Converter",
+  "name": "Giant Unit Converter",
+  "short_name": "Converter",
   "id": "./",
   "start_url": "./",
   "scope": "./",
