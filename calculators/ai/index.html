@@ -2046,6 +2046,14 @@ html body #appbar .ab-back svg:not(.ab-chev):not(:only-of-type){display:none!imp
 html body #appbar .ab-back .ab-chev{display:block!important;width:17px;height:17px}
 @media (max-width:560px){#appbar{padding-inline:7px;gap:4px}#appbar .ab-group{gap:5px}html body #appbar .ab-pill{width:33px!important;min-width:33px!important;padding:0!important;font-size:0!important;gap:0}}
 @media print{#appbar{display:none!important}}
+html body #appbar .ab-end > #instWrap{order:1}
+html body #appbar .ab-end > #homeBtn{order:2}
+html body #appbar .ab-end > #vidWrap,html body #appbar .ab-end > #guideBtn,html body #appbar .ab-end > .guide-btn,html body #appbar .ab-end > .vid-pill{order:3}
+html body #appbar .ab-end > #refreshBtn{order:4}
+html body #appbar .ab-end > #themeToggle,html body #appbar .ab-end > #themeBtn,html body #appbar .ab-end > .esp-themebtn{order:5}
+html body #appbar .ab-end > #langToggle,html body #appbar .ab-end > #langBtn,html body #appbar .ab-end > .lg-pill{order:6}
+html body #appbar .ab-start > #btnUndo{order:2}
+html body #appbar .ab-start > #btnRedo{order:3}
 body.chat-open #appbar{opacity:0;pointer-events:none}
 </style>
 <script id="appbar-js">(function(){
@@ -2061,7 +2069,12 @@ function isAr(){var h=document.documentElement;return (h.lang||'').toLowerCase()
 var rb=document.createElement('button');rb.type='button';rb.id='refreshBtn';rb.className='ab-item ab-round';
 rb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 rb.style.color='var(--text,#1c1c1e)';
-function lab(){var t=isAr()?'\u062a\u062d\u062f\u064a\u062b \u0625\u062c\u0628\u0627\u0631\u064a (Ctrl+Shift+R)':'Force refresh (Ctrl+Shift+R)';rb.title=t;rb.setAttribute('aria-label',t)}
+function lab(){var t=isAr()?'\u062a\u062d\u062f\u064a\u062b \u0625\u062c\u0628\u0627\u0631\u064a (Ctrl+Shift+R)':'Force refresh (Ctrl+Shift+R)';rb.title=t;rb.setAttribute('aria-label',t);
+ var ht=isAr()?'\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629':'Home';hb.title=ht;hb.setAttribute('aria-label',ht)}
+var hb=document.createElement('button');hb.type='button';hb.id='homeBtn';hb.className='ab-item ab-round';
+hb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.6 21v-6h4.8v6"/></svg>';
+hb.style.color='var(--text,#1c1c1e)';
+hb.addEventListener('click',function(){location.href='../../index.html'});
 function wipe(){var p=[];
  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){return r.scope===scope}).map(function(r){return r.unregister()}))}).catch(function(){}));
  if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf(PFX)===0}).map(function(k){return caches.delete(k)}))}).catch(function(){}));
@@ -2079,13 +2092,13 @@ function fill(){var ok=true;
  if(rb.parentNode!==B)B.appendChild(rb);
  ok=place(CFG.theme,B,'round')&&ok;
  if(CFG.guide)ok=place(CFG.guide,B,'pill')&&ok;
- /* keep order: lang, refresh, theme, guide */
- var ls=[CFG.lang,'#refreshBtn',CFG.theme,CFG.guide].filter(Boolean).map(function(s){return document.querySelector(s)});
- ls.forEach(function(e){if(e&&e.parentNode===B)B.appendChild(e)});
+ if(hb.parentNode!==B)B.appendChild(hb);
+ /* keep order (left to right): home, video, refresh, theme, language */
+ var ls=['#homeBtn',CFG.guide,'#refreshBtn',CFG.theme,CFG.lang].filter(Boolean).map(function(s){return document.querySelector(s)});
  return ok}
 function init(){document.body.insertBefore(bar,document.body.firstChild);lab();fill();
  var n=0,iv=setInterval(function(){fill();lab();if(++n>40)clearInterval(iv)},150);
- try{new MutationObserver(function(){fill()}).observe(document.body,{childList:true})}catch(e){}
+ try{new MutationObserver(function(){fill()}).observe(bar,{childList:true,subtree:true})}catch(e){}
  document.addEventListener('click',function(){setTimeout(lab,60)},true)}
 ready(init);
 })();</script>
