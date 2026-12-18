@@ -43,5 +43,14 @@
     "icon": "fa-fan",
     "color": "#30B0C7",
     "url": "calculators/hap-loads/"
+  },
+  {
+    "title_en": "Cooling Loads",
+    "title_ar": "أحمال التبريد الاسترشادية",
+    "subtitle_en": "Rules of Thumb • 26 types",
+    "subtitle_ar": "قيم استرشادية • 26 نوع مبنى",
+    "icon": "fa-snowflake",
+    "color": "#5AC8FA",
+    "url": "calculators/cooling-loads/"
   }
 ]
