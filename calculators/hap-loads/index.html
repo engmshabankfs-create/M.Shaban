@@ -1636,24 +1636,25 @@ function _0x11b3(){var _0x6f4bbc=['mJm0mtm2ognIA1HqCa','oty4odzoCK5YBNe','zg9JDw
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<div class="wrap">
-  <div class="top-nav">
-  <button class="guide-btn" id="btnGuide" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.2l6-3.2v10l-6-3.2"/></svg>
-    <span id="lblGuide">شرح الاستخدام</span>
-  </button>
-  <span class="topnav-spacer"></span>
-  <div class="corner-cluster">
+<header id="appbar" role="banner"><div class="ab-group ab-start"><button class="back-btn" id="btnBack" type="button" aria-label="Back">
+    <svg class="chev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <span id="backLabel">Back</span>
+  </button></div><div class="ab-group ab-end"><div class="corner-cluster">
   <button class="lang-btn" id="btnLang" type="button" aria-label="Switch to English">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19z"/></svg>
     <span id="langLabel">English</span>
   </button>
   <button class="theme-btn" id="btnTheme" type="button" aria-label="theme"></button>
-  </div>
-  <button class="back-btn" id="btnBack" type="button" aria-label="Back">
-    <svg class="chev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-    <span id="backLabel">Back</span>
-  </button>
+  </div><button class="guide-btn" id="btnGuide" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.2l6-3.2v10l-6-3.2"/></svg>
+    <span id="lblGuide">شرح الاستخدام</span>
+  </button></div></header>
+<div class="wrap">
+  <div class="top-nav">
+  
+  <span class="topnav-spacer"></span>
+  
+  
   </div>
 
   <div class="brand">
@@ -3128,10 +3129,10 @@ body.zt-wide{ --zone-cur:min(440px,94vw); }
 </style>
 <script id="appbar-js">
 (function(){
-  var bar=document.createElement('header'); bar.id='appbar';
-  var a=document.createElement('div'); a.className='ab-group ab-start';
-  var b=document.createElement('div'); b.className='ab-group ab-end';
-  bar.appendChild(a); bar.appendChild(b); document.body.insertBefore(bar,document.body.firstChild);
+  var bar=document.getElementById('appbar'); if(!bar){ bar=document.createElement('header'); bar.id='appbar'; }
+  var a=bar.querySelector('.ab-start'); if(!a){ a=document.createElement('div'); a.className='ab-group ab-start'; bar.appendChild(a); }
+  var b=bar.querySelector('.ab-end'); if(!b){ b=document.createElement('div'); b.className='ab-group ab-end'; bar.appendChild(b); }
+  if(!bar.parentNode){ bar.appendChild(a); bar.appendChild(b); document.body.insertBefore(bar,document.body.firstChild); }
   function grab(sel,to){ var el=document.querySelector(sel); if(el&&el.parentNode!==to) to.appendChild(el); return !!el; }
   function fill(){
     grab('#btnBack',a); grab('.hist-undo',a); grab('.hist-redo',a);
