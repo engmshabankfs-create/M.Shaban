@@ -1,0 +1,51 @@
+name: one-off esp notranslate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the patch
+        run: |
+          cat > /tmp/p.py <<'PY'
+          import sys, io
+          FILES = ["calculators/esp-pwa/esp.html", "calculators/esp-pwa/esp-mobile.html"]
+          SW = "calculators/esp-pwa/sw.js"
+          OLD = '<html lang="en">'
+          NEW = '<html lang="en" translate="no" class="notranslate">'
+          for f in FILES:
+              s = io.open(f, encoding="utf-8").read()
+              if s.count(OLD) != 1:
+                  print("FAIL", f, s.count(OLD)); sys.exit(1)
+              io.open(f, "w", encoding="utf-8").write(s.replace(OLD, NEW, 1))
+              print("patched", f)
+          s = io.open(SW, encoding="utf-8").read()
+          if 'CACHE="esp-0.14"' not in s:
+              print("FAIL sw"); sys.exit(1)
+          io.open(SW, "w", encoding="utf-8").write(s.replace('CACHE="esp-0.14"', 'CACHE="esp-0.15"', 1))
+          print("patched", SW)
+          PY
+          python3 /tmp/p.py
+          grep -c 'translate="no" class="notranslate"' calculators/esp-pwa/esp.html calculators/esp-pwa/esp-mobile.html
+          head -1 calculators/esp-pwa/sw.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "engmshabankfs-create"
+          git config user.email "engmshabankfs-create@users.noreply.github.com"
+          git add calculators/esp-pwa/esp.html calculators/esp-pwa/esp-mobile.html calculators/esp-pwa/sw.js
+          git commit -m "ESP: block Google Translate on the page (html translate=no notranslate), cache esp-0.15"
+          git push
+
+      - name: Remove the one-off patch workflow
+        run: |
+          git rm -q .github/workflows/patch-esp-notranslate.yml
+          git commit -m "Remove the one-off ESP notranslate patch workflow"
+          git push
