@@ -1,0 +1,108 @@
+name: one-off esp icon order and reset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the patch
+        run: |
+          cat > /tmp/p.py <<'PY'
+          #!/usr/bin/env python3
+          # ESP (esp.html + esp-mobile.html):
+          #  1) app-bar icon order -> lang, theme, refresh, print, install, usage
+          #  2) the page's own "Reset" button moves into the app bar next to Back (label stays "Reset")
+          #  3) cache bump esp-0.13 -> esp-0.14
+          # Run from the repo root.
+          import sys, io
+
+          FILES = ["calculators/esp-pwa/esp.html", "calculators/esp-pwa/esp-mobile.html"]
+          SW = "calculators/esp-pwa/sw.js"
+
+          # --- 1) order ---------------------------------------------------------------
+          S3 = "/* keep order: lang, refresh, theme, guide */\n var ls=[CFG.lang,'#refreshBtn',CFG.theme,CFG.guide]"
+          R3 = "/* keep order: lang, theme, refresh, guide */\n var ls=[CFG.lang,CFG.theme,'#refreshBtn',CFG.guide]"
+
+          S4 = "var th=bar.querySelector('.esp-themebtn');\n    if(btn.parentNode!==g) g.appendChild(btn);"
+          R4 = "var th=bar.querySelector('#refreshBtn')||bar.querySelector('.esp-themebtn');\n    if(btn.parentNode!==g) g.appendChild(btn);"
+
+          # --- 2) Reset into the app bar ---------------------------------------------
+          S5 = "</body></html>"
+          BLOCK = """</body><style id="ab-reset-css">
+          html body #appbar .ab-reset{font-weight:700;font-size:12px!important;width:auto!important;min-width:0!important;padding:0 10px!important;gap:5px!important}
+          html body #appbar .ab-reset svg{width:14px;height:14px}
+          .esp-actions[data-ms-empty="1"]{display:none!important}
+          @media print{#abReset{display:none!important}}
+          </style>
+          <script id="ab-reset-js">(function(){
+          var HID='data-ms-hidden';
+          var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+          function src(){ var acts=document.querySelectorAll('.esp-actions');
+            for(var i=0;i<acts.length;i++){ var bs=acts[i].querySelectorAll('.file-button');
+              for(var j=0;j<bs.length;j++){ var t=(bs[j].textContent||'').toLowerCase();
+                if(/reset|\\u0625\\u0639\\u0627\\u062f\\u0629 \\u0636\\u0628\\u0637/.test(t)) return {el:bs[j],acts:acts[i]}; } } return null; }
+          var btn=null;
+          function build(){ if(btn) return btn;
+            btn=document.createElement('button'); btn.type='button'; btn.id='abReset';
+            btn.className='ab-item ab-pill ab-reset';
+            btn.innerHTML=ICON+'<span>Reset</span>'; btn.title='Reset'; btn.setAttribute('aria-label','Reset');
+            btn.addEventListener('click',function(){ var s=src(); if(s&&s.el) s.el.click(); });
+            return btn; }
+          function place(){ var bar=document.getElementById('appbar'); if(!bar) return;
+            var A=bar.querySelector('.ab-start')||bar; var b=build();
+            var back=A.querySelector('.ab-back');
+            if(b.parentNode!==A) A.appendChild(b);
+            if(back&&b.previousElementSibling!==back) A.insertBefore(b,back.nextSibling);
+            var s=src(); if(s){ if(s.el.getAttribute(HID)!=='1') s.el.setAttribute(HID,'1');
+              if(s.acts&&s.acts.getAttribute('data-ms-empty')!=='1') s.acts.setAttribute('data-ms-empty','1'); } }
+          function boot(){ if(!document.getElementById('appbar')) return setTimeout(boot,150);
+            place(); var n=0,iv=setInterval(function(){ place(); if(++n>60) clearInterval(iv); },150);
+            try{ new MutationObserver(function(){ place(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+          boot();
+          })();</script></html>"""
+
+          PAIRS = [(S3, R3), (S4, R4), (S5, BLOCK)]
+
+          for f in FILES:
+              s = io.open(f, encoding="utf-8").read()
+              for old, new in PAIRS:
+                  n = s.count(old)
+                  if n != 1:
+                      print("FAIL %s: anchor count %d for %r" % (f, n, old[:60]))
+                      sys.exit(1)
+              for old, new in PAIRS:
+                  s = s.replace(old, new, 1)
+              io.open(f, "w", encoding="utf-8").write(s)
+              print("patched", f, len(s))
+
+          s = io.open(SW, encoding="utf-8").read()
+          if 'CACHE="esp-0.13"' not in s:
+              print("FAIL sw cache anchor missing")
+              sys.exit(1)
+          io.open(SW, "w", encoding="utf-8").write(s.replace('CACHE="esp-0.13"', 'CACHE="esp-0.14"', 1))
+          print("patched", SW)
+          PY
+          python3 /tmp/p.py
+          grep -c "abReset" calculators/esp-pwa/esp.html calculators/esp-pwa/esp-mobile.html
+          head -1 calculators/esp-pwa/sw.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "engmshabankfs-create"
+          git config user.email "engmshabankfs-create@users.noreply.github.com"
+          git add calculators/esp-pwa/esp.html calculators/esp-pwa/esp-mobile.html calculators/esp-pwa/sw.js
+          git commit -m "ESP: app-bar icon order (language, theme, refresh, print, install, guide) and Reset moved into the bar next to Back"
+          git push
+
+      - name: Remove the one-off patch workflow
+        run: |
+          git rm -q .github/workflows/patch-esp-order-reset.yml
+          git commit -m "Remove the one-off ESP order/reset patch workflow"
+          git push
