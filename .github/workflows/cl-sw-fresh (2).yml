@@ -1,0 +1,36 @@
+name: cl-sw-fresh
+on:
+  push:
+    paths:
+      - '.github/workflows/cl-sw-fresh.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the service worker cache fresh bytes on install
+        run: |
+          python3 - <<'PYEOF'
+          p = 'calculators/cooling-loads/sw.js'
+          s = open(p, encoding='utf-8').read()
+          old = 'c.addAll(SHELL)'
+          new = 'c.addAll(SHELL.map(u=>new Request(new URL(u,self.location.href).href,{cache:"reload"})))'
+          if old in s:
+              s = s.replace(old, new)
+              print('install fetch patched')
+          else:
+              print('install line not found; unchanged')
+          s = s.replace('const CACHE="cooling-loads-1.9"', 'const CACHE="cooling-loads-1.10"')
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s.split('\n')[0])
+          PYEOF
+      - name: Commit and remove this workflow
+        run: |
+          git config user.name "instinct-fix"
+          git config user.email "actions@users.noreply.github.com"
+          git rm --quiet .github/workflows/cl-sw-fresh.yml
+          git add -A
+          git commit -m "Cooling Loads: service worker installs fresh files (cache reload) so updates actually land; cache 1.10"
+          git push
