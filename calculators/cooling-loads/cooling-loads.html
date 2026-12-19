@@ -816,10 +816,19 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
 .entry-main{padding:0;display:flex;flex-direction:column;gap:18px}
 .erow1{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px;align-items:end;flex-wrap:unset}
 .fld-type{grid-column:span 5;flex:unset}.fld-case{grid-column:span 3;flex:unset}.fld-name{grid-column:span 4;flex:unset}
-.flds-dyn{grid-column:span 10;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end;flex:unset}
-.flds-dyn>.fld{min-width:0}
-.fld-add{grid-column:span 2;align-self:end}
-.fld-add .calcbtn{width:100%;height:44px;min-width:0;padding:0 12px;font-size:14px;font-weight:800;background:var(--blue);box-shadow:0 5px 14px rgba(0,122,255,.30)}
+@media(min-width:721px){
+.flds-dyn{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;flex:unset;min-width:0}
+.flds-dyn>.fld{min-width:0;flex:0 1 auto;flex-direction:row;align-items:center;gap:10px}
+.flds-dyn.multi>.fld{flex:1 1 100%}
+.flds-dyn>.fld>.lblrow{flex:0 0 auto;margin:0}
+.flds-dyn>.fld>.lblrow .lbl{margin:0}
+.flds-dyn>.fld>.inrow{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.flds-dyn>.fld>.inrow .numin{width:420px;max-width:100%}
+.flds-dyn>.fld>.conv{flex:0 0 auto}
+.flds-dyn>.fld+.fld{margin-top:0}
+.fld-add{flex:0 0 auto;align-self:center;margin-top:0;margin-inline-start:0;justify-self:start}
+.fld-add .calcbtn{width:auto;height:48px;min-width:120px;padding:0 26px;font-size:15px;font-weight:800;background:var(--blue);box-shadow:0 5px 14px rgba(0,122,255,.30)}
+}
 .lbl{font-size:13px;color:var(--secondary);font-weight:700;margin-bottom:8px}
 .combo-btn,.numin,.ntxt,select.selin{border:1px solid var(--separator);background:var(--input);border-radius:11px;min-height:48px}
 .combo-btn{font-weight:700}.numin{height:48px}.ntxt{padding:12px 14px}
@@ -857,13 +866,13 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
 .foot{max-width:none;margin-top:30px;padding-top:18px;border-top:1px solid var(--separator);font-size:12px}
 .sheet{border-radius:22px 22px 0 0}.xbtn{border-radius:12px}
 .chat-fab{box-shadow:0 8px 24px rgba(0,122,255,.28);font-weight:800}
-@media(min-width:721px){.fld-add{align-self:start;margin-top:27.5px}}
+@media(min-width:721px){.fld-add{align-self:center;margin-top:0}}
 @media(max-width:980px){
  body{padding-inline:18px}.wrap{max-width:900px}
  .card.entry{padding:20px}
  #resultBox{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
  .fld-type{grid-column:span 6}.fld-case{grid-column:span 6}.fld-name{grid-column:span 12}
- .flds-dyn{grid-column:span 8;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.fld-add{grid-column:span 4}
+ .flds-dyn{grid-column:1/-1}.flds-dyn>.fld{flex:1 1 100%}.fld-add{flex:1 1 100%}
 }
 @media(max-width:720px){
  body{padding:calc(env(safe-area-inset-top) + var(--bar-h) + 22px) 14px 86px}
@@ -871,8 +880,9 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
  .card.entry{display:flex;flex-direction:column;padding:17px;gap:16px}
  .entry-main{padding:0;gap:16px}.erow1{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
  .fld-type{grid-column:1/-1}.fld-case{grid-column:span 1}.fld-name{grid-column:span 1}
- .flds-dyn{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
- .fld-add{grid-column:1/-1}.fld-add .calcbtn{height:49px}
+ .flds-dyn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+ .flds-dyn>.fld{flex:1 1 100%}
+ .fld-add{grid-column:1/-1;flex:1 1 100%}.fld-add .calcbtn{width:100%;height:49px}
  .card.entry{gap:0}
  .entry-res{margin-top:16px;padding-top:14px}
  #resultBox{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -916,7 +926,8 @@ html[data-theme="dark"]{
   --xls-head-tx:var(--secondary); --xls-rowh:var(--fill);
 }}
 #roomsCard{padding:16px}
-.lblrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:26px;margin-bottom:0;flex-wrap:nowrap}
+.lblrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:26px;height:auto;margin-bottom:0;flex-wrap:wrap}
+.revrow{display:flex;grid-column:1/-1;flex:1 0 100%;align-items:center;gap:8px;margin-bottom:2px}
 .lblrow .lbl{margin:0}
 .revseg{display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--input);border:1px solid var(--separator)}
 .revseg button{border:0;background:transparent;color:var(--secondary);font-family:inherit;font-size:12px;font-weight:700;
@@ -1761,11 +1772,11 @@ function renderInputs(){
   var cats=availableCats(),calcs=curCalcs(cats);
   var rev=!!S.rev,first=true,h="";
   function lblRow(txt,forId){
-    var extra=first?revSeg():"";first=false;
-    return '<div class="lblrow" style="flex-wrap:wrap;gap:6px"><label class="lbl" for="'+forId+'">'+esc(txt)+'</label>'+extra+'</div>';
+    first=false;
+    return '<div class="lblrow"><label class="lbl" for="'+forId+'">'+esc(txt)+'</label></div>';
   }
   if(CU()){
-    h+='<div class="fld" style="grid-column:1/-1;display:flex">'+revSeg()+'</div>';first=false;
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
     h+='<div class="fld" style="grid-column:1/-1">'+lblRow(t("custRateLbl"),"custA")+
       '<div class="inrow"><input class="numin" id="custA" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
       '<div class="seg" id="custAUnit"><button type="button" data-v="m2" class="'+(S.au==="m2"?"on":"")+'">m²</button>'+
@@ -1785,6 +1796,7 @@ function renderInputs(){
       '<button type="button" data-v="ft2" class="'+(S.au!=="m2"?"on":"")+'">ft²</button></div></div></div>';
     h+='<div class="fld" style="grid-column:1/-1"><span class="conv" style="font-weight:600">'+esc(t("custNote"))+'</span></div>';
   }else if(rev){
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
     var anyField=false;
     calcs.forEach(function(c){
       if(c==="ach"||c==="shr")return;
@@ -1796,6 +1808,7 @@ function renderInputs(){
     });
     if(!anyField)h+='<div class="fld">'+lblRow(t("loadReq"),"revNone")+'</div>';
   }else{
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
     if(has.area)h+='<div class="fld">'+lblRow(t("area"),"areaIn")+
       '<div class="inrow"><input class="numin" id="areaIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
       '<div class="seg" id="areaUnit"><button type="button" data-v="m2" class="'+(S.au==="m2"?"on":"")+'">m²</button>'+
@@ -1808,7 +1821,11 @@ function renderInputs(){
     if(has.ton)h+='<div class="fld">'+lblRow(t("tonsIn"),"tonsIn")+
       '<input class="numin" id="tonsIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>';
   }
-  $("#inputFields").innerHTML=h;
+  var fa0=document.querySelector(".fld-add");
+  var inf0=$("#inputFields");
+  inf0.className="flds-dyn"+((CU()||rev)?" multi":" single");
+  inf0.innerHTML=h;
+  if(fa0&&fa0.parentNode!==inf0)inf0.appendChild(fa0);
 
   var rs=$("#revSeg");
   if(rs)Array.prototype.forEach.call(rs.querySelectorAll("button"),function(b){
