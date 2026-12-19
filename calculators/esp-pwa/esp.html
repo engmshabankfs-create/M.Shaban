@@ -1942,7 +1942,15 @@ ready(init);
   boot();
 })();
 </script>
-</body><style id="ab-reset-css">
+<style id="fix-ab-clearance">
+/* the fixed app bar keeps its height from the first paint, so nothing sits under it */
+:root{--ab-h:42px}
+#appbar{background:var(--card,#fff)}
+/* sticky section tabs stop below the bar instead of sliding behind it */
+.esp-mobtabs{top:calc(var(--ab-h,42px) + 6px)}
+/* the hint rows are never clipped */
+.esp-legend{overflow:visible}
+</style></body><style id="ab-reset-css">
 html body #appbar .ab-reset{font-weight:700;font-size:12px!important;width:auto!important;min-width:0!important;padding:0 10px!important;gap:5px!important}
 html body #appbar .ab-reset svg{width:14px;height:14px}
 .esp-actions[data-ms-empty="1"]{display:none!important}

@@ -4545,5 +4545,13 @@ body.ent-docked #btnEntryMenu, body:has(.form-card.ewin-open) #btnEntryMenu{ opa
   }
 })();
 </script>
-</body>
+<style id="fix-fab-scroll">
+/* the floating ask button must not sit on top of the table rows */
+.tbl-scroll>table{margin-bottom:58px}
+/* a visible horizontal scrollbar inside the card */
+.tbl-scroll{scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.35) rgba(15,23,42,.08)}
+.tbl-scroll::-webkit-scrollbar{height:11px;width:11px;display:block}
+.tbl-scroll::-webkit-scrollbar-thumb{background:rgba(15,23,42,.3);border-radius:8px}
+.tbl-scroll::-webkit-scrollbar-track{background:rgba(15,23,42,.07);border-radius:8px}
+</style></body>
 </html>
