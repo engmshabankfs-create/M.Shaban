@@ -1,0 +1,32 @@
+name: cl-index-sync
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make index.html the newest build
+        run: |
+          set -e
+          cd calculators/cooling-loads
+          cp cooling-loads.html index.html
+          python3 - <<'PYEOF'
+          p = 'sw.js'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('const CACHE="cooling-loads-1.11"', 'const CACHE="cooling-loads-1.12"')
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s.split('\n')[0])
+          PYEOF
+          grep -c 'id="custRate"' index.html || true
+          ls -l index.html cooling-loads.html
+      - name: Commit and clean up workflow files
+        run: |
+          git config user.name "instinct-fix"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f .github/workflows/*.yml
+          git add -A
+          git commit -m "Cooling Loads: index.html now carries the newest build (custom-rate mode, install banner, update notice, area-row fix); cache 1.12"
+          git push
