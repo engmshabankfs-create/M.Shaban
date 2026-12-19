@@ -1270,15 +1270,15 @@ html[data-theme="dark"] .act-ghost { background: #2c2c2e; color: var(--text); }
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unit Converter"></head>
 <body>
 
-<a class="site-back" id="siteBack" href="../../index.html#calculations">Back</a>
+<div id="appbar" role="banner"><div class="ab-group ab-start"><a class="ab-item ab-pill ab-back site-back" id="siteBack" href="../../index.html#calculations"><svg class="ab-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</a></div><div class="ab-group ab-end"><button class="pill-btn" id="langBtn" aria-label="Switch language">
+    <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg></span><span class="label">English</span>
+  </button><button class="round-btn" id="themeBtn" aria-label="Toggle theme"></button><button type="button" id="refreshBtn" class="ab-item ab-round" title="Force refresh (Ctrl+Shift+R)" aria-label="Force refresh (Ctrl+Shift+R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></div></div>
 
 <!-- ============ TOP BAR ============ -->
 <header class="topbar">
-  <button class="pill-btn" id="langBtn" aria-label="Switch language">
-    <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg></span><span class="label">English</span>
-  </button>
+  
   <div class="spacer"></div>
-  <button class="round-btn" id="themeBtn" aria-label="Toggle theme"></button>
+  
 </header>
 
 <div class="wrap">
@@ -3743,13 +3743,13 @@ html body #appbar .ab-start > #btnRedo{order:3}
 var PFX='unit-converter-',FILES=["./","./index.html","./manifest.webmanifest"];
 var CFG={"back":"#siteBack","lang":"#langBtn","theme":"#themeBtn","chev":1};
 var scope=new URL('./',location.href).href;
-var bar=document.createElement('div');bar.id='appbar';bar.setAttribute('role','banner');
-var A=document.createElement('div');A.className='ab-group ab-start';
-var B=document.createElement('div');B.className='ab-group ab-end';
+var bar=document.getElementById('appbar');if(!bar){bar=document.createElement('div');bar.id='appbar';}bar.setAttribute('role','banner');
+var A=bar.querySelector('.ab-start');if(!A){A=document.createElement('div');A.className='ab-group ab-start';bar.appendChild(A)}
+var B=bar.querySelector('.ab-end');if(!B){B=document.createElement('div');B.className='ab-group ab-end';bar.appendChild(B)}
 bar.appendChild(A);bar.appendChild(B);
 function ready(f){if(document.body)f();else document.addEventListener('DOMContentLoaded',f)}
 function isAr(){var h=document.documentElement;return (h.lang||'').toLowerCase().indexOf('ar')===0||h.dir==='rtl'}
-var rb=document.createElement('button');rb.type='button';rb.id='refreshBtn';rb.className='ab-item ab-round';
+var rb=document.getElementById('refreshBtn')||document.createElement('button');rb.type='button';rb.id='refreshBtn';rb.className='ab-item ab-round';
 rb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 rb.style.color='var(--text,#1c1c1e)';
 function lab(){var t=isAr()?'\u062a\u062d\u062f\u064a\u062b \u0625\u062c\u0628\u0627\u0631\u064a (Ctrl+Shift+R)':'Force refresh (Ctrl+Shift+R)';rb.title=t;rb.setAttribute('aria-label',t);
