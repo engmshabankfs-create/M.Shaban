@@ -1,0 +1,68 @@
+name: hap-bar-patch
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the HAP top bar in the HTML
+        run: |
+          set -e
+          python3 - <<'PYEOF'
+          import re
+          HEADER = ('<header id="appbar" role="banner">'
+                    '<div class="ab-group ab-start">{back}</div>'
+                    '<div class="ab-group ab-end">{cluster}{guide}</div>'
+                    '</header>')
+          OLD_BAR = "var bar=document.createElement('header'); bar.id='appbar';"
+          NEW_BAR = "var bar=document.getElementById('appbar'); if(!bar){ bar=document.createElement('header'); bar.id='appbar'; }"
+          OLD_A = "var a=document.createElement('div'); a.className='ab-group ab-start';"
+          NEW_A = "var a=bar.querySelector('.ab-start'); if(!a){ a=document.createElement('div'); a.className='ab-group ab-start'; bar.appendChild(a); }"
+          OLD_B = "var b=document.createElement('div'); b.className='ab-group ab-end';"
+          NEW_B = "var b=bar.querySelector('.ab-end'); if(!b){ b=document.createElement('div'); b.className='ab-group ab-end'; bar.appendChild(b); }"
+          OLD_INS = "bar.appendChild(a); bar.appendChild(b); document.body.insertBefore(bar,document.body.firstChild);"
+          NEW_INS = "if(!bar.parentNode){ bar.appendChild(a); bar.appendChild(b); document.body.insertBefore(bar,document.body.firstChild); }"
+
+          p = "calculators/hap-loads/index.html"
+          s = open(p, encoding="utf-8").read()
+          assert 'id="appbar"' not in s, "bar already static"
+
+          def cut(pattern, what):
+              global s
+              m = re.search(pattern, s, re.S)
+              assert m, "missing " + what
+              piece = m.group(0)
+              s = s[:m.start()] + s[m.end():]
+              return piece
+
+          back = cut(r'<button class="back-btn" id="btnBack".*?</button>', 'btnBack')
+          cluster = cut(r'<div class="corner-cluster">.*?</div>', 'corner-cluster')
+          guide = cut(r'<button class="guide-btn" id="btnGuide".*?</button>', 'btnGuide')
+
+          header = HEADER.replace("{back}", back).replace("{cluster}", cluster).replace("{guide}", guide)
+          i = s.find('<div class="wrap">')
+          assert i > 0
+          s = s[:i] + header + "\n" + s[i:]
+
+          for old, new in ((OLD_BAR, NEW_BAR), (OLD_A, NEW_A), (OLD_B, NEW_B), (OLD_INS, NEW_INS)):
+              assert s.count(old) == 1, (old[:50], s.count(old))
+              s = s.replace(old, new, 1)
+
+          open(p, "w", encoding="utf-8").write(s)
+          print("patched", p, len(s))
+
+          sw = "calculators/hap-loads/sw.js"
+          b = open(sw, "rb").read()
+          assert b"hap-0.1y" in b
+          open(sw, "wb").write(b.replace(b"hap-0.1y", b"hap-0.1z", 1))
+          print("cache bumped hap-0.1y -> hap-0.1z")
+          PYEOF
+          git config user.name "engmshabankfs-create"
+          git config user.email "engmshabankfs-create@users.noreply.github.com"
+          git rm -q .github/workflows/hap-bar-patch.yml
+          git add calculators/hap-loads/index.html calculators/hap-loads/sw.js
+          git commit -m "HAP: the top bar and its back, language, theme and guide buttons are in the HTML now, so the page paints its real bar from the first frame instead of building it in JS; cache hap-0.1z"
+          git push
