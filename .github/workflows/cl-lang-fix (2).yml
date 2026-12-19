@@ -1,0 +1,45 @@
+name: cl-lang-fix
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ignore ?lang= in the URL
+        run: |
+          python3 - <<'PYEOF'
+          import sys
+          old = 'if(q.lang)S.lang=q.lang;if(q.theme)S.theme=q.theme;'
+          new = 'if(q.theme)S.theme=q.theme;'
+          ok = True
+          for f in ['index.html', 'cooling-loads.html', 'cooling-loads-mobile.html']:
+              p = 'calculators/cooling-loads/' + f
+              s = open(p, encoding='utf-8').read()
+              if old in s:
+                  s = s.replace(old, new)
+                  open(p, 'w', encoding='utf-8').write(s)
+                  print('patched', f)
+              elif new in s:
+                  print('already done', f)
+              else:
+                  print('PATTERN NOT FOUND', f)
+                  ok = False
+          if not ok:
+              sys.exit(1)
+          p = 'calculators/cooling-loads/sw.js'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('const CACHE="cooling-loads-1.10"', 'const CACHE="cooling-loads-1.11"')
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s.split('\n')[0])
+          PYEOF
+      - name: Commit and clean up workflow files
+        run: |
+          git config user.name "instinct-fix"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f .github/workflows/*.yml
+          git add -A
+          git commit -m "Cooling Loads: ignore ?lang= from the URL, the tool keeps its own saved language (Arabic by default); cache 1.11"
+          git push
