@@ -4291,5 +4291,259 @@ body.ent-docked #btnEntryMenu, body:has(.form-card.ewin-open) #btnEntryMenu{ opa
   else boot();
 })();
 </script>
+<script id="real-report-pdf">
+/* Real PDF for the custom report: draw the cover and save a real .pdf file
+   instead of calling window.print(), which does nothing inside the installed app. */
+(function(){
+  if(typeof window.openReportPrint!=='function') return;
+  if(!window.jspdf||!window.jspdf.jsPDF) return;
+  var orig=window.openReportPrint;
+  var AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var FONTSTACK='-apple-system,"Segoe UI",Tahoma,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Naskh Arabic",sans-serif';
+  var _cv=null;
+  function ctx(){
+    if(!_cv){ _cv=document.createElement('canvas'); _cv.width=8; _cv.height=8; }
+    return _cv.getContext('2d');
+  }
+  function hasAr(v){ return AR.test(String(v==null?'':v)); }
+  function anyAr(rows){
+    try{
+      for(var i=0;i<rows.length;i++){ var e=rows[i]; for(var k in e){ if(hasAr(e[k])) return true; } }
+    }catch(x){}
+    return false;
+  }
+  function L(ar,en){ return document.documentElement.getAttribute('lang')==='en'?en:ar; }
+  function toastMsg(m,err){ try{ toast(m,!!err); }catch(e){} }
+
+  window.openReportPrint=function(rows,meta){
+    if(!rows||!rows.length||anyAr(rows)) return orig.apply(this,arguments);
+    var data=prepare(rows,meta||{});
+    if(!data) return orig.apply(this,arguments);
+    var doc=null;
+    try{ doc=window.buildPdf(rows); }catch(e){ doc=null; }
+    if(!doc||typeof doc.insertPage!=='function') return orig.apply(this,arguments);
+    finish(doc,data);
+  };
+
+  /* build the app's own cover DOM so the PDF carries exactly the same facts */
+  function prepare(rows,meta){
+    var savedPrint=window.print;
+    window.print=function(){};
+    var data=null;
+    try{
+      orig.call(window,rows,meta);
+      if(window.__buildReportCover) window.__buildReportCover();
+      data=readCover(meta);
+    }catch(e){ data=null; }
+    setTimeout(function(){ window.print=savedPrint; },1500);
+    return data;
+  }
+
+  function loadImg(src){
+    return new Promise(function(res){
+      if(!src||String(src).indexOf('data:')!==0) return res(null);
+      var im=new Image();
+      im.onload=function(){ res(im); };
+      im.onerror=function(){ res(null); };
+      im.src=src;
+    });
+  }
+
+  function finish(doc,data){
+    loadImg(data.logo).then(function(im){
+      try{
+        doc.insertPage(1);
+        doc.setPage(1);
+        drawCover(doc,data,im);
+        footers(doc,data);
+        doc.save('HAP-Loads-Report.pdf');
+        toastMsg(L('اتحمل ملف الـPDF','PDF file downloaded'));
+      }catch(e){
+        toastMsg(L('تعذر إنشاء ملف الـPDF','Could not create the PDF file'),true);
+      }
+    });
+  }
+
+  function footers(doc,d){
+    var W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=14;
+    var n=doc.getNumberOfPages();
+    for(var p=2;p<=n;p++){
+      doc.setPage(p);
+      doc.setDrawColor(223,230,238); doc.setLineWidth(0.3);
+      doc.line(M,H-8,W-M,H-8);
+      doc.setFont('helvetica','normal'); doc.setFontSize(7);
+      doc.setTextColor(107,114,128);
+      doc.text(String(d.title||'HAP Loads Report'),M,H-4.6);
+      doc.text('Page '+p+' of '+n,W-M,H-4.6,{align:'right'});
+    }
+    doc.setPage(1);
+  }
+
+  function readCover(meta){
+    var c=document.getElementById('rpCover');
+    if(!c) return null;
+    function tx(el){ return el?(el.textContent||'').replace(/\s+/g,' ').trim():''; }
+    var d={};
+    d.name=tx(c.querySelector('.lg-name'))||'MOHAMED SHABAN';
+    d.role=tx(c.querySelector('.lg-sub'))||'MECHANICAL ENGINEER';
+    d.title=tx(c.querySelector('h1'))||'HAP Loads Report';
+    d.sub=tx(c.querySelector('h1+p'))||'Hourly Analysis Program (HAP)';
+    d.kpis=[].map.call(c.querySelectorAll('.kpi'),function(k){
+      return {num:tx(k.querySelector('.kpi-num')),unit:tx(k.querySelector('.kpi-unit')),label:tx(k.querySelector('.kpi-bar'))};
+    });
+    d.sections=[].map.call(c.querySelectorAll('.sec'),function(s){
+      return {title:tx(s.querySelector('.sec-h')),rows:[].map.call(s.querySelectorAll('.row'),function(r){
+        return {label:tx(r.querySelector('.pill')),value:tx(r.querySelector('.val'))};
+      })};
+    });
+    try{ d.logo=(typeof getReportLogo==='function')?getReportLogo():''; }catch(e){ d.logo=''; }
+    d.note=(meta&&meta.note)?String(meta.note):'';
+    return d;
+  }
+
+  /* ---- text helpers: plain jsPDF text, Arabic drawn from a canvas so it is shaped ---- */
+  function arWidth(text,sizePt,bold){
+    var g=ctx(), px=sizePt*4;
+    g.font=(bold?'700 ':'400 ')+px+'px '+FONTSTACK;
+    return g.measureText(text).width/4*0.3528;
+  }
+  function drawAr(doc,text,x,y,sizePt,bold,color,align,maxW){
+    var s=sizePt, dpi=4;
+    if(maxW&&maxW>2){ while(s>4.2&&arWidth(text,s,bold)>maxW) s-=0.25; }
+    var px=s*dpi;
+    var g=ctx(); g.font=(bold?'700 ':'400 ')+px+'px '+FONTSTACK;
+    var w=Math.ceil(g.measureText(text).width)+Math.ceil(px*0.35);
+    var h=Math.ceil(px*1.55);
+    var cv=document.createElement('canvas'); cv.width=Math.max(4,w); cv.height=Math.max(4,h);
+    var c2=cv.getContext('2d');
+    c2.font=g.font; c2.textBaseline='middle'; c2.direction='rtl'; c2.textAlign='right';
+    c2.fillStyle='rgb('+color[0]+','+color[1]+','+color[2]+')';
+    c2.fillText(text,cv.width-Math.ceil(px*0.18),Math.round(h/2)+1);
+    var wmm=cv.width/dpi*0.3528, hmm=cv.height/dpi*0.3528;
+    var x0 = align==='right' ? x-wmm : (align==='center' ? x-wmm/2 : x);
+    var y0 = y - sizePt*0.3528*0.34 - hmm/2;
+    doc.addImage(cv.toDataURL('image/png'),'PNG',x0,y0,wmm,hmm);
+    return wmm;
+  }
+  function fitPlain(doc,txt,maxW,size,style){
+    doc.setFont('helvetica',style||'normal'); doc.setFontSize(size);
+    txt=String(txt==null?'':txt);
+    if(doc.getTextWidth(txt)<=maxW) return txt;
+    var lo=txt;
+    while(lo.length>1&&doc.getTextWidth(lo+'…')>maxW) lo=lo.slice(0,-1);
+    return lo+'…';
+  }
+  function txt(doc,text,x,y,sizePt,bold,color,align,maxW,charSpace){
+    text=String(text==null?'':text);
+    if(!text) return 0;
+    if(hasAr(text)) return drawAr(doc,text,x,y,sizePt,bold,color,align,maxW);
+    doc.setFont('helvetica',bold?'bold':'normal');
+    doc.setFontSize(sizePt);
+    doc.setTextColor(color[0],color[1],color[2]);
+    var t=(maxW&&maxW>2)?fitPlain(doc,text,maxW,sizePt,bold?'bold':'normal'):text;
+    var o={align:align||'left'};
+    if(charSpace) o.charSpace=charSpace;
+    doc.text(t,x,y,o);
+    return doc.getTextWidth(t);
+  }
+
+  function drawCover(doc,d,img){
+    var W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight();
+    var M=14, NAVY=[18,58,99], INK=[28,28,30], GREY=[107,114,128], LINE=[223,230,238], CARD=[244,247,251];
+    /* ---- header ---- */
+    var lx=M, ly=13, lw=20, lh=20, drew=false;
+    if(img&&img.width&&img.height){
+      try{
+        var r=img.width/img.height, w2=lw, h2=lh;
+        if(r>1){ h2=lw/r; } else { w2=lh*r; }
+        var fmt='PNG', mm=/^data:image\/([a-z+]+)/i.exec(String(d.logo)||'');
+        if(mm){ var f=mm[1].toLowerCase(); fmt=(f==='jpeg'||f==='jpg')?'JPEG':(f==='webp'?'WEBP':'PNG'); }
+        doc.addImage(img,fmt,lx+(lw-w2)/2,ly+(lh-h2)/2,w2,h2);
+        drew=true;
+      }catch(e){}
+    }
+    if(!drew){
+      doc.setFillColor(NAVY[0],NAVY[1],NAVY[2]);
+      doc.circle(lx+lw/2,ly+lh/2,10,'F');
+      txt(doc,'MS',lx+lw/2,ly+lh/2+1.6,11,true,[255,255,255],'center');
+    }
+    txt(doc,d.name,lx+lw+5,ly+8.6,15,true,NAVY,'left',W-M-10-(lx+lw+5));
+    txt(doc,String(d.role).toUpperCase(),lx+lw+5.4,ly+14.4,7.2,false,GREY,'left',120,0.45);
+    doc.setDrawColor(LINE[0],LINE[1],LINE[2]); doc.setLineWidth(0.4);
+    doc.line(152,ly+0.5,152,ly+lh-1);
+    txt(doc,d.title,W-M,ly+9,20,true,INK,'right',W-M-158);
+    txt(doc,d.sub,W-M,ly+15,8.5,false,GREY,'right',W-M-158);
+    doc.setDrawColor(NAVY[0],NAVY[1],NAVY[2]); doc.setLineWidth(0.9);
+    doc.line(M,44,W-M,44);
+
+    /* ---- KPI cards ---- */
+    var gap=6, cw=(W-2*M-3*gap)/4, cy=52, ch=28;
+    d.kpis.slice(0,4).forEach(function(k,i){
+      var x=M+i*(cw+gap);
+      doc.setFillColor(CARD[0],CARD[1],CARD[2]);
+      doc.setDrawColor(LINE[0],LINE[1],LINE[2]); doc.setLineWidth(0.25);
+      doc.roundedRect(x,cy,cw,ch,2,2,'FD');
+      doc.setFillColor(NAVY[0],NAVY[1],NAVY[2]);
+      doc.rect(x,cy+3.5,1.4,ch-7,'F');
+      var nw=txt(doc,k.num,x+6,cy+14,15,true,NAVY,'left',cw-22);
+      txt(doc,k.unit,x+6+Math.max(nw,4)+1.6,cy+14,8,false,GREY,'left',cw-10-nw);
+      txt(doc,String(k.label||'').toUpperCase(),x+6,cy+22,7,false,GREY,'left',cw-10,0.2);
+    });
+
+    /* ---- sections ---- */
+    var sy=92, headH=8, maxBottom=sy;
+    d.sections.slice(0,4).forEach(function(sec,i){
+      var x=M+i*(cw+gap), y=sy;
+      doc.setFillColor(NAVY[0],NAVY[1],NAVY[2]);
+      doc.rect(x,y,cw,headH,'F');
+      txt(doc,sec.title,x+3,y+5.5,8,true,[255,255,255],'left',cw-6);
+      var ry=y+headH;
+      sec.rows.forEach(function(r){
+        var labelW=Math.min(cw*0.5,8);
+        doc.setFont('helvetica','normal'); doc.setFontSize(7.2);
+        labelW=Math.min(cw*0.5,doc.getTextWidth(String(r.label||''))||0);
+        var valArea=cw-6-labelW-2, lines=[String(r.value||'')];
+        if(!hasAr(lines[0])){
+          doc.setFont('helvetica','normal'); doc.setFontSize(7.6);
+          lines=doc.splitTextToSize(lines[0],valArea);
+        }
+        var h=lines.length>1?10.5:7.6;
+        txt(doc,r.label,x+3,ry+4.8,7.2,false,GREY,'left',cw*0.5);
+        if(hasAr(lines[0])){
+          txt(doc,lines[0],x+cw-3,ry+4.8,7.6,false,INK,'right',valArea);
+        }else if(lines.length>1){
+          doc.setFont('helvetica','normal'); doc.setFontSize(7.6); doc.setTextColor(INK[0],INK[1],INK[2]);
+          doc.text(lines.slice(0,2),x+cw-3,ry+4.2,{align:'right'});
+        }else{
+          txt(doc,lines[0],x+cw-3,ry+4.8,7.6,false,INK,'right',valArea);
+        }
+        doc.setDrawColor(238,241,245); doc.setLineWidth(0.2);
+        doc.line(x+2,ry+h,x+cw-2,ry+h);
+        ry+=h;
+      });
+      if(ry>maxBottom) maxBottom=ry;
+    });
+
+    /* ---- notes ---- */
+    if(d.note){
+      var ny=Math.min(Math.max(maxBottom+10,168),H-30);
+      txt(doc,L('ملاحظات','Notes'),M,ny,8,true,NAVY,'left',60);
+      if(hasAr(d.note)){
+        txt(doc,d.note,M,ny+5,7.6,false,INK,'left',W-2*M);
+      }else{
+        doc.setFont('helvetica','normal'); doc.setFontSize(7.6); doc.setTextColor(INK[0],INK[1],INK[2]);
+        var nl=doc.splitTextToSize(String(d.note),W-2*M);
+        doc.text(nl.slice(0,2),M,ny+5);
+      }
+    }
+
+    /* ---- footer ---- */
+    doc.setFillColor(NAVY[0],NAVY[1],NAVY[2]);
+    doc.rect(0,H-13,W,13,'F');
+    txt(doc,'HAP   •   Building Performance Analysis',M,H-5.2,8,false,[255,255,255],'left',W-60);
+    txt(doc,'Powered by HAP',W-M,H-5.2,8,false,[255,255,255],'right',60);
+  }
+})();
+</script>
 </body>
 </html>

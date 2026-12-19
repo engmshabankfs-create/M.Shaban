@@ -1236,6 +1236,8 @@ html, body, main.file-card { font-size: 14px !important; line-height: 24px !impo
 /* ===== ROUND 3: print output ===== */
 @media print {
   .esp-logo, .esp-logo img, .esp-themebtn, .pm-ov { display: none !important; }
+  .esp-ctlgrp { display: none !important; }
+  body[data-pm="detailed"] section.file-group .esp-mobtabs.esp-noprint { display: none !important; }
   html, body { height: auto !important; overflow: visible !important; }
   body[data-pm] .esp-root { padding: 0 !important; }
   /* summary report: only the report */
