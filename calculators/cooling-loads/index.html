@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
@@ -293,17 +294,15 @@ html[data-theme="dark"] .seg button.on{box-shadow:0 3px 10px rgba(10,132,255,.5)
   margin:0 0 12px;transition:background .3s ease, color .3s ease;
 }
 .bigcap{
-  font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0;
+  font-size:13px;font-weight:600;letter-spacing:0;
   color:var(--secondary);margin:0 0 4px;line-height:1.4;
 }
 .big{
-  font-size:34px;font-weight:800;letter-spacing:-.02em;
+  font-size:40px;font-weight:800;letter-spacing:-.02em;
   direction:ltr;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;
   color:var(--blue);margin:0;
 }
 .big .u{font-size:17px;font-weight:700;color:var(--secondary);margin-inline-start:5px;letter-spacing:0}
-.unote-line{font-size:12px;font-weight:600;color:var(--secondary);margin-top:5px;text-align:start;letter-spacing:0}
-@media (max-width:560px){.unote-line{font-size:11px}}
 .resrow{display:flex;flex-direction:column;align-items:center;gap:10px}
 .resblock+.resblock{margin-top:14px;padding-top:14px;border-top:1px solid var(--separator)}
 .avgbox{
@@ -678,7 +677,7 @@ body.chat-open{overflow:hidden}
   .resrow{gap:8px}
   .avgbox{padding:7px 11px}
   .avgv{font-size:15px}
-  .big{font-size:30px}
+  .big{font-size:35px}
   .big .u{font-size:16px}
 }
 @media(max-width:380px){
@@ -758,7 +757,7 @@ select.selin{height:48px;width:100%;border:none;border-radius:12px;background:va
 .entry-res{flex:0 0 236px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-inline-start:1px solid var(--separator);padding-inline-start:14px;text-align:center;min-width:0}
 .entry-res .rc-h{margin-bottom:2px}
 .entry-res .resblock+.resblock{margin-top:8px}
-.entry-res .big{font-size:30px}
+.entry-res .big{font-size:35px}
 .entry-res .big .u{font-size:15px}
 .entry-res .avgbox{margin-top:4px}
 .entry-res .bigcap{font-size:10.5px;padding:2px 8px;margin-bottom:2px}
@@ -770,7 +769,7 @@ select.selin{height:48px;width:100%;border:none;border-radius:12px;background:va
   .fld-add{flex:1 1 100%}
   .fld-add .calcbtn{width:100%}
   .erow2-end{margin-inline-start:0;width:100%;justify-content:space-between}
-  .entry-res .big{font-size:30px}
+  .entry-res .big{font-size:35px}
 }
 
 /* ===== v10: editable table ===== */
@@ -817,10 +816,19 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
 .entry-main{padding:0;display:flex;flex-direction:column;gap:18px}
 .erow1{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px;align-items:end;flex-wrap:unset}
 .fld-type{grid-column:span 5;flex:unset}.fld-case{grid-column:span 3;flex:unset}.fld-name{grid-column:span 4;flex:unset}
-.flds-dyn{grid-column:span 10;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end;flex:unset}
-.flds-dyn>.fld{min-width:0}
-.fld-add{grid-column:span 2;align-self:end}
-.fld-add .calcbtn{width:100%;height:44px;min-width:0;padding:0 12px;font-size:14px;font-weight:800;background:var(--blue);box-shadow:0 5px 14px rgba(0,122,255,.30)}
+@media(min-width:721px){
+.flds-dyn{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;flex:unset;min-width:0}
+.flds-dyn>.fld{min-width:0;flex:0 1 auto;flex-direction:row;align-items:center;gap:10px}
+.flds-dyn.multi>.fld{flex:1 1 100%}
+.flds-dyn>.fld>.lblrow{flex:0 0 auto;margin:0}
+.flds-dyn>.fld>.lblrow .lbl{margin:0}
+.flds-dyn>.fld>.inrow{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+.flds-dyn>.fld>.inrow .numin{width:420px;max-width:100%}
+.flds-dyn>.fld>.conv{flex:0 0 auto}
+.flds-dyn>.fld+.fld{margin-top:0}
+.fld-add{flex:0 0 auto;align-self:center;margin-top:0;margin-inline-start:0;justify-self:start}
+.fld-add .calcbtn{width:auto;height:48px;min-width:120px;padding:0 26px;font-size:15px;font-weight:800;background:var(--blue);box-shadow:0 5px 14px rgba(0,122,255,.30)}
+}
 .lbl{font-size:13px;color:var(--secondary);font-weight:700;margin-bottom:8px}
 .combo-btn,.numin,.ntxt,select.selin{border:1px solid var(--separator);background:var(--input);border-radius:11px;min-height:48px}
 .combo-btn{font-weight:700}.numin{height:48px}.ntxt{padding:12px 14px}
@@ -843,8 +851,8 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
 .entry-res .bigcap{display:flex;align-items:center;gap:7px;padding:0;font-size:12px;font-weight:700;color:var(--secondary);margin:0 0 9px}
 .entry-res .bigcap:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.8;flex:0 0 auto}
 .entry-res .resrow{flex-direction:column;align-items:flex-start;gap:6px}
-.entry-res .big{font-size:14px;font-weight:800;color:var(--text);text-align:start;letter-spacing:0;line-height:1.3;font-variant-numeric:tabular-nums}
-.entry-res .big .u{font-size:12.5px;font-weight:600;color:var(--secondary);margin-inline-start:5px}
+.entry-res .big{font-size:25px;font-weight:800;color:var(--text);text-align:start;letter-spacing:0;line-height:1.3;font-variant-numeric:tabular-nums}
+.entry-res .big .u{font-size:16px;font-weight:600;color:var(--secondary);margin-inline-start:5px}
 .entry-res .avgbox{flex-direction:row;align-items:baseline;gap:6px;padding:0;margin-top:1px;background:none;border:0;border-radius:0}
 .entry-res .avgl{font-size:11.5px;font-weight:600;color:var(--secondary)}
 .entry-res .avgv{font-size:14px;font-weight:800;color:var(--blue)}
@@ -858,13 +866,13 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
 .foot{max-width:none;margin-top:30px;padding-top:18px;border-top:1px solid var(--separator);font-size:12px}
 .sheet{border-radius:22px 22px 0 0}.xbtn{border-radius:12px}
 .chat-fab{box-shadow:0 8px 24px rgba(0,122,255,.28);font-weight:800}
-@media(min-width:721px){.fld-add{align-self:start;margin-top:27.5px}}
+@media(min-width:721px){.fld-add{align-self:center;margin-top:0}}
 @media(max-width:980px){
  body{padding-inline:18px}.wrap{max-width:900px}
  .card.entry{padding:20px}
  #resultBox{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
  .fld-type{grid-column:span 6}.fld-case{grid-column:span 6}.fld-name{grid-column:span 12}
- .flds-dyn{grid-column:span 8;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.fld-add{grid-column:span 4}
+ .flds-dyn{grid-column:1/-1}.flds-dyn>.fld{flex:1 1 100%}.fld-add{flex:1 1 100%}
 }
 @media(max-width:720px){
  body{padding:calc(env(safe-area-inset-top) + var(--bar-h) + 22px) 14px 86px}
@@ -872,8 +880,9 @@ h1{font-size:clamp(25px,3vw,36px);color:var(--text);font-weight:800;margin:8px 0
  .card.entry{display:flex;flex-direction:column;padding:17px;gap:16px}
  .entry-main{padding:0;gap:16px}.erow1{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
  .fld-type{grid-column:1/-1}.fld-case{grid-column:span 1}.fld-name{grid-column:span 1}
- .flds-dyn{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
- .fld-add{grid-column:1/-1}.fld-add .calcbtn{height:49px}
+ .flds-dyn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+ .flds-dyn>.fld{flex:1 1 100%}
+ .fld-add{grid-column:1/-1;flex:1 1 100%}.fld-add .calcbtn{width:100%;height:49px}
  .card.entry{gap:0}
  .entry-res{margin-top:16px;padding-top:14px}
  #resultBox{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -917,12 +926,13 @@ html[data-theme="dark"]{
   --xls-head-tx:var(--secondary); --xls-rowh:var(--fill);
 }}
 #roomsCard{padding:16px}
-.lblrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:26px;margin-bottom:0;flex-wrap:nowrap}
+.lblrow{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:26px;height:auto;margin-bottom:0;flex-wrap:wrap}
+.revrow{display:flex;grid-column:1/-1;flex:1 0 100%;align-items:center;gap:8px;margin-bottom:2px}
 .lblrow .lbl{margin:0}
 .revseg{display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--input);border:1px solid var(--separator)}
-.revseg button{border:0;background:transparent;color:var(--secondary);font-family:inherit;font-size:10.5px;font-weight:700;
-  padding:4px 7px;border-radius:7px;cursor:pointer;white-space:nowrap;line-height:1.3}
-.revseg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.revseg button{border:0;background:transparent;color:var(--secondary);font-family:inherit;font-size:12px;font-weight:700;
+  padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;line-height:1.3;transition:background .2s,color .2s}
+.revseg button.on{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(10,88,202,.35)}
 .revunit{display:inline-flex;align-items:center;height:48px;padding:0 14px;border-radius:11px;background:var(--chip-bg);
   color:var(--chip-tx);font-size:13px;font-weight:800;white-space:nowrap}
 .rev-alt{font-size:11.5px;font-weight:600;color:var(--secondary);text-align:start;margin-top:3px}
@@ -1047,6 +1057,12 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
 .pr-warn{margin:12px 0 0;font-size:12.5px;font-weight:600;color:#b26a00;line-height:1.5}
 @media(max-width:420px){.col-list{grid-template-columns:1fr}}
 </style>
+<style>
+.pr-logo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:42px 0 16px;background:#f4f7fc;border:1px solid #e2e8f1;border-radius:12px}
+.pr-logo-bar .pc-label{margin:0;font-size:12px;color:#5b6472}
+.pr-logo-bar .pr-logo-prev{max-height:38px;max-width:130px;border-radius:6px;background:#fff;border:1px solid #e2e8f1;padding:2px}
+.pr-logo-bar .btn{padding:7px 14px;font-size:13px}
+</style>
 <style id="cl-chips-fix">
 @media (max-width:899px){
   .erow2 .fld-chips{flex-direction:column;align-items:stretch;gap:8px}
@@ -1073,20 +1089,17 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
   </button>
   </div>
   <div class="ab-group ab-end">
-    <button class="cbtn icon" id="installBtn" hidden title="يمكنك التثبيت للعمل بدون إنترنت">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-  </button>
     <button class="cbtn icon" id="homeBtn" title="الرئيسية">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.6 21v-6h4.8v6"/></svg>
   </button>
     <button class="cbtn icon" id="videoBtn" title="شرح الاستخدام">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.2l6-3.2v10l-6-3.2"/></svg>
   </button>
-    <button class="cbtn icon" id="themeBtn" title="light / dark">
-    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
-  </button>
     <button class="cbtn icon refresh-btn" id="refreshBtn" title="force refresh">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
+  </button>
+    <button class="cbtn icon" id="themeBtn" title="light / dark">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
   </button>
     <button class="cbtn lang-btn" id="langBtn" title="AR / EN">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -1141,7 +1154,7 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
     <div class="erow erow2">
       <div class="fld fld-seg">
         <label class="lbl" id="lblOut">وحدة الناتج</label>
-        <div class="seg" id="outUnit"><button type="button" data-v="btuh">Btuh</button><button type="button" data-v="kw">kW</button><button type="button" data-v="ton">Ton</button></div>
+        <div class="seg" id="outUnit"><button type="button" data-v="btuh">BTU/h</button><button type="button" data-v="kw">kW</button><button type="button" data-v="ton">Ton</button></div>
       </div>
       <div class="fld fld-chips">
         <label class="lbl" id="lblCalcWhat">المطلوب حسابه</label>
@@ -1470,6 +1483,10 @@ var VIDEO_URL="";   /* ضع رابط فيديو الشرح هنا — الزرا
 
 var L={
 ar:{
+ revC:"معدل من عندك", custRate:"معدلك:", custRateLbl:"مساحة معدلك", custLoadLbl:"مقابلها بالتبريد",
+ custAreaLbl:"المساحة المطلوبة", custRes:"الحمل بمعدلك", custTag:"معدل مخصص",
+ custNote:"المعدل ده من عندك، مش من الكتاب — بيتحسب بالتناسب على طول.",
+ custNeed:"اكتب مساحة وقيمة أكبر من صفر لتعريف معدلك الأول، وبعد كده المساحة المطلوبة.",
  title:"أحمال التبريد الاسترشادية",
  type:"نوع المبنى", search:"ابحث…", noRes:"لا يوجد نوع مطابق",
  sub:"الحالة", inputs:"المدخلات", result:"النتيجة",
@@ -1490,6 +1507,10 @@ ar:{
  src:"القيم محسوبة من مرجع: HVAC EQUATIONS, DATA, AND RULES OF THUMB — Part 6: Cooling Load Rules of Thumb"
 },
 en:{
+ revC:"Your own rate", custRate:"Your rate:", custRateLbl:"Your rate: area", custLoadLbl:"and its cooling load",
+ custAreaLbl:"Area to convert", custRes:"Load at your rate", custTag:"Custom rate",
+ custNote:"This rate is yours, not from the book. Values scale in proportion.",
+ custNeed:"Enter an area and a load above zero to set your rate, then the area you want.",
  title:"Cooling Load Rules of Thumb",
  type:"Building type", search:"Search…", noRes:"No matching type",
  sub:"Case", inputs:"Inputs", result:"Result",
@@ -1519,7 +1540,7 @@ var VAR={
 };
 
 var S={lang:"ar",theme:"light",type:"6.01",sub:0,area:"",au:"m2",out:"ton",calcs:null,
-       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,pr:{cols:{},color:"blue",date:true,note:"",cardMode:"normal",cardName:"",cardNote:"",cardDate:true,cardTime:false}};
+       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,cust:{on:false,a:"",v:""},pr:{cols:{},color:"blue",date:true,note:"",cardMode:"normal",cardName:"",cardNote:"",cardDate:true,cardTime:false}};
 var hasSavedTheme=false;
 try{var sv=JSON.parse(localStorage.getItem("clrot3")||"{}");for(var k in sv){if(k in S&&k!=="rooms"&&k!=="calcs"&&k!=="name"&&k!=="loads")S[k]=sv[k];if(k==="theme")hasSavedTheme=true;}}catch(e){}
 S.rooms=[];S.calcs=null;S.name="";S.loads={};
@@ -1693,10 +1714,25 @@ function renderSub(){
 }
 
 /* ---------- inputs ---------- */
+function CU(){return !!(S.cust&&S.cust.on)}
+function cnum(v){var x=parseFloat(String(v==null?"":v).replace(/[\u0660-\u0669]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)}).replace(/,/g,""));return isNaN(x)?null:x}
+function custLoad(){
+  var A=cnum(S.cust&&S.cust.a),V=cnum(S.cust&&S.cust.v),Q=cnum(S.area);
+  if(A===null||V===null||Q===null||!(A>0)||!(V>0)||!(Q>0))return null;
+  return {q:Q,val:Q*V/A,rate:A/V};
+}
+function custUnit(){var u=(S.cust&&S.cust.u)||S.out;return u==="ton"?"Ton":(u==="kw"?"kW":"BTU/h")}
+function custRateTxt(){
+  var A=cnum(S.cust&&S.cust.a),V=cnum(S.cust&&S.cust.v);
+  if(A===null||V===null||!(A>0)||!(V>0))return "";
+  return t("custRate")+" "+(Math.round(A/V*100)/100)+" "+(S.au==="m2"?"m²":"ft²")+"/"+custUnit();
+}
+function custPaint(){var e=$("#custRate");if(e)e.textContent=custRateTxt()}
 function revSeg(){
   return '<div class="revseg" id="revSeg">'
-    +'<button type="button" data-v="0" class="'+(S.rev?"":"on")+'">'+esc(t("revA"))+'</button>'
-    +'<button type="button" data-v="1" class="'+(S.rev?"on":"")+'">'+esc(t("revB"))+'</button></div>';
+    +'<button type="button" data-v="0" class="'+((S.rev||CU())?"":"on")+'">'+esc(t("revA"))+'</button>'
+    +'<button type="button" data-v="1" class="'+((S.rev&&!CU())?"on":"")+'">'+esc(t("revB"))+'</button>'
+    +'<button type="button" data-v="2" class="'+(CU()?"on":"")+'">'+esc(t("revC"))+'</button></div>';
 }
 function revCalc(it,loadBase){
   if(!it||!(loadBase>0))return null;
@@ -1743,10 +1779,31 @@ function renderInputs(){
   var cats=availableCats(),calcs=curCalcs(cats);
   var rev=!!S.rev,first=true,h="";
   function lblRow(txt,forId){
-    var extra=first?revSeg():"";first=false;
-    return '<div class="lblrow"><label class="lbl" for="'+forId+'">'+esc(txt)+'</label>'+extra+'</div>';
+    first=false;
+    return '<div class="lblrow"><label class="lbl" for="'+forId+'">'+esc(txt)+'</label></div>';
   }
-  if(rev){
+  if(CU()){
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
+    h+='<div class="fld" style="grid-column:1/-1">'+lblRow(t("custRateLbl"),"custA")+
+      '<div class="inrow"><input class="numin" id="custA" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
+      '<div class="seg" id="custAUnit"><button type="button" data-v="m2" class="'+(S.au==="m2"?"on":"")+'">m²</button>'+
+      '<button type="button" data-v="ft2" class="'+(S.au!=="m2"?"on":"")+'">ft²</button></div></div>'+
+      '<span class="conv" id="custRate"></span></div>';
+    var cu=(S.cust&&S.cust.u)||S.out;
+    h+='<div class="fld" style="grid-column:1/-1">'+lblRow(t("custLoadLbl"),"custV")+
+      '<div class="inrow"><input class="numin" id="custV" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
+      '<div class="seg" id="custU">'+
+      '<button type="button" data-u="ton" class="'+(cu==="ton"?"on":"")+'">Ton</button>'+
+      '<button type="button" data-u="kw" class="'+(cu==="kw"?"on":"")+'">kW</button>'+
+      '<button type="button" data-u="btuh" class="'+(cu==="btuh"?"on":"")+'">BTU/h</button>'+
+      '</div></div></div>';
+    h+='<div class="fld" style="grid-column:1/-1">'+lblRow(t("custAreaLbl"),"areaIn")+
+      '<div class="inrow"><input class="numin" id="areaIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
+      '<div class="seg" id="areaUnit"><button type="button" data-v="m2" class="'+(S.au==="m2"?"on":"")+'">m²</button>'+
+      '<button type="button" data-v="ft2" class="'+(S.au!=="m2"?"on":"")+'">ft²</button></div></div></div>';
+    h+='<div class="fld" style="grid-column:1/-1"><span class="conv" style="font-weight:600">'+esc(t("custNote"))+'</span></div>';
+  }else if(rev){
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
     var anyField=false;
     calcs.forEach(function(c){
       if(c==="ach"||c==="shr")return;
@@ -1758,6 +1815,7 @@ function renderInputs(){
     });
     if(!anyField)h+='<div class="fld">'+lblRow(t("loadReq"),"revNone")+'</div>';
   }else{
+    h+='<div class="revrow">'+revSeg()+'</div>';first=false;
     if(has.area)h+='<div class="fld">'+lblRow(t("area"),"areaIn")+
       '<div class="inrow"><input class="numin" id="areaIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0">'+
       '<div class="seg" id="areaUnit"><button type="button" data-v="m2" class="'+(S.au==="m2"?"on":"")+'">m²</button>'+
@@ -1770,13 +1828,25 @@ function renderInputs(){
     if(has.ton)h+='<div class="fld">'+lblRow(t("tonsIn"),"tonsIn")+
       '<input class="numin" id="tonsIn" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>';
   }
-  $("#inputFields").innerHTML=h;
+  var fa0=document.querySelector(".fld-add");
+  var inf0=$("#inputFields");
+  inf0.className="flds-dyn"+((CU()||rev)?" multi":" single");
+  inf0.innerHTML=h;
+  if(fa0&&fa0.parentNode!==inf0)inf0.appendChild(fa0);
 
   var rs=$("#revSeg");
   if(rs)Array.prototype.forEach.call(rs.querySelectorAll("button"),function(b){
-    b.onclick=function(){S.rev=b.getAttribute("data-v")==="1";save();renderInputs();renderResult();};
+    b.onclick=function(){var v=b.getAttribute("data-v");S.cust=S.cust||{on:false,a:"",v:""};S.cust.on=(v==="2");S.rev=(v==="1");save();renderInputs();renderResult();};
   });
   var ai=$("#areaIn");if(ai){ai.value=S.area||"";ai.oninput=function(){S.area=ai.value;save();updateConv();renderResult();};}
+  var ca=$("#custA");if(ca){ca.value=(S.cust&&S.cust.a)||"";ca.oninput=function(){S.cust=S.cust||{};S.cust.a=ca.value;save();custPaint();renderResult();};}
+  var cv2=$("#custV");if(cv2){cv2.value=(S.cust&&S.cust.v)||"";cv2.oninput=function(){S.cust=S.cust||{};S.cust.v=cv2.value;save();custPaint();renderResult();};}
+  Array.prototype.forEach.call(document.querySelectorAll("#custU button"),function(b){
+    b.onclick=function(){S.cust=S.cust||{};S.cust.u=b.getAttribute("data-u");save();renderInputs();renderResult();};
+  });
+  var ou0=$("#outUnit");if(ou0&&ou0.closest){var w0=ou0.closest(".fld");if(w0)w0.style.display=CU()?"none":"";}
+  var cc0=$("#calcChips");if(cc0&&cc0.closest){var w1=cc0.closest(".fld");if(w1)w1.style.display=CU()?"none":"";}
+  custPaint();
   var si=$("#seatsIn");if(si){si.value=S.seats||"";si.oninput=function(){S.seats=si.value;save();renderResult();};}
   var li2=$("#lanesIn");if(li2){li2.value=S.lanes||"";li2.oninput=function(){S.lanes=li2.value;save();renderResult();};}
   var ti=$("#tonsIn");if(ti){ti.value=S.tons||"";ti.oninput=function(){S.tons=ti.value;save();renderResult();};}
@@ -1856,7 +1926,21 @@ function renderRev(box,calcs){
   box.innerHTML=n?html:('<p class="empty">'+esc(hasVal?t("noRev"):t("emptyLoad"))+'</p>');
 }
 function renderResult(){
-  var p=pick(curItems()),cats=availableCats(),calcs=curCalcs(cats),box=$("#resultBox");
+  var box=$("#resultBox");
+  window.__custBase=null;
+  if(CU()){
+    var cl=custLoad();
+    if(!cl){box.innerHTML='<p class="empty">'+esc(t("custNeed"))+'</p>';return;}
+    var canAdd=!!pick(curItems()).total;
+    var _u=(S.cust&&S.cust.u)||S.out;
+    window.__custBase=(_u==="ton")?cl.val*12000:((_u==="kw")?cl.val*3412.142:cl.val);
+    window.__custArea=S.area;window.__custAu=S.au;
+    box.innerHTML='<div class="resblock"><div class="bigcap">'+esc(t("custRes"))+'</div>'
+      +'<div class="'+(canAdd?"big":"bigx")+'"><span dir="ltr">'+(Math.round(cl.val*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+'</span><span class="u">'+esc(custUnit())+'</span></div>'
+      +'<div class="rev-alt"><bdi dir="ltr">'+esc(custRateTxt())+'</bdi></div></div>';
+    return;
+  }
+  var p=pick(curItems()),cats=availableCats(),calcs=curCalcs(cats);
   if(!calcs.length){box.innerHTML='<p class="empty">'+esc(t("pickQ"))+'</p>';return;}
   if(S.rev){renderRev(box,calcs);if(window.CLEXT)window.CLEXT.afterRender();return;}
   var html="",shown=0,needInput=false;
@@ -1864,18 +1948,14 @@ function renderResult(){
     var it=p[c],r=compute(it);
     if(!r){needInput=true;return;}
     var conv=toUnit(r,S.out);shown++;
-    var unote=(it&&(AR()?it[8]:it[7]))?String(AR()?it[8]:it[7]).trim():"";
-    var unoteHTML=function(tx){var mm=String(tx).match(/[A-Za-z0-9\u2206\u00b0@\u00b1]/),ix=mm?String(tx).indexOf(mm[0]):-1;
-      if(ix<=0)return '<bdi dir="ltr">'+esc(tx)+'</bdi>';
-      return '<bdi>'+esc(String(tx).slice(0,ix).trim())+'</bdi> <bdi dir="ltr">'+esc(String(tx).slice(ix).trim())+'</bdi>';};
-    html+='<div class="resblock"><div class="bigcap">'+esc(t(c))+'</div>';
+    var nt=(AR()?it[8]:it[7])||"";
+    html+='<div class="resblock"><div class="bigcap">'+esc(t(c))+(nt?'<span style="font-weight:400;font-size:11px;opacity:.72"> · '+esc(nt)+'</span>':'')+'</div>';
     if(conv){
       var mid=rnd((rnd(conv[0],conv[3])+rnd(conv[1],conv[3]))/2,conv[3]+1);
       html+='<div class="resrow"><div class="big"><span dir="ltr">'+rng([conv[0],conv[1]],conv[3])+'</span><span class="u">'+esc(conv[2])+'</span></div>'+
-        '<div class="avgbox"><span class="avgl">'+esc(t("avg"))+'</span><span class="avgv" dir="ltr">'+fmtAvg(mid,conv[3])+' '+esc(conv[2])+'</span></div></div>'+
-        (unote?'<div class="unote-line">'+unoteHTML(unote)+'</div>':'');
+        '<div class="avgbox"><span class="avgl">'+esc(t("avg"))+'</span><span class="avgv" dir="ltr">'+fmtAvg(mid,conv[3])+' '+esc(conv[2])+'</span></div></div>';
     }else{
-      html+='<div class="big"><span dir="ltr">'+esc(it[4])+(it[5]?' '+esc(it[5]):'')+'</span></div>'+(unote?'<div class="unote-line">'+unoteHTML(unote)+'</div>':'');
+      html+='<div class="big"><span dir="ltr">'+esc(it[4])+(it[5]?' '+esc(it[5]):'')+'</span></div>';
     }
     html+='</div>';
   });
@@ -1919,9 +1999,10 @@ function closeSheet(){$("#sheetBg").classList.remove("on");$("#sheet").classList
 $("#sheetBg").onclick=closeSheet;$("#sheetClose").onclick=closeSheet;
 
 var deferred=null;
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("#installBtn").hidden=false;});
-$("#installBtn").onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$("#installBtn").hidden=true;});};
-window.addEventListener("appinstalled",function(){$("#installBtn").hidden=true;});
+function isStandalone(){try{return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: fullscreen)").matches&&document.referrer.indexOf("android-app://")===0);}catch(e){return false;}}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+window.addEventListener("appinstalled",function(){deferred=null;try{localStorage.setItem("clInstalled","1")}catch(e){}});
+window.CLINST={getDeferred:function(){return deferred;},standalone:isStandalone};
 
 (function(){
   var q={};location.search.replace(/^\?/,"").split("&").forEach(function(p){if(!p)return;var kv=p.split("=");q[decodeURIComponent(kv[0])]=decodeURIComponent(kv[1]||"");});
@@ -2158,6 +2239,10 @@ var K_UA=10.7639;
 var L={
 ar:{
  rooms:"حساب أكتر من غرفة", calc:"احسب", upd:"تحديث الصف",
+ revC:"معدل من عندك", custRateLbl:"مساحة معدلك", custLoadLbl:"مقابلها بالتبريد", custAreaLbl:"المساحة المطلوبة",
+ custRate:"معدلك:", custRes:"الحمل بمعدلك", custTag:"معدل مخصص",
+ custNote:"المعدل ده من عندك، مش من الكتاب — بيتحسب بالتناسب على طول.",
+ custNeed:"اكتب مساحة وقيمة أكبر من صفر لتعريف معدلك الأول، وبعد كده المساحة المطلوبة.",
  nameLbl:"اسم الغرفة (اختياري)", namePh:"مثلاً: مكتب المدير",
  roomsEmpty:"الجدول فاضي. اضغط «+ صف جديد» أو أضف غرفة من نافذة الإدخال بالأعلى — واضغط على أي خلية في الجدول لتعديلها مباشرة.",
  btotal:"إجمالي المبنى", sum:"المجموع", edit:"تعديل", del:"مسح",
@@ -2182,7 +2267,7 @@ ar:{
  pCard:"كارت صورة", pCardSub:"كارت صورة PNG", pCardSub2:"اختار شكل الكارت",
  pSubShapeX:"اختار شكل الملف", pSubShapeP:"اختار نوع الطباعة",
  pAsIs:"كما هو (ينصح به)", pAsIsSub:"الشيت زي ما هو",
- pCustom:"تقرير مخصص", pCustomSubX:"العنوان والتاريخ والنوع والملاحظة فوق الجدول في نفس الشيت",
+ pCustom:"تقرير مخصص", pCustomSubX:"الجدول زي ما هو مع عنوان وتاريخ ونوع المبنى فوقه (من غير لوجو)",
  pCustomSubP:"تقرير منسق واحترافي ببيانات المشروع",
  pSheetLike:"طباعة زي شيت الإكسل (ينصح به)", pSheetLikeSub:"نفس شكل وألوان الشيت الأصلي",
  pBack:"رجوع", pNext:"متابعة",
@@ -2192,7 +2277,6 @@ ar:{
  pHideColsSub:"علّم على الأعمدة اللي مش عايزها تظهر في الملف — لو معلّمتش على حاجة هتظهر كل الأعمدة",
  pShowAll:"إظهار الكل", pCardGo:"تحميل الكارت",
  cardNormalSub:"الحمل والمساحة بس", cardCustomSub:"اسم/مكتب + ملاحظة + التاريخ",
- cardColRoom:"الغرفة", cardColArea:"المساحة", cardColLoad:"الحمل",
  cardNamePh:"الاسم أو اسم المكتب", cardNotePh:"سطر كلام / ملاحظة", cardDateLbl:"التاريخ", cardTimeLbl:"الوقت",
  colBlue:"أزرق", colGrey:"رمادي", colGreen:"أخضر", colMono:"أبيض وأسود",
  xNote:"الإكسل من غير لوجو. الـPDF والكارت من غير لوجو إلا لو أضفت واحد.",
@@ -2207,10 +2291,14 @@ ar:{
  total:"الحمل الكلي", rsh:"الحمل الحسّي للغرفة (Sensible)", shr:"SHR", cfm:"التدفق", ach:"معدل تغيير الهواء",
  src:"القيم محسوبة من مرجع: HVAC EQUATIONS, DATA, AND RULES OF THUMB — Part 6: Cooling Load Rules of Thumb", cResult:"النتيجة",
  secTable:"الجدول", add:"إضافة", editRoom:"تعديل الغرفة", rRooms:"الغرف", rTotal:"الإجمالي", rRoom:"الغرفة",
- unitTon:"Ton", unitBtuh:"Btuh", unitKw:"kW", unitCfm:"CFM", unitAch:"AC/Hr."
+ unitTon:"Ton", unitBtuh:"BTU/h", unitKw:"kW", unitCfm:"CFM", unitAch:"AC/Hr."
 },
 en:{
  rooms:"More than one room", calc:"Calculate", upd:"Update row",
+ revC:"Your own rate", custRateLbl:"Your rate: area", custLoadLbl:"and its cooling load", custAreaLbl:"Area to convert",
+ custRate:"Your rate:", custRes:"Load at your rate", custTag:"Custom rate",
+ custNote:"This rate is yours, not from the book. Values scale in proportion.",
+ custNeed:"Enter an area and a load above zero to set your rate, then the area you want.",
  nameLbl:"Room name (optional)", namePh:"e.g. Manager office",
  roomsEmpty:"The table is empty. Press “+ New row” or add a room from the entry form above — then click any cell to edit it directly.",
  btotal:"Building total", sum:"Total", edit:"Edit", del:"Delete",
@@ -2235,7 +2323,7 @@ en:{
  pCard:"Image card", pCardSub:"PNG image card", pCardSub2:"Choose the card style",
  pSubShapeX:"Choose the file style", pSubShapeP:"Choose the print type",
  pAsIs:"As is (recommended)", pAsIsSub:"The sheet exactly as it is",
- pCustom:"Custom report", pCustomSubX:"Project details above the table, in the same sheet",
+ pCustom:"Custom report", pCustomSubX:"The same table with a title, date and building type on top (no logo)",
  pCustomSubP:"Formatted, professional report with the project data",
  pSheetLike:"Print like the Excel sheet (recommended)", pSheetLikeSub:"Same look and colours as the original sheet",
  pBack:"Back", pNext:"Continue",
@@ -2245,7 +2333,6 @@ en:{
  pHideColsSub:"Tick the columns you don't want in the file — if you tick nothing, all columns appear",
  pShowAll:"Show all", pCardGo:"Download the card",
  cardNormalSub:"Load and area only", cardCustomSub:"Name/office + note + date",
- cardColRoom:"Room", cardColArea:"Area", cardColLoad:"Load",
  cardNamePh:"Your name or office", cardNotePh:"A line of text / note", cardDateLbl:"Date", cardTimeLbl:"Time",
  colBlue:"Blue", colGrey:"Grey", colGreen:"Green", colMono:"Mono",
  xNote:"Excel has no logo. The PDF and the card have no logo unless you add one.",
@@ -2260,7 +2347,7 @@ en:{
  total:"Total Heat", rsh:"Room Sensible Heat", shr:"SHR", cfm:"Air flow", ach:"Air change rate",
  src:"Values are calculated from: HVAC EQUATIONS, DATA, AND RULES OF THUMB — Part 6: Cooling Load Rules of Thumb",
  secTable:"Table", add:"Add", editRoom:"Editing room", rRooms:"Rooms", rTotal:"Total", rRoom:"Room",
- unitTon:"Ton", unitBtuh:"Btuh", unitKw:"kW", unitCfm:"CFM", unitAch:"AC/Hr."
+ unitTon:"Ton", unitBtuh:"BTU/h", unitKw:"kW", unitCfm:"CFM", unitAch:"AC/Hr."
 }};
 function t(k){return L[C.AR()?"ar":"en"][k]}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -2353,6 +2440,7 @@ function expectedFor(r,c){
   return {lo:conv[0],hi:conv[1],dec:conv[3],unit:conv[2]||"",txt:C.rng([conv[0],conv[1]],conv[3])};
 }
 function outOfRange(r,c,v){
+  if(r&&r.custom)return null;
   if(v===null||v===undefined||v==="")return null;
   var ex=expectedFor(r,c);if(!ex)return null;
   var d=fromBase(c,num(v));if(d===null)return null;
@@ -2771,7 +2859,7 @@ function renderRooms(){
   }
   var body="";
   list.forEach(function(r,i){
-    var tname=typeNameOf(r),cs=caseNameOf(r);
+    var tname=r.custom?t("custTag"):typeNameOf(r),cs=r.custom?"":caseNameOf(r);
     var rn=(r.name&&String(r.name).trim())?String(r.name).trim():"";
     var inH=inSumHTML(r);
     var multi=xlsVariants(r).length>1;
@@ -2850,7 +2938,7 @@ function autoVals(r){
   return mm;
 }
 var lastAdd={fp:"",t:0},adding=false;
-function roomSig(r){return [r.type,r.sub,r.area,r.seats,r.lanes,r.tons,r.au].join("|");}
+function roomSig(r){return [r.type,r.sub,r.area,r.seats,r.lanes,r.tons,r.au,(r.custom?1:0)].join("|");}
 function flashRow(id){
   var tr=document.querySelector('#roomsList tr[data-id="'+id+'"]');
   if(!tr)return;
@@ -2864,6 +2952,12 @@ function addRoom(){
   adding=true;
   try{
   var r=snap(),wasEdit=!!editing;
+  if(window.__custBase!=null){
+    if(!C.pick(itemsOf(r)).total)return;
+    r.custom=1;r.m={};r.m.total=window.__custBase;r.auto=false;
+    if(window.__custArea!=null)r.area=window.__custArea;
+    if(window.__custAu)r.au=window.__custAu;
+  }
   var fp=[r.type,r.sub,r.area,r.seats,r.lanes,r.tons,S.au].join("|"),now=Date.now();
   var revRow=null;
   if(S.rev){
@@ -2893,7 +2987,7 @@ function addRoom(){
     r.id=uid();S.rooms.push(r);
     S.name="";var rn=$("#roomName");if(rn)rn.value="";
   }
-  if(!revRow){r.m=autoVals(r);r.auto=true;}
+  if(!revRow&&window.__custBase==null){r.m=autoVals(r);r.auto=true;}
   lastAdd={fp:fp,t:now};
   C.save();renderRooms();syncChip();histPush();
   }finally{adding=false;}
@@ -2952,7 +3046,7 @@ function resultsList(){
 function roomRows(){
   var rows=[],cols=outCols();
   (S.rooms||[]).forEach(function(r){
-    var nm=(r.name&&String(r.name).trim())?String(r.name).trim():typeNameOf(r);
+    var nm=(r.name&&String(r.name).trim())?String(r.name).trim():(r.custom?t("custTag"):typeNameOf(r));
     var pk=C.pick(itemsOf(r)),parts=[];
     cols.forEach(function(c){
       if(!pk[c])return;
@@ -3014,15 +3108,15 @@ function colsXml(widths){
   return o+'</cols>';
 }
 function xlsxStyles(){
-  var pal=prPalette(),h=prHexOf(pal[0]),b=prHexOf(pal[1]);
+  var pal=prPalette(),h=prHexOf(pal[0]),b=prHexOf(pal[1]),l=prHexOf(pal[2]);
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
    +'<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font>'
    +'<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'
    +'<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
    +'<fill><patternFill patternType="solid"><fgColor rgb="'+h+'"/><bgColor indexed="64"/></patternFill></fill>'
    +'<fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor indexed="64"/></patternFill></fill></fills>'
-   +'<borders count="2"><border/><border><left style="thin"><color rgb="FFD9DEE7"/></left><right style="thin"><color rgb="FFD9DEE7"/></right>'
-   +'<top style="thin"><color rgb="FFD9DEE7"/></top><bottom style="thin"><color rgb="FFD9DEE7"/></bottom></border></borders>'
+   +'<borders count="2"><border/><border><left style="thin"><color rgb="'+l+'"/></left><right style="thin"><color rgb="'+l+'"/></right>'
+   +'<top style="thin"><color rgb="'+l+'"/></top><bottom style="thin"><color rgb="'+l+'"/></bottom></border></borders>'
    +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
    +'<cellXfs count="5">'
    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>'
@@ -3052,8 +3146,16 @@ function prHexOf(hex){
   if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
   return "FF"+h.toUpperCase();
 }
+function xlsCols(){
+  var out=[];
+  prShow().forEach(function(c){
+    if(c.k==="input"){out.push({k:"areaM",t:t("rArea")+" (m²)",w:14});out.push({k:"areaF",t:t("rArea")+" (ft²)",w:14});}
+    else out.push(c);
+  });
+  return out;
+}
 function prRows(withHeader){
-  var cols=prShow(),rows=[];
+  var cols=xlsCols(),rows=[];
   if(withHeader){
     rows.push([{v:t("rTitle"),s:1}]);
     if(S.pr.date!==false)rows.push([{v:t("rDate")},{v:todayStr()}]);
@@ -3067,15 +3169,25 @@ function prRows(withHeader){
     band=!band;var st=band?4:0,row=[];
     cols.forEach(function(c){
       var o={s:st};
-      if(c.k==="no")o.v=String(i+1);
+      if(c.k==="no")o.n=i+1;
       else if(c.k==="name")o.v=(r.name&&String(r.name).trim())?String(r.name).trim():"—";
-      else if(c.k==="type")o.v=typeNameOf(r)||"—";
+      else if(c.k==="type")o.v=(r.custom?t("custTag"):typeNameOf(r))||"—";
       else if(c.k==="sub")o.v=caseNameOf(r)||"—";
       else if(c.k==="input")o.v=inSum(r);
+      else if(c.k==="areaM"||c.k==="areaF"){
+        var hb=bases(typeItems(r.type,r.sub));
+        if(hb.area){
+          var av2=num(r.area);
+          if(av2!==null){
+            var m2v=(r.au==="m2")?av2:av2/10.7639, ft2v=(r.au==="m2")?av2*10.7639:av2;
+            o.n=Math.round((c.k==="areaM"?m2v:ft2v)*100)/100;
+          }
+        }
+      }
       else{
-        var raw=(r.m&&r.m[c.k]!=null&&r.m[c.k]!=="")?String(cellVal(c.k,r.m[c.k])):"";
-        var nv=raw===""?NaN:parseFloat(raw.replace(/,/g,""));
-        if(isFinite(nv))o.n=nv;else o.v="—";
+        var cv=(r.m&&r.m[c.k]!=null&&r.m[c.k]!=="")?String(cellVal(c.k,r.m[c.k])):"—";
+        var nv=parseFloat(cv.replace(/,/g,""));
+        if(isFinite(nv))o.n=nv;else o.v=cv;
       }
       row.push(o);
     });
@@ -3087,10 +3199,11 @@ function prRows(withHeader){
     cols.forEach(function(c){
       if(c.k==="no")tr.push({v:"Σ",s:3});
       else if(c.k==="name")tr.push({v:t("sum"),s:3});
-      else if(c.k==="type"||c.k==="sub"||c.k==="input")tr.push({v:"",s:3});
+      else if(c.k==="type"||c.k==="sub"||c.k==="input"||c.k==="areaM"||c.k==="areaF")tr.push({v:"",s:3});
       else{
         var o=null;for(var i=0;i<tp.length;i++)if(tp[i].c===c.k)o=tp[i];
-        tr.push({v:o?o.txt+(o.unit?" "+o.unit:""):"—",s:3});
+        if(o){var tv=parseFloat(String(o.txt).replace(/,/g,""));if(isFinite(tv))tr.push({n:tv,s:3});else tr.push({v:o.txt+(o.unit?" "+o.unit:""),s:3});}
+         else tr.push({v:"—",s:3});
       }
     });
     rows.push(tr);
@@ -3206,7 +3319,7 @@ function renderSheet(){
       +'<div class="mrow" style="margin-top:10px">'
       +'<button class="btn b-ghost" type="button" data-act="picklogo">'+esc(t("logoPick"))+'</button>'
       +'<button class="btn b-ghost" type="button" data-act="dellogo" id="xLogoDel"'+(S.logo?"":" hidden")+'>'+esc(t("logoDel"))+'</button>'
-      +'</div><input type="file" id="logoFile" accept="image/*" hidden></div>'
+      +'</div><input type="file" accept="image/*" hidden></div>'
       +'<div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="next">'+esc(t("pNext"))+'</button></div>';
   }else if(PR.step==="cols"){
@@ -3227,16 +3340,19 @@ function renderSheet(){
       h+='<div style="margin-top:12px"><input class="ntxt pr-note" id="cardName" type="text" maxlength="40" placeholder="'+esc(t("cardNamePh"))+'" value="'+esc(S.pr.cardName||"")+'">'
         +'<input class="ntxt pr-note" id="cardNote" type="text" maxlength="60" placeholder="'+esc(t("cardNotePh"))+'" value="'+esc(S.pr.cardNote||"")+'"></div>';
     }
-    h+='<div class="pr-logo-box"><div class="pr-logo-row"><span class="pc-label">'+esc(t("logoLbl"))+'</span></div>'
-      +'<img id="xLogoPrev" class="pr-logo-prev" src="'+(S.logo?S.logo:"")+'" alt=""'+(S.logo?"":" hidden")+'>'
-      +'<div class="mrow" style="margin-top:10px">'
-      +'<button class="btn b-ghost" type="button" data-act="picklogo">'+esc(t("logoPick"))+'</button>'
-      +'<button class="btn b-ghost" type="button" data-act="dellogo" id="xLogoDel"'+(S.logo?"":" hidden")+'>'+esc(t("logoDel"))+'</button>'
-      +'</div><input type="file" id="logoFile" accept="image/*" hidden></div>'
-      +'<div class="pr-chks"><label class="pr-chk"><input type="checkbox" id="cardDate"'+(S.pr.cardDate!==false?" checked":"")+'><span>'+esc(t("cardDateLbl"))+'</span></label>'
+    h+='<div class="pr-chks"><label class="pr-chk"><input type="checkbox" id="cardDate"'+(S.pr.cardDate!==false?" checked":"")+'><span>'+esc(t("cardDateLbl"))+'</span></label>'
       +'<label class="pr-chk"><input type="checkbox" id="cardTime"'+(S.pr.cardTime?" checked":"")+'><span>'+esc(t("cardTimeLbl"))+'</span></label></div>'
       +'<div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="cardgo">'+esc(t("pCardGo"))+'</button></div>';
+  }
+  if(PR.type!=="excel"){
+    h='<div class="pr-logo-bar">'
+      +'<span class="pc-label">'+esc(t("logoLbl"))+'</span>'
+      +'<img id="logoBarPrev" class="pr-logo-prev" src="'+(S.logo?S.logo:"")+'" alt=""'+(S.logo?"":" hidden")+'>'
+      +'<button class="btn b-ghost" type="button" data-act="picklogo" style="width:auto">'+esc(t("logoPick"))+'</button>'
+      +'<button class="btn b-ghost" type="button" data-act="dellogo" style="width:auto"'+(S.logo?"":" hidden")+'>'+esc(t("logoDel"))+'</button>'
+      +'<input type="file" id="logoBarFile" accept="image/*" hidden>'
+      +'</div>'+h;
   }
   c.innerHTML=h;
   Array.prototype.forEach.call(c.querySelectorAll("[data-act]"),function(b){
@@ -3261,6 +3377,7 @@ function renderSheet(){
     el.oninput=function(){S.pr[id==="pcHead"?"cHead":(id==="pcCells"?"cCells":"cLines")]=el.value;C.save();};
   });
   var lf=$("#logoFile");if(lf)lf.onchange=handleLogo;
+  var lbf=$("#logoBarFile");if(lbf)lbf.onchange=handleLogo;
   var cn=$("#cardName");if(cn)cn.oninput=function(){S.pr.cardName=cn.value;C.save();};
   var ct=$("#cardNote");if(ct)ct.oninput=function(){S.pr.cardNote=ct.value;C.save();};
   var cd=$("#cardDate");if(cd)cd.onchange=function(){S.pr.cardDate=cd.checked;C.save();};
@@ -3270,7 +3387,7 @@ function prAct(act){
   if(act==="back"){
     if(PR.step==="shape"||PR.step==="card")PR.step="type";
     else if(PR.step==="colors")PR.step="shape";
-    else if(PR.step==="cols")PR.step=(PR.mode==="report"&&PR.type!=="excel")?"logo":"shape";
+    else if(PR.step==="cols")PR.step=(PR.mode==="report")?"colors":"shape";
     else if(PR.step==="logo")PR.step="colors";
     renderSheet();return;
   }
@@ -3282,14 +3399,14 @@ function prAct(act){
   }
   if(act==="mode-sheet"||act==="mode-report"){
     PR.mode=(act==="mode-report")?"report":"sheet";
-    if(PR.mode==="report"&&PR.type!=="excel"){PR.step="colors";renderSheet();return;}
+    if(PR.mode==="report"){PR.step="colors";renderSheet();return;}
     PR.step="cols";renderSheet();return;
   }
   if(act==="next"){
-    if(PR.step==="colors"){PR.step="logo";renderSheet();return;}
+    if(PR.step==="colors"){PR.step="cols";renderSheet();return;}
     PR.step="cols";renderSheet();return;
   }
-  if(act==="picklogo"){var f=$("#logoFile");if(f)f.click();return;}
+  if(act==="picklogo"){pickLogo();return;}
   if(act==="dellogo"){S.logo="";C.save();renderLogoRow();renderSheet();return;}
   if(act==="showall"){
     S.pr.hide={};C.save();
@@ -3322,7 +3439,7 @@ function buildPrint(){
     cols.forEach(function(c){
       if(c.k==="no")h+='<td class="c">'+(i+1)+'</td>';
       else if(c.k==="name")h+='<td>'+((r.name&&String(r.name).trim())?esc(String(r.name).trim()):"—")+'</td>';
-      else if(c.k==="type")h+='<td>'+esc(typeNameOf(r)||"—")+'</td>';
+      else if(c.k==="type")h+='<td>'+esc((r.custom?t("custTag"):typeNameOf(r))||"—")+'</td>';
       else if(c.k==="sub")h+='<td>'+esc(caseNameOf(r)||"—")+'</td>';
       else if(c.k==="input")h+='<td>'+inSumHTML(r)+'</td>';
       else h+='<td class="c">'+((r.m&&r.m[c.k]!=null&&r.m[c.k]!=="")?esc(cellVal(c.k,r.m[c.k])):"—")+'</td>';
@@ -3373,7 +3490,7 @@ function buildDoc(){
     cols.forEach(function(c){
       if(c.k==="no")h+='<td class="c">'+(i+1)+'</td>';
       else if(c.k==="name")h+='<td>'+((r.name&&String(r.name).trim())?esc(String(r.name).trim()):"—")+'</td>';
-      else if(c.k==="type")h+='<td>'+esc(typeNameOf(r)||"—")+'</td>';
+      else if(c.k==="type")h+='<td>'+esc((r.custom?t("custTag"):typeNameOf(r))||"—")+'</td>';
       else if(c.k==="sub")h+='<td>'+esc(caseNameOf(r)||"—")+'</td>';
       else if(c.k==="input")h+='<td>'+inSum(r)+'</td>';
       else h+='<td class="c">'+((r.m&&r.m[c.k]!=null&&r.m[c.k]!=="")?esc(cellVal(c.k,r.m[c.k])):"—")+'</td>';
@@ -3433,7 +3550,7 @@ function roomList(){
       parts.push(cellVal(c,x)+(colUnit(c)?" "+colUnit(c):""));
     });
     if(!parts.length)return;
-    out.push({name:(rr.name&&String(rr.name).trim())?String(rr.name).trim():typeName(rr.type,rr.sub),val:parts.join(" · "),area:inSum(rr)||"—"});
+    out.push({name:(rr.name&&String(rr.name).trim())?String(rr.name).trim():(rr.custom?t("custTag"):typeName(rr.type,rr.sub)),val:parts.join(" · "),area:inSum(rr)});
   });
   return out;
 }
@@ -3448,120 +3565,91 @@ function cardMeta(){
   return {mode:(p.cardMode||"normal"),name:String(p.cardName||"").trim(),note:String(p.cardNote||"").trim(),stamp:stamp};
 }
 function paintCard(cv,img){
-  var W=1200,H=630,x=cv.getContext("2d"),ar=C.AR(),pad=72;
+  var W=1200,H=630,x=cv.getContext("2d"),ar=C.AR(),pad=90;
   var FAM='Cairo,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';
-  var r=resultLine(),tl=totalLine(),avg=r.avg,meta=cardMeta();
-  var right=ar,edge=ar?W-pad:pad,far=ar?pad:W-pad;
+  var r=resultLine(),meta=cardMeta(),avg=r.avg;
+  var cmode=(S.pr&&S.pr.colorMode)||"default",pal=prPalette();
+  function rgba(h,a){h=String(h||"#000000").replace("#","");if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var n=parseInt(h,16);if(isNaN(n))n=0;return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";}
+  var ACC=cmode==="custom"?pal[0]:(cmode==="mono"?"#2f3742":"#0b2545");
+  var ACC2=cmode==="custom"?pal[0]:(cmode==="mono"?"#5b6472":"#0a58ca");
+  var PILLBG=cmode==="custom"?rgba(pal[1],.6):(cmode==="mono"?"#f0f0f2":"#eef4ff");
+  var MUTE="#8a93a1",SOFT="#9aa3b0",LINE="#e3e7ee",LINE2="#eef1f5",UNIT="#5b6472",INK="#0f1a2a";
   x.setTransform(1,0,0,1,0,0);
   x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
-  x.fillStyle="#002550";x.fillRect(0,0,W,14);
+  if(meta.stamp){x.direction="ltr";x.textAlign="left";x.fillStyle=SOFT;x.font="400 16px "+FAM;x.fillText(meta.stamp,40,40);}
+  var ty=88;
   if(img){
-    var mh=58,mw=img.width*(mh/img.height);
-    if(mw>300){mw=300;mh=img.height*(300/img.width)}
-    x.drawImage(img,ar?W-pad-mw:pad,44,mw,mh);
+    var mh=52,mw=img.width*(mh/img.height);
+    if(mw>300){mw=300;mh=img.height*(300/img.width);}
+    x.drawImage(img,(W-mw)/2,34,mw,mh);
+    ty=128;
   }
-  if(meta.stamp){
-    x.direction=ar?"rtl":"ltr";x.textAlign=ar?"left":"right";
-    x.fillStyle="#8a929e";x.font="400 24px "+FAM;
-    x.fillText(meta.stamp,far,80);
-  }
-  x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-  x.fillStyle="#002550";x.font="700 30px "+FAM;
-  x.fillText(t("rTitle"),edge,152);
-  var rl=roomList(),shift=(meta.mode==="custom")?0:28;
-  if(!rl.length){
-    var bits=[typeName(S.type,S.sub)];
-    var cs=caseNameOf(snap());
-    if(cs)bits.push(cs);
-    var rn=String(S.name||"").trim();
-    if(rn)bits.push(rn);
-    x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-    x.fillStyle="#5b6472";x.font="400 26px "+FAM;
-    fitFont(x,bits.join("  ·  "),W-pad*2,26,"400",FAM);
-    x.fillText(bits.join("  ·  "),edge,202);
-    var a=parseFloat(String(S.area).replace(/,/g,""));
-    if(!isNaN(a)&&a>0){
-      var at=(S.au==="m2")?(C.fmt(a,2)+" m²   =   "+C.fmt(a*K_UA,0)+" ft²"):(C.fmt(a,0)+" ft²   =   "+C.fmt(a/K_UA,2)+" m²");
-      x.direction="ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#10151c";x.font="600 30px "+FAM;
-      x.fillText(at,edge,250);
-    }
-    x.strokeStyle="#e3e7ee";x.lineWidth=2;x.beginPath();x.moveTo(pad,300+shift);x.lineTo(W-pad,300+shift);x.stroke();
-    x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-    x.fillStyle="#002550";
-    var txt=pretty(r.text||"—");
-    fitFont(x,txt,W-pad*2,96,"700",FAM);
-    x.direction="ltr";x.textAlign=right?"right":"left";
-    x.fillText(txt,edge,442+shift);
-    if(avg){
-      x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#5b6472";x.font="400 28px "+FAM;
-      var lab=t("rAvg");
-      x.fillText(lab,edge,506+shift);
-      var lw=x.measureText(lab).width;
-      x.direction="ltr";
-      x.fillText(pretty(avg),right?edge-lw-16:edge+lw+16,506+shift);
-    }
-  }else{
-    x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-    x.fillStyle="#5b6472";x.font="400 26px "+FAM;
-    x.fillText(t("sum"),edge,196);
-    var tot=pretty(totalText());
-    x.fillStyle="#0a84ff";
-    fitFont(x,tot,W-pad*2,56,"800",FAM);
-    x.textAlign=right?"right":"left";x.direction="ltr";
-    x.fillText(tot,edge,254);
-    if(tl.avg){
-      x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#5b6472";x.font="400 25px "+FAM;
-      var lab2=t("rAvg");
-      x.fillText(lab2,edge,296);
-      var lw2=x.measureText(lab2).width;
-      x.direction="ltr";
-      x.fillText(pretty(tl.avg+" "+tl.unit),right?edge-lw2-14:edge+lw2+14,296);
-    }
-    x.strokeStyle="#e3e7ee";x.lineWidth=2;x.beginPath();x.moveTo(pad,326);x.lineTo(W-pad,326);x.stroke();
-    var yy=372,rh=35,maxR=(meta.mode==="custom")?4:5,mx=Math.min(rl.length,maxR);
-    x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-    x.fillStyle="#8a929e";x.font="400 19px "+FAM;
-    x.fillText(t("cardColRoom"),edge,yy-24);
+  x.direction=ar?"rtl":"ltr";x.textAlign="center";x.fillStyle=ACC;x.font="700 28px "+FAM;
+  x.fillText(t("rTitle"),W/2,ty);
+  var hy=ty+28;
+  x.fillStyle=LINE;x.fillRect(pad,hy,W-pad*2,1);
+  /* hero = the range */
+  x.direction=ar?"rtl":"ltr";x.textAlign="center";x.fillStyle=MUTE;x.font="400 17px "+FAM;
+  x.fillText(t("total"),W/2,hy+44);
+  if(r.text){
+    var m=String(r.text).match(/^(.*?)\s*([A-Za-z][A-Za-z0-9\/.²]*)$/);
+    var hn=m?m[1]:String(r.text),hu=m?m[2]:"";
     x.direction="ltr";x.textAlign="center";
-    x.fillText(t("cardColArea"),W/2,yy-24);
-    x.textAlign=right?"left":"right";
-    x.fillText(t("cardColLoad"),right?pad:W-pad,yy-24);
-    for(var i=0;i<mx;i++){
-      x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#10151c";
-      var nm=rl[i].name;if(nm.length>34)nm=nm.slice(0,33)+"…";
-      fitFont(x,nm,420,25,"600",FAM);
-      x.fillText(nm,edge,yy);
-      x.direction="ltr";x.textAlign="center";
-      x.fillStyle="#5b6472";x.font="600 23px "+FAM;
-      x.fillText(rl[i].area,W/2,yy);
-      x.textAlign=right?"left":"right";
-      x.fillStyle="#002550";x.font="700 25px "+FAM;
-      x.fillText(rl[i].val,right?pad:W-pad,yy);
-      yy+=rh;
-    }
-    if(rl.length>mx){
-      x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#8a929e";x.font="400 22px "+FAM;
-      x.fillText("+"+(rl.length-mx),edge,yy);
-    }
+    x.font="800 68px "+FAM;var hw=x.measureText(hn).width;
+    x.font="600 32px "+FAM;var uw=hu?x.measureText(hu).width:0;
+    var sx=(W-(hw+(uw?14+uw:0)))/2;
+    x.textAlign="left";
+    x.font="800 68px "+FAM;x.fillStyle=ACC;x.fillText(hn,sx,hy+118);
+    if(hu){x.font="600 32px "+FAM;x.fillStyle=UNIT;x.fillText(hu,sx+hw+14,hy+118);}
   }
-  if(meta.mode==="custom"){
-    var by=meta.note?548:572;
-    if(meta.name){
-      x.direction=ar?"rtl":"ltr";x.textAlign=right?"right":"left";
-      x.fillStyle="#002550";x.font="700 30px "+FAM;
-      fitFont(x,meta.name,W-pad*2,30,"700",FAM);
-      x.fillText(meta.name,edge,by);
-    }
-    if(meta.note){
-      x.fillStyle="#5b6472";x.font="400 24px "+FAM;
-      fitFont(x,meta.note,W-pad*2,24,"400",FAM);
-      x.fillText(meta.note,edge,by+34);
-    }
+  if(avg){
+    var lab=t("rAvg"),num=avg,gap=12;
+    x.font="700 19px "+FAM;x.direction="ltr";
+    var nw=x.measureText(num).width,lw=x.measureText(lab).width;
+    var tw=nw+lw+gap+56,bx=(W-tw)/2,by=hy+142,rr=23;
+    x.fillStyle=PILLBG;
+    x.beginPath();
+    x.moveTo(bx+rr,by);x.lineTo(bx+tw-rr,by);x.quadraticCurveTo(bx+tw,by,bx+tw,by+rr);
+    x.lineTo(bx+tw,by+46-rr);x.quadraticCurveTo(bx+tw,by+46,bx+tw-rr,by+46);
+    x.lineTo(bx+rr,by+46);x.quadraticCurveTo(bx,by+46,bx,by+46-rr);
+    x.lineTo(bx,by+rr);x.quadraticCurveTo(bx,by,bx+rr,by);
+    x.closePath();x.fill();
+    x.fillStyle=ACC2;x.textAlign="left";
+    var tx=bx+28;
+    if(ar){x.direction="ltr";x.fillText(num,tx,by+31);x.direction="rtl";x.fillText(lab,tx+nw+gap,by+31);}
+    else{x.direction="ltr";x.fillText(num,tx,by+31);x.fillText(lab,tx+nw+gap,by+31);}
+  }
+  if(meta.mode==="custom"&&(meta.name||meta.note)){
+    var cy=hy+218;
+    if(meta.name){x.direction=ar?"rtl":"ltr";x.textAlign="center";x.fillStyle=INK;x.font="700 26px "+FAM;
+      fitFont(x,meta.name,W-pad*2,26,"700",FAM);x.fillText(meta.name,W/2,cy);cy+=32;}
+    if(meta.note){x.direction=ar?"rtl":"ltr";x.textAlign="center";x.fillStyle=MUTE;x.font="400 20px "+FAM;
+      fitFont(x,meta.note,W-pad*2,20,"400",FAM);x.fillText(meta.note,W/2,cy);}
+  }
+  /* 3 columns: area | case | type  (left to right) */
+  var cells=[];
+  var a2=parseFloat(String(S.area).replace(/,/g,""));
+  if(!isNaN(a2)&&a2>0)cells.push({l:t("rArea"),v:(S.au==="m2")?(C.fmt(a2,2)+" m²"):(C.fmt(a2,0)+" ft²")});
+  var cn=caseNameOf({type:S.type,sub:S.sub});if(cn)cells.push({l:t("rCase"),v:cn});
+  var tyo=C.typeOf(S.type);var tn=tyo?(ar?tyo[2]:tyo[1]):"";
+  if(tn)cells.push({l:t("rType"),v:tn});
+  if(cells.length){
+    x.fillStyle=LINE2;x.fillRect(pad,470,W-pad*2,1);
+    var cw=(W-pad*2)/cells.length;
+    cells.forEach(function(c,k){
+      var cx=pad+cw*k+cw/2;
+      x.direction=ar?"rtl":"ltr";x.textAlign="center";x.fillStyle=SOFT;x.font="400 14px "+FAM;
+      x.fillText(c.l,cx,500);
+      x.fillStyle=INK;x.font="600 20px "+FAM;
+      fitFont(x,c.v,cw-18,20,"600",FAM);
+      x.direction="ltr";x.textAlign="center";x.fillText(c.v,cx,528);
+      if(k<cells.length-1){x.fillStyle=LINE2;x.fillRect(pad+cw*(k+1),486,1,56);}
+    });
+  }
+  if(!isNaN(a2)&&a2>0){
+    var m2=S.au==="m2"?a2:a2/10.7639,ft2=S.au==="m2"?a2*10.7639:a2;
+    x.direction="ltr";x.textAlign="center";x.fillStyle="#b6bdc7";x.font="400 14px "+FAM;
+    x.fillText(C.fmt(m2,0)+" m² = "+C.fmt(ft2,0)+" ft²",W/2,H-26);
   }
   cv.toBlob(function(b){download(b,"cooling-load-"+todayStr()+".png")},"image/png");
 }
@@ -3583,6 +3671,7 @@ function openX(){
 }
 function closeX(){$("#xsheetBg").classList.remove("on");$("#xsheet").classList.remove("on");}
 function renderLogoRow(){
+  gPaint();
   var b=$("#logoBtn"),d=$("#logoDel"),l=$("#logoLbl"),n=$("#xNote"),p=$("#logoPrev");
   if(l)l.textContent=t("logoLbl");
   if(n)n.textContent=t("xNote");
@@ -3592,9 +3681,29 @@ function renderLogoRow(){
   var xp=$("#xLogoPrev");if(xp){xp.hidden=!S.logo;if(S.logo)xp.src=S.logo;}
   var xd=$("#xLogoDel");if(xd)xd.hidden=!S.logo;
 }
-function pickLogo(){var inp=$("#logoFile");if(!inp)return;inp.value="";inp.click();}
+function pickLogo(){var inp=$("#logoBarFile")||$("#logoFile");if(!inp)return;inp.value="";inp.click();}
+function gPaint(){var p=$("#logoBarPrev"),d=document.querySelector('#xContent button[data-act="dellogo"]');
+  if(p){p.hidden=!S.logo;if(S.logo)p.src=S.logo;}
+  if(d)d.hidden=!S.logo;
+}
+function gHandle(){
+  var inp=$("#gLogoFile"),f=inp&&inp.files&&inp.files[0];if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var maxW=420,sc=Math.min(1,maxW/im.width);
+      var cv=document.createElement("canvas");
+      cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      try{S.logo=cv.toDataURL("image/png");C.save();gPaint();renderLogoRow();if($("#xsheet").classList.contains("on"))renderSheet();}catch(e){}
+    };
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+}
 function handleLogo(){
-  var inp=$("#logoFile"),f=inp&&inp.files&&inp.files[0];
+  var inp=$("#logoBarFile")||$("#logoFile"),f=inp&&inp.files&&inp.files[0];
   if(!f)return;
   var fr=new FileReader();
   fr.onload=function(){
@@ -3654,10 +3763,13 @@ wire("#printBtn",openX);
 wire("#xsheetBg",closeX);
 wire("#xClose",closeX);
 function doExcel(custom){
-  var cols=prShow();
+  var cols=xlsCols();
   download(buildXlsx(prRows(!!custom),cols.map(function(c){return c.w})),"cooling-load-"+todayStr()+".xlsx");
 }
 wire("#logoBtn",pickLogo);
+wire("#gLogoBtn",function(){var f=$("#gLogoFile");if(f){f.value="";f.click();}});
+wire("#gLogoFile",gHandle,"onchange");
+wire("#gLogoDel",function(){S.logo="";C.save();gPaint();renderLogoRow();if($("#xsheet").classList.contains("on"))renderSheet();});
 wire("#logoFile",handleLogo,"onchange");
 wire("#logoDel",function(){S.logo="";C.save();renderLogoRow();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("#xsheet").classList.contains("on"))closeX();});
@@ -3683,7 +3795,252 @@ var editCancelEl=$("#editCancel");if(editCancelEl)editCancelEl.onclick=function(
 window.CLEXT={lang:lang,afterRender:afterRender,rooms:renderRooms};
 lang();
 })();
+
+/* ---------- install: welcome (once) + weekly reminder (only while not installed) ---------- */
+(function(){
+  var KW="clWelcome",KL="clInstAt",KI="clInstalled",WEEK=7*86400000;
+  function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+  function ar(){try{return (document.documentElement.lang||"ar").indexOf("ar")===0}catch(e){return true}}
+  function T(a,b){return ar()?a:b}
+  function installed(){if(g(KI)==="1")return true;try{return !!(window.CLINST&&window.CLINST.standalone&&window.CLINST.standalone())}catch(e){return false}}
+  var obs=null;
+  function close(){
+    if(obs){try{obs.disconnect()}catch(e){}obs=null;}
+    var d=document.getElementById("instW");if(d&&d.parentNode)d.parentNode.removeChild(d);
+  }
+  function doInstall(){
+    var d=window.CLINST&&window.CLINST.getDeferred?window.CLINST.getDeferred():null;
+    var ok=false;
+    if(d&&d.prompt){try{d.prompt();ok=true}catch(e){ok=false}}
+    if(ok){
+      if(d.userChoice&&d.userChoice.then){
+        d.userChoice.then(function(ch){if(ch&&ch.outcome==="accepted")st(KI,"1");close();}).catch(close);
+      }else close();
+      return;
+    }
+    alert(T("لتثبيت الأداة: من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","To install: open the browser menu and choose \"Install app\" or \"Add to Home screen\"."));
+    close();
+  }
+  function show(kind){
+    if(document.getElementById("instW"))return;
+    var prevW=g(KW),prevL=g(KL);
+    var CSS='#instW{position:fixed;inset:0;z-index:99998;font-family:Cairo,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;direction:rtl}'
+     +'#instW .ov{position:absolute;inset:0;z-index:1;background:rgba(8,15,28,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .28s}'
+     +'#instW.on .ov{opacity:1}'
+     +'#instW .card{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);width:min(360px,calc(100% - 40px));background:#fff;border-radius:24px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(6,20,45,.28);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .28s}'
+     +'#instW.on .card{opacity:1;transform:translate(-50%,-50%) scale(1)}'
+     +'#instW .ic{width:58px;height:58px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a58ca,#39a0ff);box-shadow:0 10px 24px rgba(10,88,202,.35)}'
+     +'#instW h3{margin:0 0 7px;font-size:19px;font-weight:800;color:#0b2545;text-align:center}'
+     +'#instW p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#66708a;text-align:center}'
+     +'#instW .b1{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0a58ca,#1f7ae0);box-shadow:0 10px 22px rgba(10,88,202,.28);cursor:pointer}'
+     +'#instW .b2{width:100%;margin-top:6px;border:0;border-radius:14px;padding:12px;font:inherit;font-size:14px;font-weight:700;color:#5a6579;background:transparent;cursor:pointer}';
+    var icon='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>';
+    var title=kind==="welcome"?T("أهلاً بيك في أداة أحمال التبريد","Welcome to the Cooling Loads tool"):T("ثبّت الأداة على جهازك","Install the tool on your device");
+    var body=kind==="welcome"?T("تقدر تثبتها على جهازك وتشتغل بيها من غير إنترنت.","You can install it on your device and use it without internet."):T("تقدر تثبت أداة أحمال التبريد على جهازك وتشتغل بيها من غير إنترنت.","You can install the Cooling Loads tool on your device and use it without internet.");
+    var h='<div class="ov"></div><div class="card"><div class="ic">'+icon+'</div><h3>'+title+'</h3><p>'+body+'</p>'
+      +'<button class="b1" id="instGo">'+T("تثبيت الآن","Install now")+'</button>'
+      +'<button class="b2" id="instLater">'+T("لاحقًا","Later")+'</button></div>';
+    var d=document.createElement("div");d.id="instW";d.innerHTML=h;
+    var stl=document.createElement("style");stl.textContent=CSS;
+    document.head.appendChild(stl);document.body.appendChild(d);
+    requestAnimationFrame(function(){d.classList.add("on")});
+    d.querySelector("#instGo").onclick=doInstall;
+    d.querySelector("#instLater").onclick=function(){close()};
+    try{
+      obs=new MutationObserver(function(){
+        if((document.getElementById("msUpd")||document.getElementById("updW"))){
+          if(prevW===null)rm(KW);else st(KW,prevW);
+          if(prevL===null)rm(KL);else st(KL,prevL);
+          close();
+        }
+      });
+      obs.observe(document.body,{childList:true});
+    }catch(e){}
+  }
+  function run(){
+    if((document.getElementById("msUpd")||document.getElementById("updW")))return;
+    if(installed())return;
+    var now=Date.now(),w=g(KW),last=+g(KL)||0;
+    if(w!=="1"){st(KW,"1");st(KL,String(now));show("welcome");return;}
+    if(!last){st(KL,String(now));return;}
+    if(now-last>=WEEK){st(KL,String(now));show("reminder");}
+  }
+  function waitUpd(n){
+    n=n||0;
+    if(window.__clUpdSettled===true||n>=40){run();return;}
+    setTimeout(function(){waitUpd(n+1)},60);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){waitUpd()});else waitUpd();
+})();
 </script>
 
+<style id="install-icon-css">
+/* install: small icon in the top bar (same pattern as the sprinkler tool) */
+.inst-wrap{position:relative;display:none;align-items:center}
+#btnInstall{display:inline-flex;align-items:center;justify-content:center;height:34px;width:34px;min-width:34px;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--text);cursor:pointer}
+#btnInstall svg{width:16px;height:16px}
+#btnInstall:active{transform:scale(.95)}
+.inst-tip{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:rgba(15,23,42,.95);color:#fff;font:600 11.5px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:6px 10px;border-radius:9px;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .12s ease,transform .12s ease;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.inst-wrap:hover .inst-tip,.inst-wrap:focus-within .inst-tip{opacity:1;transform:none}
+@media (max-width:560px){.inst-tip{display:none}}
+</style>
+<script id="install-icon">
+/* install button: small icon in the top bar, hidden when the tool is installed.
+   Install detection is scoped to this tool only (own manifest id/scope). */
+(function(){
+  var AR="\u064a\u0645\u0643\u0646\u0643 \u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0644\u0644\u0639\u0645\u0644 \u0628\u062f\u0648\u0646 \u0625\u0646\u062a\u0631\u0646\u062a";
+  var EN="You can install it to work without internet";
+  var GAR="\u0644\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u0623\u062f\u0627\u0629: \u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0627\u062e\u062a\u0627\u0631 \u00ab\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u00bb \u0623\u0648 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb.";
+  var GEN="To install: open the browser menu and choose \"Install app\" or \"Add to Home screen\".";
+  var IK="clInstalled";
+  var SELF="/calculators/cooling-loads/";
+  var wrap=null,bip=null;
+  function isAr(){var h=document.documentElement;return (h.getAttribute("lang")||"").toLowerCase().indexOf("ar")===0||h.getAttribute("dir")==="rtl"}
+  function paint(){var b=document.getElementById("btnInstall"),t=document.getElementById("instTip"),txt=isAr()?AR:EN;if(t)t.textContent=txt;if(b){b.setAttribute("aria-label",txt);b.setAttribute("title",txt)}}
+  function flag(v){try{if(v)localStorage.setItem(IK,"1");else localStorage.removeItem(IK)}catch(e){}}
+  function flagged(){try{return localStorage.getItem(IK)==="1"}catch(e){return false}}
+  function isStd(){try{var m=["standalone","minimal-ui","fullscreen","window-controls-overlay"];if(window.matchMedia){for(var i=0;i<m.length;i++){try{if(matchMedia("(display-mode: "+m[i]+")").matches)return true}catch(e){}}}return navigator.standalone===true}catch(e){return false}}
+  function manualOk(){return ("standalone" in navigator)}
+  function showInst(on){if(isStd())on=false;if(wrap)wrap.style.display=on?"inline-flex":"none";var bar=document.getElementById("appbar");if(bar)bar.classList.toggle("has-install",!!on)}
+  window.addEventListener("beforeinstallprompt",function(e){if(isStd())return;bip=e;flag(false);if(wrap)sync()});
+  window.addEventListener("appinstalled",function(){flag(true);showInst(false)});
+  /* installed only for THIS tool: the related app must be this folder's manifest */
+  function relatedInstalled(cb){
+    if(!navigator.getInstalledRelatedApps||isStd())return cb(false);
+    try{
+      navigator.getInstalledRelatedApps().then(function(a){
+        var mine=false;(a||[]).forEach(function(x){var u=String((x&&(x.url||x.id))||"");if(u.indexOf(SELF)>-1)mine=true});
+        cb(mine);
+      }).catch(function(){cb(false)});
+    }catch(e){cb(false)}
+  }
+  function sync(){
+    if(isStd()){flag(true);showInst(false);return}
+    relatedInstalled(function(mine){
+      if(mine){flag(true);showInst(false);return}
+      if(bip||manualOk()){showInst(true);return}
+      showInst(false);
+    });
+  }
+  function boot(){
+    var bar=document.getElementById("appbar");if(!bar)return setTimeout(boot,250);
+    if(document.getElementById("instWrap")){paint();return}
+    var group=bar.querySelector(".ab-end")||bar;
+    wrap=document.createElement("span");wrap.className="inst-wrap";wrap.id="instWrap";
+    wrap.innerHTML='<button type="button" id="btnInstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 17v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V17"/></svg></button><span class="inst-tip" id="instTip"></span>';
+    group.insertBefore(wrap, group.firstChild);
+    sync();
+    setTimeout(sync,1500);
+    wrap.querySelector("#btnInstall").addEventListener("click",function(){
+      var ev=bip;
+      if(ev&&typeof ev.prompt==="function"){
+        try{ev.prompt();if(ev.userChoice)ev.userChoice.then(function(c){bip=null;if(c&&c.outcome==="accepted"){flag(true);showInst(false)}});return}catch(e){}
+      }
+      var g=document.getElementById("instGo");
+      if(g){try{g.click();return}catch(e){}}
+      alert(isAr()?GAR:GEN);
+    });
+    paint();
+    try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]})}catch(e){}
+  }
+  boot();
+})();
+</script>
+<script id="msupd-js" data-variant="A">
+/* M.Shaban — unified update notice (one component, every tool) */
+(function(){
+  if(window.__msUpd)return; window.__msUpd=1;
+  var q=String(location.search||"");
+  var force=/[?&]notice=(1|A|a|unified)/.test(q);
+  function L(){try{var d=document.documentElement,c=[d.getAttribute("lang"),d.getAttribute("data-ui-lang"),document.body&&document.body.getAttribute("lang")];for(var i=0;i<c.length;i++){if(c[i]&&/^ar/i.test(c[i]))return "ar"}return "en"}catch(e){return "ar"}}
+  function T(a,b){return L()==="ar"?a:b}
+  var CSS=[
+   '#msUpd{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Cairo,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}',
+   '#msUpd .ov{position:absolute;inset:0;background:rgba(6,18,28,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .26s}',
+   '#msUpd.on .ov{opacity:1}',
+   '#msUpd .cd{position:relative;width:min(360px,100%);background:#fff;color:#0b2545;border:1px solid rgba(15,30,60,.08);border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(6,20,45,.22);opacity:0;transform:translateY(8px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .26s;box-sizing:border-box}',
+   '#msUpd.on .cd{opacity:1;transform:none}',
+   '#msUpd .ic{width:60px;height:60px;border-radius:19px;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;background:#e8f1ff;border:1px solid rgba(0,122,255,.22)}',
+   '#msUpd h3{margin:0 0 8px;font-size:19px;line-height:1.35;font-weight:800;color:#0b2545}',
+   '#msUpd p{margin:0 0 20px;font-size:13.5px;line-height:1.65;color:#66708a}',
+   '#msUpd button{position:relative;overflow:hidden;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:800;color:#fff;background:#007aff;box-shadow:0 10px 22px rgba(0,122,255,.28);cursor:pointer}',
+   '#msUpd button .pb{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.32);pointer-events:none}',
+   '#msUpd button .pl{position:relative;z-index:1}',
+   '#msUpd[dir="rtl"] button .pb{left:auto;right:0}',
+   '#msUpd button.go .pb{animation:msupdFill 1800ms linear forwards}',
+   '@keyframes msupdFill{from{width:0}to{width:100%}}',
+   '#msUpd button:disabled{opacity:.75;cursor:default}',
+   '@media print{#msUpd{display:none!important}}'
+  ].join("");
+  var ICON='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>';
+  var worker=null;
+  function go(){
+    var b=document.getElementById("msUpdGo");
+    if(!b||b.getAttribute("data-busy")==="1")return;
+    b.setAttribute("data-busy","1");
+    b.disabled=true;
+    b.innerHTML='<span class="pb"></span><span class="pl">'+T("\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u2026","Updating\u2026")+'</span>';
+    var fill=b.querySelector(".pb");
+    var done=false,ctrl=false;
+    function fin(){if(done)return;done=true;location.reload()}
+    try{void fill.offsetWidth;b.classList.add("go")}catch(e){}
+    try{
+      navigator.serviceWorker.addEventListener("controllerchange",function(){ctrl=true});
+      var w=worker||null;
+      if(!w&&navigator.serviceWorker.getRegistration){
+        navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.waiting){try{r.waiting.postMessage("SKIP_WAITING")}catch(e){}}});
+      }
+      if(w){try{w.postMessage("SKIP_WAITING")}catch(e){}try{w.postMessage({type:"SKIP_WAITING"})}catch(e){}}
+    }catch(e){}
+    setTimeout(function(){
+      if(ctrl){fin();return}
+      setTimeout(fin,1100);
+    },1900);
+  }
+  function show(w){
+    if(document.getElementById("msUpd"))return;
+    worker=w||null;
+    var ar=L()==="ar";
+    var d=document.createElement("div");
+    d.id="msUpd";d.dir=ar?"rtl":"ltr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+    d.innerHTML='<div class="ov"></div><div class="cd"><div class="ic">'+ICON+'</div>'
+      +'<h3>'+T("\u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f \u0645\u062a\u0627\u062d","New update available")+'</h3>'
+      +'<p>'+T("\u0641\u064a\u0647 \u062a\u062d\u0633\u064a\u0646\u0627\u062a \u0648\u0625\u0635\u0644\u0627\u062d\u0627\u062a \u062c\u062f\u064a\u062f\u0629\u060c \u0627\u0636\u063a\u0637 \u062a\u062d\u062f\u064a\u062b \u0639\u0634\u0627\u0646 \u062a\u0634\u062a\u063a\u0644 \u0628\u0623\u062d\u062f\u062b \u0646\u0633\u062e\u0629\u002e","Improvements and fixes are ready. Tap update to get the latest version.")+'</p>'
+      +'<button id="msUpdGo" type="button">'+T("\u062a\u062d\u062f\u064a\u062b","Update")+'</button></div>';
+    var stl=document.createElement("style");stl.id="msupd-css";stl.textContent=CSS;
+    (document.head||document.documentElement).appendChild(stl);
+    (document.body||document.documentElement).appendChild(d);
+    d.querySelector("#msUpdGo").onclick=go;
+    requestAnimationFrame(function(){d.classList.add("on")});
+  }
+  function track(reg){
+    if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+    reg.addEventListener("updatefound",function(){
+      var n=reg.installing;if(!n)return;
+      n.addEventListener("statechange",function(){
+        if(n.state==="installed"&&navigator.serviceWorker.controller)show(n);
+      });
+    });
+    var chk=function(){try{var u=reg.update();if(u&&u.catch)u.catch(function(){})}catch(e){}};
+    chk();
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+    setInterval(chk,1800000);
+  }
+  function settle(){try{window.__clUpdSettled=true}catch(e){}}
+  function boot(){
+    if(force){show(null);settle();return}
+    if(!("serviceWorker" in navigator)){settle();return}
+    try{
+      if(!navigator.serviceWorker.controller)navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});
+    }catch(e){}
+    if(!navigator.serviceWorker.getRegistration){settle();return}
+    navigator.serviceWorker.getRegistration().then(function(r){if(r)track(r);settle()}).catch(settle);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
