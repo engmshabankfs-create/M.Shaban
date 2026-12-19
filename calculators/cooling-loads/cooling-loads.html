@@ -2006,7 +2006,7 @@ window.CLINST={getDeferred:function(){return deferred;},standalone:isStandalone}
 
 (function(){
   var q={};location.search.replace(/^\?/,"").split("&").forEach(function(p){if(!p)return;var kv=p.split("=");q[decodeURIComponent(kv[0])]=decodeURIComponent(kv[1]||"");});
-  if(q.lang)S.lang=q.lang;if(q.theme)S.theme=q.theme;
+  if(q.theme)S.theme=q.theme;
   if(q.type&&typeOf(q.type)[0]===q.type){S.type=q.type;S.sub=0;S.calcs=null;}
   if(q.sub)S.sub=+q.sub;if(q.calc)S.calcs=q.calc.split(",");
   if(q.area)S.area=q.area;if(q.au)S.au=q.au;if(q.out)S.out=q.out;
