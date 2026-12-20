@@ -1650,7 +1650,7 @@ body.edit-on .tbl-card .tbl-scroll{ max-height: none; height: 100%; overflow: au
 #swb #swi{display:none !important;}
 #swb:not(:has(#swu)):not(.inst-open){display:none !important;}
 </style>
-<script id="ms-install-note">
+<script id="ms-install-note-js">
 /* Install: one quiet notice at the top, only while this tool is not installed. */
 (function(){
   if (window.__msInstallNote) return;
@@ -1680,7 +1680,7 @@ body.edit-on .tbl-card .tbl-scroll{ max-height: none; height: 100%; overflow: au
   function manualOk(){ return ('standalone' in navigator); }
   function installed(){ return isStd() || flagged(); }
   function build(){
-    if (document.getElementById('ms-install-note')) return;
+    if (document.querySelector('div#ms-install-note')) return;
     var n = document.createElement('div');
     n.id = 'ms-install-note';
     n.setAttribute('role','status');
