@@ -168,10 +168,11 @@
 <script>
 (function(){
   var REL = "https://github.com/engmshabankfs-create/M.Shaban-App/releases/download/apk-latest/";
-  /* One file, one URL: M.Shaban-universal.apk carries both arm64-v8a and
-     armeabi-v7a, so nothing here has to know which phone is asking. The app
-     updates itself from here on and takes its own architecture's file. */
-  var APK = REL + "M.Shaban-universal.apk";
+  /* One file, one URL: M.Shaban.apk carries both arm64-v8a and armeabi-v7a,
+     so nothing here has to know which phone is asking, and the file that lands
+     on the phone is simply "M.Shaban.apk". The app updates itself from here on
+     and takes its own architecture's file. */
+  var APK = REL + "M.Shaban.apk";
   var html = document.documentElement;
 
   /* Theme: the site's own key and attribute, so this page follows the rest. */
