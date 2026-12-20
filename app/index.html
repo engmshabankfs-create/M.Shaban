@@ -102,6 +102,17 @@
   ul.plain{margin:8px 0 0; padding-inline-start:18px; font-size:13px; color:var(--secondary)}
   ul.plain li{margin:3px 0}
   [dir="ltr"] .ar-only,[dir="rtl"] .en-only{display:none}
+  .hero{margin:0 0 16px; border-radius:16px; overflow:hidden}
+  .hero img{display:block; width:100%; height:auto}
+  .card .winpic-wrap{position:relative; margin:0 0 12px; border-radius:12px; overflow:hidden}
+  .card .winpic{display:block; width:100%; height:auto; border-radius:12px}
+  .card .winpic-wrap .win-b{position:absolute; inset:0; opacity:0;
+    animation:winSwap 10s ease-in-out infinite}
+  /* Four seconds light, one second fade, four seconds dark, one second back. */
+  @keyframes winSwap{0%,40%{opacity:0} 50%,90%{opacity:1} 100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    .card .winpic-wrap .win-b{animation:none; opacity:0}
+  }
 </style>
 </head>
 <body>
@@ -114,15 +125,20 @@
 
 <main class="wrap">
   <h1><span class="ar-only">تطبيق M.Shaban</span><span class="en-only">The M.Shaban app</span></h1>
+  <figure class="hero">
+    <img src="hero.jpg" alt="" width="1200" height="780">
+  </figure>
   <section class="cards">
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></div>
       <h2><span class="ar-only">الموبايل</span><span class="en-only">Mobile</span></h2>
       <button class="btn" type="button" data-pick="mobile"><span class="ar-only">تحميل للموبايل</span><span class="en-only">Download for mobile</span></button>
     </article>
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.2v8.2H3z"/><path d="M12.8 3H21v8.2h-8.2z"/><path d="M3 12.8h8.2V21H3z"/><path d="M12.8 12.8H21V21h-8.2z"/></svg></div>
       <h2><span class="ar-only">ويندوز</span><span class="en-only">Windows</span></h2>
+      <div class="winpic-wrap">
+        <img class="winpic" src="win-light.jpg" alt="" width="1080" height="760">
+        <img class="winpic win-b" src="win-dark.jpg" alt="" width="1080" height="760">
+      </div>
       <button class="btn" type="button" data-pick="win"><span class="ar-only">تحميل للويندوز</span><span class="en-only">Download for Windows</span></button>
     </article>
     <article class="card">
