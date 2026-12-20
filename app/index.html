@@ -291,6 +291,7 @@
     }
     if(p.bitness === 32){
       out.url = BUILDS.apk32;
+      out.title = function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); };
       out.lead = function(){ return T("جهازك 32-بت، فهنزّل نسخة 32-بت المخصصة له. خطوتان جوجل قبل ما الملف ينزل.", "Your phone is 32-bit, so the 32-bit build is the one for it. Google's two steps come before the download."); };
       out.body = stepsHtml;
       out.check = function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); };
@@ -300,6 +301,7 @@
     }
     if(p.bitness === 64){
       out.url = BUILDS.apk64;
+      out.title = function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); };
       out.lead = function(){ return T("جهازك 64-بت، فهنزّل النسخة العادية. خطوتان جوجل قبل ما الملف ينزل.", "Your phone is 64-bit, so you get the normal build. Google's two steps come before the download."); };
       out.body = stepsHtml;
       out.check = function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); };
@@ -309,6 +311,7 @@
     }
     /* Not detected: say so, and let the person choose. */
     out.url = null;
+    out.title = function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); };
     out.lead = function(){ return T("معرفناش نحدد نسخة جهازك تلقائيًا. اختار بنفسك: النسخة العادية هي الصح لأغلب الأجهزة.", "We could not tell which build your phone needs. Choose below: the normal build is right for most phones."); };
     out.body = function(){
       return '<div class="pick">'
