@@ -49,7 +49,8 @@
   @media(min-width:720px){ .cards{grid-template-columns:1fr 1fr 1fr} }
   .card{
     background:var(--card); border:1px solid var(--separator); border-radius:20px;
-    padding:18px 16px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
+    padding:20px 16px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    align-items:center; text-align:center; gap:12px;
   }
   .card .ic{
     width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center;
@@ -59,6 +60,13 @@
   .card p{margin:0; font-size:13px; color:var(--secondary)}
   .card .meta{font-size:12px; color:var(--secondary); display:flex; gap:8px; flex-wrap:wrap}
   .card .meta span{background:var(--field); border-radius:8px; padding:2px 8px; direction:ltr; unicode-bidi:isolate}
+  .btn.busy{opacity:.85; cursor:default}
+  .btn.busy::after{
+    content:""; width:14px; height:14px; margin-inline-start:8px; vertical-align:-2px;
+    border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
+    display:inline-block; animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
   .btn{
     margin-top:auto; font:inherit; font-size:14px; font-weight:800; color:#fff;
     background:var(--blue); border:0; border-radius:13px; padding:12px 14px; cursor:pointer; width:100%;
@@ -106,36 +114,24 @@
 
 <main class="wrap">
   <h1><span class="ar-only">تطبيق M.Shaban</span><span class="en-only">The M.Shaban app</span></h1>
-  <p class="sub"><span class="ar-only">اختار نسختك. الموبايل بيوريك خطوتين جوجل قبل التحميل، والويندوز بيوريك اللي هتستلمه قبل ما الملف ينزل.</span><span class="en-only">Pick your version. Mobile shows Google's two steps before the download starts, and Windows tells you what you are getting before the file comes down.</span></p>
-
   <section class="cards">
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1.01 7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg></div>
       <h2><span class="ar-only">الموبايل</span><span class="en-only">Mobile</span></h2>
-      <p><span class="ar-only">أندرويد. ملف واحد يشتغل على كل الموبايلات، 64-بت و32-بت.</span><span class="en-only">Android. One file that installs on every phone, 64-bit or 32-bit.</span></p>
-      <div class="meta"><span>APK</span><span>57 MB</span><span>Android 7+</span></div>
       <button class="btn" type="button" data-pick="mobile"><span class="ar-only">تحميل للموبايل</span><span class="en-only">Download for mobile</span></button>
     </article>
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5.5 10 4v16L3 18.5z"/><path d="M14 3.5 21 2v20l-7-1.5z"/></svg></div>
+      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.2v8.2H3z"/><path d="M12.8 3H21v8.2h-8.2z"/><path d="M3 12.8h8.2V21H3z"/><path d="M12.8 12.8H21V21h-8.2z"/></svg></div>
       <h2><span class="ar-only">ويندوز</span><span class="en-only">Windows</span></h2>
-      <p><span class="ar-only">مثبّت عادي، بيتثبّت في البرامج وبيظهر في قائمة ابدأ.</span><span class="en-only">A normal installer: it installs into Program Files and appears in the Start menu.</span></p>
-      <div class="meta"><span>Setup.exe</span><span>28 MB</span><span>Windows 10/11</span></div>
       <button class="btn" type="button" data-pick="win"><span class="ar-only">تحميل للويندوز</span><span class="en-only">Download for Windows</span></button>
     </article>
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div>
+      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></svg></div>
       <h2><span class="ar-only">ويندوز بدون تثبيت</span><span class="en-only">Windows portable</span></h2>
-      <p><span class="ar-only">ملف مضغوط، بتفكّه وتشغّله من أي مكان بدون تثبيت.</span><span class="en-only">A zip you unpack and run from anywhere, with nothing installed.</span></p>
-      <div class="meta"><span>ZIP</span><span>34 MB</span><span>64-bit</span></div>
       <button class="btn" type="button" data-pick="portable"><span class="ar-only">تحميل النسخة المحمولة</span><span class="en-only">Download portable</span></button>
     </article>
   </section>
 
-  <p class="note">
-    <span class="ar-only"><b>ملف واحد لكل الموبايلات.</b> مفيش نسختين تختار بينهم: نفس الملف بيتثبّت على الموبايلات 64-بت و32-بت.</span>
-    <span class="en-only"><b>One file for every phone.</b> There is no second build to pick from: the same file installs on a 64-bit phone and on a 32-bit one.</span>
-  </p>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -199,8 +195,8 @@
 
   var stepsHtml = function(){
     return '<div class="steps">'
-      + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("١. اضغط «مزيد من التفاصيل»", '1. Tap "More details"') + '</div></div>'
-      + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("٢. اضغط «التثبيت بدون فحص»", '2. Tap "Install without scanning"') + '</div></div>'
+      + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("دي شاشة جوجل اللي هتظهر لك أثناء التثبيت. اضغط «مزيد من التفاصيل» جواها.", 'This is Google\'s screen during the install. Tap "More details" inside it.') + '</div></div>'
+      + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("وبعدها اضغط «تثبيت التطبيق» في نفس الشاشة.", 'Then tap "Install anyway" on that same screen.') + '</div></div>'
       + '</div>';
   };
 
@@ -246,14 +242,15 @@
      chosen, so a visitor can never end up with a build that will not install
      on their phone. */
   PICKS.mobile = {
-    title: function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); },
-    lead: function(){ return T("ملف واحد للتطبيق على أندرويد، بيتثبّت على الموبايلات 64-بت و32-بت. خطوتان جوجل قبل ما الملف ينزل.", "One file for the Android app: it installs on a 64-bit phone and on a 32-bit one. Google's two steps come before the download."); },
+    title: function(){ return T("قبل ما تحمّل: الخطوتان اللي هتقابلك أثناء التثبيت", "Before you download: the two steps you will meet while installing"); },
+    lead: function(){ return ""; },
     body: stepsHtml,
-    check: function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); },
+    check: function(){ return ""; },
     go: function(){ return T("تحميل التطبيق", "Download the app"); },
-    fine: function(){ return T("الملف M.Shaban-universal.apk - 57 ميجا. افتحه على الموبايل، والويندوز مش هيفتحه.", "M.Shaban-universal.apk - 57 MB. Open it on the phone; Windows cannot install it."); },
+    fine: function(){ return ""; },
     url: APK,
-    needsCheck: function(){ return true; }
+    needsCheck: function(){ return true; },
+    noCheck: true
   };
 
   var modal = document.getElementById("modal");
@@ -265,27 +262,61 @@
     current = PICKS[key];
     if(!current) return;
     document.getElementById("mTitle").textContent = current.title();
-    document.getElementById("mLead").textContent = current.lead();
+    var leadEl = document.getElementById("mLead");
+    leadEl.textContent = current.lead();
+    leadEl.style.display = current.lead() ? "" : "none";
     document.getElementById("mBody").innerHTML = current.body();
     var cw = document.getElementById("mCheckWrap");
-    cw.style.display = current.needsCheck ? "" : "none";
+    cw.style.display = (current.needsCheck && !current.noCheck) ? "" : "none";
     document.getElementById("mCheckLabel").textContent = current.needsCheck ? current.check() : "";
     go.style.display = current.needsCheck ? "" : "none";
     go.textContent = current.needsCheck ? current.go() : "";
-    document.getElementById("mFine").textContent = current.needsCheck ? current.fine() : "";
+    var fineEl = document.getElementById("mFine");
+    fineEl.textContent = current.needsCheck ? current.fine() : "";
+    fineEl.style.display = fineEl.textContent ? "" : "none";
     check.checked = false;
-    go.disabled = true;
+    go.disabled = !current.noCheck;
     modal.classList.add("on");
   }
   function close(){ modal.classList.remove("on"); current = null; }
 
   check.addEventListener("change", function(){ go.disabled = !check.checked; });
+  var goBusy = false;
+  var goLabel = "";
+  function setGo(text, busy, disabled){
+    go.textContent = text;
+    go.classList.toggle("busy", !!busy);
+    go.disabled = !!disabled;
+    goBusy = !!busy;
+  }
   go.addEventListener("click", function(){
-    if(!current || !check.checked) return;
+    if(!current || goBusy) return;
+    if(!current.noCheck && !check.checked) return;
     var url = current.url;
     if(!url) return;
-    close();
-    window.location.href = url;
+    goLabel = go.textContent;
+    setGo(T("جاري التحميل", "Downloading") + "…", true, true);
+    var started = false;
+    var settle = function(ok){
+      if(ok){
+        setGo(T("تم بدء التحميل", "Download started") + " ✓", false, true);
+      } else {
+        setGo(T("حاول تاني", "Try again"), false, false);
+      }
+      window.setTimeout(function(){
+        if(goBusy) return;
+        setGo(goLabel, false, false);
+      }, ok ? 4000 : 2500);
+    };
+    try{
+      window.location.href = url;
+      started = true;
+    }catch(e){
+      started = false;
+    }
+    // The page stays where it is when the browser accepts a download instead
+    // of navigating; that is the only signal a plain link gives us.
+    window.setTimeout(function(){ settle(started); }, 1200);
   });
   modal.addEventListener("click", function(e){
     if(e.target && e.target.hasAttribute && e.target.hasAttribute("data-close")) close();
