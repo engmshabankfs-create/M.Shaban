@@ -52,10 +52,6 @@
     padding:20px 16px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column;
     align-items:center; text-align:center; gap:12px;
   }
-  .card .ic{
-    width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-    background:color-mix(in srgb, var(--blue) 14%, transparent); color:var(--blue);
-  }
   .card h2{font-size:17px; margin:0; font-weight:800}
   .card p{margin:0; font-size:13px; color:var(--secondary)}
   .card .meta{font-size:12px; color:var(--secondary); display:flex; gap:8px; flex-wrap:wrap}
@@ -102,8 +98,6 @@
   ul.plain{margin:8px 0 0; padding-inline-start:18px; font-size:13px; color:var(--secondary)}
   ul.plain li{margin:3px 0}
   [dir="ltr"] .ar-only,[dir="rtl"] .en-only{display:none}
-  .hero{margin:0 0 16px; border-radius:16px; overflow:hidden}
-  .hero img{display:block; width:100%; height:auto}
   .card .winpic-wrap{position:relative; margin:0 0 12px; border-radius:12px; overflow:hidden}
   .card .winpic{display:block; width:100%; height:auto; border-radius:12px}
   .card .winpic-wrap .win-b{position:absolute; inset:0; opacity:0;
@@ -125,12 +119,12 @@
 
 <main class="wrap">
   <h1><span class="ar-only">تطبيق M.Shaban</span><span class="en-only">The M.Shaban app</span></h1>
-  <figure class="hero">
-    <img src="hero.jpg" alt="" width="1200" height="780">
-  </figure>
   <section class="cards">
     <article class="card">
       <h2><span class="ar-only">الموبايل</span><span class="en-only">Mobile</span></h2>
+      <div class="winpic-wrap">
+        <img class="winpic" src="phones.jpg" alt="" width="1200" height="780">
+      </div>
       <button class="btn" type="button" data-pick="mobile"><span class="ar-only">تحميل للموبايل</span><span class="en-only">Download for mobile</span></button>
     </article>
     <article class="card">
@@ -142,8 +136,11 @@
       <button class="btn" type="button" data-pick="win"><span class="ar-only">تحميل للويندوز</span><span class="en-only">Download for Windows</span></button>
     </article>
     <article class="card">
-      <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></svg></div>
       <h2><span class="ar-only">ويندوز بدون تثبيت</span><span class="en-only">Windows portable</span></h2>
+      <div class="winpic-wrap">
+        <img class="winpic" src="win-light.jpg" alt="" width="1080" height="760">
+        <img class="winpic win-b" src="win-dark.jpg" alt="" width="1080" height="760">
+      </div>
       <button class="btn" type="button" data-pick="portable"><span class="ar-only">تحميل النسخة المحمولة</span><span class="en-only">Download portable</span></button>
     </article>
   </section>
