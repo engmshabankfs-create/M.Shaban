@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no" class="notranslate" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>تطبيق M.Shaban | M.Shaban App</title>
+<meta name="description" content="حمّل تطبيق M.Shaban للويندوز أو للموبايل - Download the M.Shaban app for Windows or Android.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<meta name="theme-color" content="#007aff">
+<style>
+  :root{
+    --bg:#f2f2f7; --card:#ffffff; --raised:#ffffff; --field:#f2f2f7;
+    --text:#1c1c1e; --secondary:#8a8a8e; --separator:#e5e5ea;
+    --blue:#007aff; --green:#34c759; --orange:#ff9500; --red:#ff3b30;
+    --shadow:0 10px 30px rgba(15,30,60,.08);
+  }
+  html[data-theme="dark"]{
+    --bg:#000000; --card:#1c1c1e; --raised:#3a3a3c; --field:#2c2c2e;
+    --text:#f2f2f7; --secondary:#98989d; --separator:#38383a;
+    --blue:#0a84ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a;
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:Cairo,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+    padding:0 0 40px;
+  }
+  .bar{
+    position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:8px;
+    padding:10px 14px; background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid var(--separator);
+  }
+  .bar a.back,.bar button{
+    font:inherit; font-size:13px; font-weight:700; color:var(--text);
+    background:var(--card); border:1px solid var(--separator); border-radius:11px;
+    padding:7px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+  }
+  .bar .spacer{flex:1}
+  .wrap{max-width:860px; margin:0 auto; padding:26px 16px 0}
+  h1{font-size:26px; line-height:1.3; margin:6px 0 6px; font-weight:800; letter-spacing:-.2px}
+  .sub{color:var(--secondary); font-size:14px; margin:0 0 22px}
+  .cards{display:grid; gap:14px}
+  @media(min-width:720px){ .cards{grid-template-columns:1fr 1fr 1fr} }
+  .card{
+    background:var(--card); border:1px solid var(--separator); border-radius:20px;
+    padding:18px 16px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
+  }
+  .card .ic{
+    width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:color-mix(in srgb, var(--blue) 14%, transparent); color:var(--blue);
+  }
+  .card h2{font-size:17px; margin:0; font-weight:800}
+  .card p{margin:0; font-size:13px; color:var(--secondary)}
+  .card .meta{font-size:12px; color:var(--secondary); display:flex; gap:8px; flex-wrap:wrap}
+  .card .meta span{background:var(--field); border-radius:8px; padding:2px 8px; direction:ltr; unicode-bidi:isolate}
+  .btn{
+    margin-top:auto; font:inherit; font-size:14px; font-weight:800; color:#fff;
+    background:var(--blue); border:0; border-radius:13px; padding:12px 14px; cursor:pointer; width:100%;
+  }
+  .btn.ghost{background:transparent; color:var(--blue); border:1px solid color-mix(in srgb, var(--blue) 40%, transparent)}
+  .btn:active{transform:scale(.99)}
+  .note{
+    margin:18px 0 0; padding:12px 14px; border-radius:14px; background:var(--card);
+    border:1px solid var(--separator); font-size:13px; color:var(--secondary);
+  }
+  .note b{color:var(--text)}
+  .modal{position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:18px}
+  .modal.on{display:flex}
+  .modal .ov{position:absolute; inset:0; background:rgba(6,18,28,.55); backdrop-filter:blur(6px)}
+  .sheet{
+    position:relative; width:min(520px,100%); max-height:88vh; overflow:auto; background:var(--card);
+    color:var(--text); border-radius:22px; padding:18px 16px 16px; box-shadow:0 24px 60px rgba(6,20,45,.3);
+    border:1px solid var(--separator);
+  }
+  .sheet h3{margin:2px 0 4px; font-size:18px; font-weight:800}
+  .sheet .lead{margin:0 0 12px; font-size:13px; color:var(--secondary)}
+  .steps{display:grid; gap:12px}
+  .step{background:var(--field); border-radius:16px; padding:10px; border:1px solid var(--separator)}
+  .step img{width:100%; border-radius:12px; display:block}
+  .step .cap{font-size:13px; font-weight:700; margin-top:8px; text-align:center}
+  .check{display:flex; align-items:flex-start; gap:10px; margin:14px 0 10px; font-size:13px}
+  .check input{width:18px; height:18px; margin-top:2px; accent-color:var(--blue)}
+  .row{display:flex; gap:10px; margin-top:6px}
+  .row .btn{width:auto; flex:1}
+  .link{color:var(--blue); font-size:12.5px; text-decoration:none; font-weight:700; display:inline-block; margin-top:8px}
+  .fine{font-size:12px; color:var(--secondary); margin:8px 0 0}
+  ul.plain{margin:8px 0 0; padding-inline-start:18px; font-size:13px; color:var(--secondary)}
+  ul.plain li{margin:3px 0}
+  [dir="ltr"] .ar-only,[dir="rtl"] .en-only{display:none}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="../index.html"><span aria-hidden="true">‹</span> <span class="ar-only">رجوع</span><span class="en-only">Back</span></a>
+  <div class="spacer"></div>
+  <button id="langBtn" type="button">EN</button>
+  <button id="themeBtn" type="button" aria-label="theme">◐</button>
+</header>
+
+<main class="wrap">
+  <h1><span class="ar-only">تطبيق M.Shaban</span><span class="en-only">The M.Shaban app</span></h1>
+  <p class="sub"><span class="ar-only">اختار نسختك. الموبايل بيوريك خطوتين جوجل قبل التحميل، والويندوز بيوريك اللي هتستلمه قبل ما الملف ينزل.</span><span class="en-only">Pick your version. Mobile shows Google's two steps before the download starts, and Windows tells you what you are getting before the file comes down.</span></p>
+
+  <section class="cards">
+    <article class="card">
+      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5.5 10 4v16L3 18.5z"/><path d="M14 3.5 21 2v20l-7-1.5z"/></svg></div>
+      <h2><span class="ar-only">ويندوز</span><span class="en-only">Windows</span></h2>
+      <p><span class="ar-only">مثبّت عادي، بيتثبّت في البرامج وبيظهر في قائمة ابدأ.</span><span class="en-only">A normal installer: it installs into Program Files and appears in the Start menu.</span></p>
+      <div class="meta"><span>Setup.exe</span><span>28 MB</span><span>Windows 10/11</span></div>
+      <button class="btn" type="button" data-pick="win"><span class="ar-only">تحميل للويندوز</span><span class="en-only">Download for Windows</span></button>
+    </article>
+
+    <article class="card">
+      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+      <h2><span class="ar-only">الموبايل</span><span class="en-only">Mobile</span></h2>
+      <p><span class="ar-only">أندرويد. هتشوف خطوتين جوجل قبل ما الملف ينزل.</span><span class="en-only">Android. You will see Google's two steps before the file downloads.</span></p>
+      <div class="meta"><span>APK</span><span>41 MB</span><span>Android 7+</span></div>
+      <button class="btn" type="button" data-pick="mobile"><span class="ar-only">تحميل للموبايل</span><span class="en-only">Download for mobile</span></button>
+    </article>
+
+    <article class="card">
+      <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div>
+      <h2><span class="ar-only">ويندوز بدون تثبيت</span><span class="en-only">Windows portable</span></h2>
+      <p><span class="ar-only">ملف مضغوط، بتفكّه وتشغّله من أي مكان بدون تثبيت.</span><span class="en-only">A zip you unpack and run from anywhere, with nothing installed.</span></p>
+      <div class="meta"><span>ZIP</span><span>34 MB</span><span>64-bit</span></div>
+      <button class="btn" type="button" data-pick="portable"><span class="ar-only">تحميل النسخة المحمولة</span><span class="en-only">Download portable</span></button>
+    </article>
+  </section>
+
+  <p class="note">
+    <span class="ar-only"><b>موبايل 32-بت؟</b> لو جهازك بيحتاج نسخة 32-بت، فيه ملف مخصص ليها: <a class="link" href="https://github.com/engmshabankfs-create/M.Shaban-App/releases/download/apk-latest/M.Shaban-arm32.apk">M.Shaban-arm32.apk</a> - نفس التطبيق، وحجمه 40 ميجا. لو مش متأكد، جرّب الملف العادي الأول.</span>
+    <span class="en-only"><b>32-bit phone?</b> If your device needs the 32-bit build, there is a file for it: <a class="link" href="https://github.com/engmshabankfs-create/M.Shaban-App/releases/download/apk-latest/M.Shaban-arm32.apk">M.Shaban-arm32.apk</a> - the same app, 40 MB. If you are not sure, try the normal file first.</span>
+  </p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="ov" data-close></div>
+  <div class="sheet">
+    <h3 id="mTitle"></h3>
+    <p class="lead" id="mLead"></p>
+    <div id="mBody"></div>
+    <label class="check" id="mCheckWrap">
+      <input type="checkbox" id="mCheck">
+      <span id="mCheckLabel"></span>
+    </label>
+    <div class="row">
+      <button class="btn ghost" type="button" data-close><span class="ar-only">إلغاء</span><span class="en-only">Cancel</span></button>
+      <button class="btn" type="button" id="mGo" disabled></button>
+    </div>
+    <p class="fine" id="mFine"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var REL = "https://github.com/engmshabankfs-create/M.Shaban-App/releases/download/apk-latest/";
+  var html = document.documentElement;
+
+  /* Theme: the site's own key and attribute, so this page follows the rest. */
+  function savedTheme(){ try{ return localStorage.getItem("theme"); }catch(e){ return null; } }
+  function applyTheme(t){
+    html.setAttribute("data-theme", t);
+    try{ localStorage.setItem("theme", t); }catch(e){}
+    var b = document.getElementById("themeBtn");
+    if(b) b.textContent = t === "dark" ? "☀" : "◐";
+  }
+  var st = savedTheme();
+  if(!st) st = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  applyTheme(st);
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* Language: Arabic first, the same way the tool pages switch. */
+  function setLang(l){
+    var ar = l === "ar";
+    html.setAttribute("lang", ar ? "ar" : "en");
+    html.setAttribute("dir", ar ? "rtl" : "ltr");
+    document.getElementById("langBtn").textContent = ar ? "EN" : "ع";
+    try{ localStorage.setItem("lang", l); }catch(e){}
+  }
+  var sl = null;
+  try{ sl = localStorage.getItem("lang"); }catch(e){}
+  setLang(sl === "en" ? "en" : "ar");
+  document.getElementById("langBtn").addEventListener("click", function(){
+    setLang(html.getAttribute("lang") === "ar" ? "en" : "ar");
+  });
+
+  var ar = function(){ return html.getAttribute("lang") === "ar"; };
+  var T = function(a, e){ return ar() ? a : e; };
+
+  /* The three choices. Mobile and Windows explain themselves before anything
+     downloads; portable gets the short version of the same treatment. */
+  var PICKS = {
+    mobile: {
+      title: function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); },
+      lead: function(){ return T("أندرويد هيقولك إن التطبيق مش من متجر جوجل. دي الخطوتان اللي هتعملهما، بالترتيب.", "Android will tell you the app did not come from the Play Store. These are the two steps you will take, in order."); },
+      body: function(){
+        return '<div class="steps">'
+          + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("١. اضغط «مزيد من التفاصيل»", '1. Tap "More details"') + '</div></div>'
+          + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("٢. اضغط «التثبيت بدون فحص»", '2. Tap "Install without scanning"') + '</div></div>'
+          + '</div>';
+      },
+      check: function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); },
+      go: function(){ return T("تحميل التطبيق", "Download the app"); },
+      fine: function(){ return T("الملف M.Shaban.apk - 41 ميجا. لو جهازك 32-بت استخدم رابط الـ 32-بت اللي تحت.", "M.Shaban.apk - 41 MB. On a 32-bit device use the 32-bit link below instead."); },
+      url: REL + "M.Shaban.apk"
+    },
+    win: {
+      title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
+      lead: function(){ return T("مثبّت ويندوز للتطبيق.", "The Windows installer for the app."); },
+      body: function(){
+        return '<ul class="plain">'
+          + '<li>' + T("M.Shaban-Setup.exe - 28 ميجا", "M.Shaban-Setup.exe - 28 MB") + '</li>'
+          + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
+          + '<li>' + T("بيتثبّت في البرامج وبيظهر في قائمة ابدأ، وله إزالة عادية", "Installs into Program Files, appears in the Start menu, and uninstalls normally") + '</li>'
+          + '<li>' + T("ويندوز ممكن يحذّرك أول مرة: اضغط More info ثم Run anyway", "Windows may warn the first time: choose More info, then Run anyway") + '</li>'
+          + '</ul>';
+      },
+      check: function(){ return T("فهمت إن ده مثبّت ويندوز", "I understand this is the Windows installer"); },
+      go: function(){ return T("تحميل المثبّت", "Download the installer"); },
+      fine: function(){ return T("الملف موقّع، وأي تحذير من ويندوز بيبقى تحذير سمعة مش فيروس.", "The file is signed; any Windows warning is a reputation warning, not a virus."); },
+      url: REL + "M.Shaban-Setup.exe"
+    },
+    portable: {
+      title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
+      lead: function(){ return T("نسخة ويندوز محمولة، من غير تثبيت.", "The portable Windows build, with nothing installed."); },
+      body: function(){
+        return '<ul class="plain">'
+          + '<li>' + T("M.Shaban-Windows-x64.zip - 34 ميجا", "M.Shaban-Windows-x64.zip - 34 MB") + '</li>'
+          + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
+          + '<li>' + T("فكّ الضغط في أي فولدر وشغّل m_shaban_app.exe", "Unzip it anywhere and run m_shaban_app.exe") + '</li>'
+          + '<li>' + T("مش بيتثبّت ومش بيسيب أثر في الجهاز", "Nothing is installed and nothing is left behind") + '</li>'
+          + '</ul>';
+      },
+      check: function(){ return T("فهمت إن دي نسخة محمولة", "I understand this is the portable build"); },
+      go: function(){ return T("تحميل الملف المضغوط", "Download the zip"); },
+      fine: function(){ return T("فكّ الضغط الأول، وبعدها شغّل البرنامج من الفولدر.", "Unzip first, then run the program from that folder."); },
+      url: REL + "M.Shaban-Windows-x64.zip"
+    }
+  };
+
+  var modal = document.getElementById("modal");
+  var check = document.getElementById("mCheck");
+  var go = document.getElementById("mGo");
+  var current = null;
+
+  function open(key){
+    current = PICKS[key];
+    if(!current) return;
+    document.getElementById("mTitle").textContent = current.title();
+    document.getElementById("mLead").textContent = current.lead();
+    document.getElementById("mBody").innerHTML = current.body();
+    document.getElementById("mCheckLabel").textContent = current.check();
+    go.textContent = current.go();
+    document.getElementById("mFine").textContent = current.fine();
+    check.checked = false;
+    go.disabled = true;
+    modal.classList.add("on");
+  }
+  function close(){ modal.classList.remove("on"); current = null; }
+
+  check.addEventListener("change", function(){ go.disabled = !check.checked; });
+  go.addEventListener("click", function(){
+    if(!current || !check.checked) return;
+    var url = current.url;
+    close();
+    window.location.href = url;
+  });
+  modal.addEventListener("click", function(e){
+    if(e.target && e.target.hasAttribute && e.target.hasAttribute("data-close")) close();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function(b){
+    b.addEventListener("click", function(){ open(b.getAttribute("data-pick")); });
+  });
+})();
+</script>
+</body>
+</html>
