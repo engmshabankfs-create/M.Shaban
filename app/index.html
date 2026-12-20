@@ -90,6 +90,10 @@
   .row .btn{width:auto; flex:1}
   .link{color:var(--blue); font-size:12.5px; text-decoration:none; font-weight:700; display:inline-block; margin-top:8px}
   .fine{font-size:12px; color:var(--secondary); margin:8px 0 0}
+  .pick{display:grid; gap:8px; margin:0 0 12px}
+  .pick label{display:flex; align-items:center; gap:10px; background:var(--field); border:1px solid var(--separator);
+    border-radius:12px; padding:10px 12px; font-size:13px; cursor:pointer}
+  .pick input{accent-color:var(--blue); width:17px; height:17px}
   ul.plain{margin:8px 0 0; padding-inline-start:18px; font-size:13px; color:var(--secondary)}
   ul.plain li{margin:3px 0}
   [dir="ltr"] .ar-only,[dir="rtl"] .en-only{display:none}
@@ -158,6 +162,7 @@
 <script>
 (function(){
   var REL = "https://github.com/engmshabankfs-create/M.Shaban-App/releases/download/apk-latest/";
+  var BUILDS = { apk64: REL + "M.Shaban.apk", apk32: REL + "M.Shaban-arm32.apk" };
   var html = document.documentElement;
 
   /* Theme: the site's own key and attribute, so this page follows the rest. */
@@ -189,27 +194,45 @@
   document.getElementById("langBtn").addEventListener("click", function(){
     setLang(html.getAttribute("lang") === "ar" ? "en" : "ar");
   });
-
   var ar = function(){ return html.getAttribute("lang") === "ar"; };
   var T = function(a, e){ return ar() ? a : e; };
 
-  /* The three choices. Mobile and Windows explain themselves before anything
-     downloads; portable gets the short version of the same treatment. */
+  /* Which phone is this? Android tells us its bitness through the browser
+     itself (Chrome and every Android WebView do). Nothing is guessed: when the
+     answer is not there, the page says so and lets the person choose. */
+  var phone = null;
+  function detectPhone(){
+    return new Promise(function(res){
+      var ua = navigator.userAgent || "";
+      if(!/Android/i.test(ua)) return res({ platform: "other", bitness: null });
+      var uad = navigator.userAgentData;
+      if(!uad || !uad.getHighEntropyValues) return res({ platform: "android", bitness: null });
+      uad.getHighEntropyValues(["bitness", "architecture"]).then(function(v){
+        var b = String(v && v.bitness || "");
+        res({ platform: "android", bitness: b === "32" ? 32 : (b === "64" ? 64 : null) });
+      }).catch(function(){ res({ platform: "android", bitness: null }); });
+    });
+  }
+  /* A test hook in the same style as the tool pages' ?notice=1: ?build=32,
+     ?build=64, ?build=unknown or ?build=other shows what each case looks like. */
+  var forced = null;
+  try{ forced = new URLSearchParams(location.search).get("build"); }catch(e){}
+  detectPhone().then(function(r){
+    if(forced === "32") r = { platform: "android", bitness: 32 };
+    else if(forced === "64") r = { platform: "android", bitness: 64 };
+    else if(forced === "unknown") r = { platform: "android", bitness: null };
+    else if(forced === "other") r = { platform: "other", bitness: null };
+    phone = r;
+  });
+
+  var stepsHtml = function(){
+    return '<div class="steps">'
+      + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("١. اضغط «مزيد من التفاصيل»", '1. Tap "More details"') + '</div></div>'
+      + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("٢. اضغط «التثبيت بدون فحص»", '2. Tap "Install without scanning"') + '</div></div>'
+      + '</div>';
+  };
+
   var PICKS = {
-    mobile: {
-      title: function(){ return T("قبل ما تحمّل: خطوتان في شاشة جوجل", "Before it downloads: two steps on Google's screen"); },
-      lead: function(){ return T("أندرويد هيقولك إن التطبيق مش من متجر جوجل. دي الخطوتان اللي هتعملهما، بالترتيب.", "Android will tell you the app did not come from the Play Store. These are the two steps you will take, in order."); },
-      body: function(){
-        return '<div class="steps">'
-          + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("١. اضغط «مزيد من التفاصيل»", '1. Tap "More details"') + '</div></div>'
-          + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("٢. اضغط «التثبيت بدون فحص»", '2. Tap "Install without scanning"') + '</div></div>'
-          + '</div>';
-      },
-      check: function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); },
-      go: function(){ return T("تحميل التطبيق", "Download the app"); },
-      fine: function(){ return T("الملف M.Shaban.apk - 41 ميجا. لو جهازك 32-بت استخدم رابط الـ 32-بت اللي تحت.", "M.Shaban.apk - 41 MB. On a 32-bit device use the 32-bit link below instead."); },
-      url: REL + "M.Shaban.apk"
-    },
     win: {
       title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
       lead: function(){ return T("مثبّت ويندوز للتطبيق.", "The Windows installer for the app."); },
@@ -224,7 +247,8 @@
       check: function(){ return T("فهمت إن ده مثبّت ويندوز", "I understand this is the Windows installer"); },
       go: function(){ return T("تحميل المثبّت", "Download the installer"); },
       fine: function(){ return T("الملف موقّع، وأي تحذير من ويندوز بيبقى تحذير سمعة مش فيروس.", "The file is signed; any Windows warning is a reputation warning, not a virus."); },
-      url: REL + "M.Shaban-Setup.exe"
+      url: REL + "M.Shaban-Setup.exe",
+      needsCheck: function(){ return true; }
     },
     portable: {
       title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
@@ -240,9 +264,67 @@
       check: function(){ return T("فهمت إن دي نسخة محمولة", "I understand this is the portable build"); },
       go: function(){ return T("تحميل الملف المضغوط", "Download the zip"); },
       fine: function(){ return T("فكّ الضغط الأول، وبعدها شغّل البرنامج من الفولدر.", "Unzip first, then run the program from that folder."); },
-      url: REL + "M.Shaban-Windows-x64.zip"
+      url: REL + "M.Shaban-Windows-x64.zip",
+      needsCheck: function(){ return true; }
     }
   };
+
+  /* The mobile card answers differently in each case: a phone that told us it
+     is 32-bit gets the arm32 build, a 64-bit phone gets the normal one, a phone
+     that did not tell us gets both with the normal one recommended, and a
+     computer that is not an Android phone is never offered the mobile build. */
+  function mobilePick(){
+    var p = phone || { platform: "android", bitness: null };
+    var out = { needsCheck: true, url: BUILDS.apk64 };
+    if(p.platform !== "android"){
+      out = {
+        title: function(){ return T("النسخة دي للموبايل", "This build is for phones"); },
+        lead: function(){ return T("الملف ده لأجهزة أندرويد. إنت مش على موبايل أندرويد، فمفيش حاجة تتحمّل من هنا.", "This file is for Android phones. You are not on an Android phone, so nothing downloads here."); },
+        body: function(){ return '<ul class="plain"><li>' + T("افتح نفس اللينك على الموبايل، أو ابعت اللينك لنفسك.", "Open this same link on your phone, or send the link to yourself.") + '</li><li>' + T("نسخة الويندوز موجودة في الكارت اللي تحت.", "The Windows build is in the card below.") + '</li></ul>'; },
+        check: function(){ return ""; },
+        go: function(){ return ""; },
+        fine: function(){ return ""; },
+        url: null,
+        needsCheck: false
+      };
+      return out;
+    }
+    if(p.bitness === 32){
+      out.url = BUILDS.apk32;
+      out.lead = function(){ return T("جهازك 32-بت، فهنزّل نسخة 32-بت المخصصة له. خطوتان جوجل قبل ما الملف ينزل.", "Your phone is 32-bit, so the 32-bit build is the one for it. Google's two steps come before the download."); };
+      out.body = stepsHtml;
+      out.check = function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); };
+      out.go = function(){ return T("تحميل نسخة 32-بت", "Download the 32-bit build"); };
+      out.fine = function(){ return T("الملف M.Shaban-arm32.apk - 40 ميجا.", "M.Shaban-arm32.apk - 40 MB."); };
+      return out;
+    }
+    if(p.bitness === 64){
+      out.url = BUILDS.apk64;
+      out.lead = function(){ return T("جهازك 64-بت، فهنزّل النسخة العادية. خطوتان جوجل قبل ما الملف ينزل.", "Your phone is 64-bit, so you get the normal build. Google's two steps come before the download."); };
+      out.body = stepsHtml;
+      out.check = function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); };
+      out.go = function(){ return T("تحميل التطبيق", "Download the app"); };
+      out.fine = function(){ return T("الملف M.Shaban.apk - 41 ميجا.", "M.Shaban.apk - 41 MB."); };
+      return out;
+    }
+    /* Not detected: say so, and let the person choose. */
+    out.url = null;
+    out.lead = function(){ return T("معرفناش نحدد نسخة جهازك تلقائيًا. اختار بنفسك: النسخة العادية هي الصح لأغلب الأجهزة.", "We could not tell which build your phone needs. Choose below: the normal build is right for most phones."); };
+    out.body = function(){
+      return '<div class="pick">'
+        + '<label><input type="radio" name="apk" value="64" checked><span>' + T("النسخة العادية (64-بت) - الأكثر شيوعًا", "Normal build (64-bit) - the usual one") + '</span></label>'
+        + '<label><input type="radio" name="apk" value="32"><span>' + T("نسخة 32-بت - للأجهزة القديمة", "32-bit build - for older phones") + '</span></label>'
+        + '</div>' + stepsHtml();
+    };
+    out.check = function(){ return T("قرأت الخطوتين وفهمتهم", "I have read the two steps"); };
+    out.go = function(){ return T("تحميل", "Download"); };
+    out.fine = function(){ return T("لو مش متأكد، اختار العادية وجرّبها الأول.", "If you are not sure, take the normal one and try it first."); };
+    out.resolve = function(){
+      var r = document.querySelector('input[name="apk"]:checked');
+      return (r && r.value === "32") ? BUILDS.apk32 : BUILDS.apk64;
+    };
+    return out;
+  }
 
   var modal = document.getElementById("modal");
   var check = document.getElementById("mCheck");
@@ -250,14 +332,21 @@
   var current = null;
 
   function open(key){
-    current = PICKS[key];
+    if(key === "mobile" && !phone){
+      detectPhone().then(function(r){ phone = r; open("mobile"); });
+      return;
+    }
+    current = (key === "mobile") ? mobilePick() : PICKS[key];
     if(!current) return;
     document.getElementById("mTitle").textContent = current.title();
     document.getElementById("mLead").textContent = current.lead();
     document.getElementById("mBody").innerHTML = current.body();
-    document.getElementById("mCheckLabel").textContent = current.check();
-    go.textContent = current.go();
-    document.getElementById("mFine").textContent = current.fine();
+    var cw = document.getElementById("mCheckWrap");
+    cw.style.display = current.needsCheck ? "" : "none";
+    document.getElementById("mCheckLabel").textContent = current.needsCheck ? current.check() : "";
+    go.style.display = current.needsCheck ? "" : "none";
+    go.textContent = current.needsCheck ? current.go() : "";
+    document.getElementById("mFine").textContent = current.needsCheck ? current.fine() : "";
     check.checked = false;
     go.disabled = true;
     modal.classList.add("on");
@@ -267,7 +356,8 @@
   check.addEventListener("change", function(){ go.disabled = !check.checked; });
   go.addEventListener("click", function(){
     if(!current || !check.checked) return;
-    var url = current.url;
+    var url = current.resolve ? current.resolve() : current.url;
+    if(!url) return;
     close();
     window.location.href = url;
   });
