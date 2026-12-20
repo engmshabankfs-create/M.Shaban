@@ -2228,7 +2228,32 @@ ready(init);
 .esp-mobtabs{top:calc(var(--ab-h,42px) + 6px)}
 /* the hint rows are never clipped */
 .esp-legend{overflow:visible}
-</style></body><style id="ab-reset-css">
+</style><script id="esp-theme-wire">
+/* The moon in the bar was never connected to the page's own dark styles: the
+   page reads [data-theme="dark"] on <html>, and nothing set it. This connects
+   the two, remembers the choice, and applies it on the next visit. */
+(function(){
+  var KEY = "esp-theme";
+  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function apply(v){ try { if(v==="dark"||v==="light") document.documentElement.setAttribute("data-theme", v); } catch(e){} }
+  function current(){
+    var a = document.documentElement.getAttribute("data-theme");
+    if(a==="dark"||a==="light") return a;
+    var s = stored();
+    return (s==="dark"||s==="light") ? s : "light";
+  }
+  apply(stored());
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".esp-themebtn") : null;
+    if(!b) return;
+    var next = current()==="dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch(err){}
+  }, true);
+  window.addEventListener("pageshow", function(){ apply(stored()); });
+})();
+</script>
+</body><style id="ab-reset-css">
 html body #appbar .ab-reset{font-weight:700;font-size:12px!important;width:auto!important;min-width:0!important;padding:0 10px!important;gap:5px!important}
 html body #appbar .ab-reset svg{width:14px;height:14px}
 .esp-actions[data-ms-empty="1"]{display:none!important}
