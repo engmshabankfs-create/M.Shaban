@@ -1,0 +1,22 @@
+{
+  "version": "1.1.69",
+  "tools": [
+    "esp-pwa",
+    "hap-loads",
+    "cooling-loads",
+    "sprinkler",
+    "units",
+    "ai",
+    "interview"
+  ],
+  "names": {
+    "esp-pwa": "حاسبة الضغط الإستاتيكي",
+    "hap-loads": "إدخال بيانات أحمال HAP",
+    "cooling-loads": "أحمال التبريد الاسترشادية",
+    "sprinkler": "أقطار مواسير الرشاشات",
+    "units": "تحويل الوحدات",
+    "ai": "مواقع الذكاء الاصطناعي المجانية",
+    "interview": "أسئلة إنترفيو"
+  },
+  "updated": "2026-12-20T12:17:48Z"
+}
