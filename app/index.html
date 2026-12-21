@@ -210,7 +210,14 @@
   var stepsHtml = function(){
     return '<div class="steps">'
       + '<div class="step"><img src="playprotect-step1.jpg" alt=""><div class="cap">' + T("دي شاشة جوجل اللي هتظهر لك أثناء التثبيت. اضغط «مزيد من التفاصيل» جواها.", 'This is Google\'s screen during the install. Tap "More details" inside it.') + '</div></div>'
-      + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("وبعدها اضغط «تثبيت التطبيق» في نفس الشاشة.", 'Then tap "Install anyway" on that same screen.') + '</div></div>'
+      + '<div class="step"><img src="playprotect-step2.jpg" alt=""><div class="cap">' + T("وبعدها اضغط «التثبيت بدون فحص» في نفس الشاشة.", 'Then tap "Install without scanning" on that same screen.') + '</div></div>'
+      + '</div>';
+  };
+
+  var winStepsHtml = function(){
+    return '<div class="steps">'
+      + '<div class="step"><img src="smartscreen-step1.jpg" alt=""><div class="cap">' + T("ويندوز هيقول «Windows protected your PC». اضغط «More info».", 'Windows says "Windows protected your PC". Click "More info".') + '</div></div>'
+      + '<div class="step"><img src="smartscreen-step2.jpg" alt=""><div class="cap">' + T("وبعدها اضغط «Run anyway» في نفس الشاشة.", 'Then click "Run anyway" on that same screen.') + '</div></div>'
       + '</div>';
   };
 
@@ -223,8 +230,8 @@
           + '<li>' + T("M.Shaban-Setup.exe - 28 ميجا", "M.Shaban-Setup.exe - 28 MB") + '</li>'
           + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
           + '<li>' + T("بيتثبّت في البرامج وبيظهر في قائمة ابدأ، وله إزالة عادية", "Installs into Program Files, appears in the Start menu, and uninstalls normally") + '</li>'
-          + '<li>' + T("ويندوز ممكن يحذّرك أول مرة: اضغط More info ثم Run anyway", "Windows may warn the first time: choose More info, then Run anyway") + '</li>'
-          + '</ul>';
+          + '</ul>'
+          + winStepsHtml();
       },
       check: function(){ return T("فهمت إن ده مثبّت ويندوز", "I understand this is the Windows installer"); },
       go: function(){ return T("تحميل المثبّت", "Download the installer"); },
@@ -241,7 +248,8 @@
           + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
           + '<li>' + T("فكّ الضغط في أي فولدر وشغّل m_shaban_app.exe", "Unzip it anywhere and run m_shaban_app.exe") + '</li>'
           + '<li>' + T("مش بيتثبّت ومش بيسيب أثر في الجهاز", "Nothing is installed and nothing is left behind") + '</li>'
-          + '</ul>';
+          + '</ul>'
+          + winStepsHtml();
       },
       check: function(){ return T("فهمت إن دي نسخة محمولة", "I understand this is the portable build"); },
       go: function(){ return T("تحميل الملف المضغوط", "Download the zip"); },
