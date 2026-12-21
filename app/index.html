@@ -225,15 +225,9 @@
     win: {
       title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
       lead: function(){ return T("مثبّت ويندوز للتطبيق.", "The Windows installer for the app."); },
-      body: function(){
-        return '<ul class="plain">'
-          + '<li>' + T("M.Shaban-Setup.exe - 28 ميجا", "M.Shaban-Setup.exe - 28 MB") + '</li>'
-          + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
-          + '<li>' + T("بيتثبّت في البرامج وبيظهر في قائمة ابدأ، وله إزالة عادية", "Installs into Program Files, appears in the Start menu, and uninstalls normally") + '</li>'
-          + '</ul>'
-          + winStepsHtml();
-      },
-      check: function(){ return T("فهمت إن ده مثبّت ويندوز", "I understand this is the Windows installer"); },
+      body: function(){ return winStepsHtml(); },
+      check: function(){ return ""; },
+      noCheck: true,
       go: function(){ return T("تحميل المثبّت", "Download the installer"); },
       fine: function(){ return T("الملف موقّع، وأي تحذير من ويندوز بيبقى تحذير سمعة مش فيروس.", "The file is signed; any Windows warning is a reputation warning, not a virus."); },
       url: REL + "M.Shaban-Setup.exe",
@@ -242,16 +236,9 @@
     portable: {
       title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
       lead: function(){ return T("نسخة ويندوز محمولة، من غير تثبيت.", "The portable Windows build, with nothing installed."); },
-      body: function(){
-        return '<ul class="plain">'
-          + '<li>' + T("M.Shaban-Windows-x64.zip - 34 ميجا", "M.Shaban-Windows-x64.zip - 34 MB") + '</li>'
-          + '<li>' + T("ويندوز 10 أو 11، 64-بت", "Windows 10 or 11, 64-bit") + '</li>'
-          + '<li>' + T("فكّ الضغط في أي فولدر وشغّل m_shaban_app.exe", "Unzip it anywhere and run m_shaban_app.exe") + '</li>'
-          + '<li>' + T("مش بيتثبّت ومش بيسيب أثر في الجهاز", "Nothing is installed and nothing is left behind") + '</li>'
-          + '</ul>'
-          + winStepsHtml();
-      },
-      check: function(){ return T("فهمت إن دي نسخة محمولة", "I understand this is the portable build"); },
+      body: function(){ return winStepsHtml(); },
+      check: function(){ return ""; },
+      noCheck: true,
       go: function(){ return T("تحميل الملف المضغوط", "Download the zip"); },
       fine: function(){ return T("فكّ الضغط الأول، وبعدها شغّل البرنامج من الفولدر.", "Unzip first, then run the program from that folder."); },
       url: REL + "M.Shaban-Windows-x64.zip",
