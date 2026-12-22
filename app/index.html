@@ -28,11 +28,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{background:var(--bg)}
   body{
     background:var(--bg); color:var(--text);
     font-family:Cairo,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif;
     -webkit-font-smoothing:antialiased; line-height:1.6;
-    padding:0 0 40px;
+    padding:0 0 40px; min-height:100vh;
   }
   .bar{
     position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:8px;
@@ -100,11 +101,11 @@
   .step .cap{font-size:13px; font-weight:700; margin-top:8px; text-align:center}
   .gal{margin-top:16px; padding-top:14px; border-top:1px solid var(--separator)}
   .gal-lead{margin:0 0 10px; font-size:13px; color:var(--secondary)}
+  .gal-cap{margin:0 0 8px; font-size:13.5px; font-weight:700; color:var(--text)}
   .gal-stage{background:var(--field); border:1px solid var(--separator); border-radius:16px; padding:8px}
   .gal-stage img{display:block; width:100%; height:auto; border-radius:12px}
-  .gal-bar{display:flex; align-items:center; gap:10px; margin-top:10px}
-  .gal-count{flex:none; min-width:50px; text-align:center; font-size:13.5px; font-weight:800; color:var(--secondary)}
-  .gal-bar .btn{margin-top:0; width:auto; flex:1; padding:10px 14px; font-size:13.5px}
+  .gal-bar{display:flex; justify-content:center; margin-top:10px}
+  .gal-count{font-size:13.5px; font-weight:800; color:var(--secondary)}
   .check{display:flex; align-items:flex-start; gap:10px; margin:14px 0 10px; font-size:13px}
   .check input{width:18px; height:18px; margin-top:2px; accent-color:var(--blue)}
   .row{display:flex; gap:10px; margin-top:6px}
@@ -239,8 +240,9 @@
       + '</div>'
       + '<div class="gal">'
       + '<p class="gal-lead">' + T("ولو ظهر تحذير من المتصفح وقت التحميل، دي الخطوات كاملة:", 'And if the browser warns you while downloading, these are the full steps:') + '</p>'
+      + '<p class="gal-cap" id="galCap"></p>'
       + '<div class="gal-stage"><img id="galImg" src="win-warning-1.jpg" alt=""></div>'
-      + '<div class="gal-bar"><span class="gal-count" id="galCount"></span><button class="btn ghost gal-next" type="button" id="galNext"></button></div>'
+      + '<div class="gal-bar"><span class="gal-count" id="galCount"></span></div>'
       + '</div>';
   };
 
@@ -251,9 +253,10 @@
       body: function(){ return winStepsHtml(); },
       check: function(){ return ""; },
       noCheck: true,
-      go: function(){ return T("تحميل المثبّت", "Download the installer"); },
+      go: function(){ return T("تحميل التطبيق", "Download the app"); },
       fine: function(){ return T("الملف موقّع، وأي تحذير من ويندوز بيبقى تحذير سمعة مش فيروس.", "The file is signed; any Windows warning is a reputation warning, not a virus."); },
       url: REL + "M.Shaban-Setup.exe",
+      gate: true,
       needsCheck: function(){ return true; }
     },
     portable: {
@@ -288,6 +291,12 @@
   /* Four real screenshots of Chrome's download warning, shown one at a time
      so the ringed button stays readable on a phone. */
   var GAL = ["win-warning-1.jpg", "win-warning-2.jpg", "win-warning-3.jpg", "win-warning-4.jpg"];
+  var CAPS = [
+    ["اضغط على الثلاث نقط جانب الملف.", "Tap the three dots next to the file."],
+    ["اختار Keep.", "Choose Keep."],
+    ["اضغط السهم جانب Delete.", "Click the arrow next to Delete."],
+    ["واضغط Keep anyway.", "Then click Keep anyway."]
+  ];
   var galI = 0;
   var AR_D = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function galNum(n){
@@ -299,23 +308,20 @@
     var img = document.getElementById("galImg");
     if(!img) return;
     img.src = GAL[galI];
+    var cap = document.getElementById("galCap");
+    if(cap && CAPS[galI]) cap.textContent = T(CAPS[galI][0], CAPS[galI][1]);
     var c = document.getElementById("galCount");
     if(c) c.textContent = galNum(galI + 1) + T(" من ", " of ") + galNum(GAL.length);
-    var b = document.getElementById("galNext");
-    if(b) b.textContent = (galI === GAL.length - 1) ? T("من الأول", "Start over") : T("التالي", "Next");
+    if(current && current.gate){
+      var g = document.getElementById("mGo");
+      if(g) g.textContent = (galI === GAL.length - 1) ? current.go() : T("التالي", "Next");
+    }
   }
   function initGal(){
     if(!document.getElementById("galImg")) return;
     galI = 0;
     galRender();
   }
-  document.getElementById("mBody").addEventListener("click", function(e){
-    var b = (e.target && e.target.closest) ? e.target.closest(".gal-next") : null;
-    if(!b) return;
-    galI = (galI + 1) % GAL.length;
-    galRender();
-  });
-
   var modal = document.getElementById("modal");
   var check = document.getElementById("mCheck");
   var go = document.getElementById("mGo");
@@ -340,6 +346,7 @@
     fineEl.style.display = fineEl.textContent ? "" : "none";
     check.checked = false;
     go.disabled = !current.noCheck;
+    if(current.gate) galRender();
     modal.classList.add("on");
   }
   function close(){ modal.classList.remove("on"); current = null; }
@@ -355,6 +362,7 @@
   }
   go.addEventListener("click", function(){
     if(!current || goBusy) return;
+    if(current.gate && galI < GAL.length - 1){ galI++; galRender(); return; }
     if(!current.noCheck && !check.checked) return;
     var url = current.url;
     if(!url) return;
