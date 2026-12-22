@@ -233,10 +233,12 @@
       + '</div>';
   };
 
-  var winStepsHtml = function(){
+  /* zip: the same two Windows screens, with the zip named in the second one,
+     so the pictures on that path only ever name the file it hands over. */
+  var winStepsHtml = function(zip){
     return '<div class="steps">'
       + '<div class="step"><img src="smartscreen-step1.jpg" alt=""><div class="cap">' + T("ويندوز هيقول «Windows protected your PC». اضغط «More info».", 'Windows says "Windows protected your PC". Click "More info".') + '</div></div>'
-      + '<div class="step"><img src="smartscreen-step2.jpg" alt=""><div class="cap">' + T("وبعدها اضغط «Run anyway» في نفس الشاشة.", 'Then click "Run anyway" on that same screen.') + '</div></div>'
+      + '<div class="step"><img src="' + (zip ? 'zip-smartscreen-step2.jpg' : 'smartscreen-step2.jpg') + '" alt=""><div class="cap">' + T("وبعدها اضغط «Run anyway» في نفس الشاشة.", 'Then click "Run anyway" on that same screen.') + '</div></div>'
       + '</div>'
       + '<div class="gal">'
       + '<p class="gal-lead">' + T("ولو ظهر تحذير من المتصفح وقت التحميل، دي الخطوات كاملة:", 'And if the browser warns you while downloading, these are the full steps:') + '</p>'
@@ -245,6 +247,11 @@
       + '<div class="gal-bar"><span class="gal-count" id="galCount"></span></div>'
       + '</div>';
   };
+
+  var GAL = ["win-warning-1.jpg", "win-warning-2.jpg", "win-warning-3.jpg", "win-warning-4.jpg"];
+  /* The same four steps, drawn for the zip: the file named in them is the one
+     this path actually hands over. */
+  var GAL_ZIP = ["zip-warning-1.jpg", "zip-warning-2.jpg", "zip-warning-3.jpg", "zip-warning-4.jpg"];
 
   var PICKS = {
     win: {
@@ -262,13 +269,14 @@
     portable: {
       title: function(){ return T("اللي هتستلمه قبل ما تحمّل", "What you are getting"); },
       lead: function(){ return T("نسخة ويندوز محمولة، من غير تثبيت.", "The portable Windows build, with nothing installed."); },
-      body: function(){ return winStepsHtml(); },
+      body: function(){ return winStepsHtml(true); },
       check: function(){ return ""; },
       noCheck: true,
       go: function(){ return T("تحميل الملف المضغوط", "Download the zip"); },
       fine: function(){ return T("فكّ الضغط الأول، وبعدها شغّل البرنامج من الفولدر.", "Unzip first, then run the program from that folder."); },
       url: REL + "M.Shaban-Windows-x64.zip",
       gate: true,
+      gal: GAL_ZIP,
       needsCheck: function(){ return true; }
     }
   };
@@ -291,7 +299,6 @@
 
   /* Four real screenshots of Chrome's download warning, shown one at a time
      so the ringed button stays readable on a phone. */
-  var GAL = ["win-warning-1.jpg", "win-warning-2.jpg", "win-warning-3.jpg", "win-warning-4.jpg"];
   var CAPS = [
     ["اضغط على الثلاث نقط جانب الملف.", "Tap the three dots next to the file."],
     ["اختار Keep.", "Choose Keep."],
@@ -305,17 +312,19 @@
     if(!ar()) return s;
     return s.split("").map(function(c){ return AR_D[+c] || c; }).join("");
   }
+  function galList(){ return (current && current.gal) || GAL; }
   function galRender(){
     var img = document.getElementById("galImg");
     if(!img) return;
-    img.src = GAL[galI];
+    var list = galList();
+    img.src = list[galI];
     var cap = document.getElementById("galCap");
     if(cap && CAPS[galI]) cap.textContent = T(CAPS[galI][0], CAPS[galI][1]);
     var c = document.getElementById("galCount");
-    if(c) c.textContent = galNum(galI + 1) + T(" من ", " of ") + galNum(GAL.length);
+    if(c) c.textContent = galNum(galI + 1) + T(" من ", " of ") + galNum(list.length);
     if(current && current.gate){
       var g = document.getElementById("mGo");
-      if(g) g.textContent = (galI === GAL.length - 1) ? current.go() : T("التالي", "Next");
+      if(g) g.textContent = (galI === galList().length - 1) ? current.go() : T("التالي", "Next");
     }
   }
   function initGal(){
@@ -363,7 +372,7 @@
   }
   go.addEventListener("click", function(){
     if(!current || goBusy) return;
-    if(current.gate && galI < GAL.length - 1){ galI++; galRender(); return; }
+    if(current.gate && galI < galList().length - 1){ galI++; galRender(); return; }
     if(!current.noCheck && !check.checked) return;
     var url = current.url;
     if(!url) return;
