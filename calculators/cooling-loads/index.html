@@ -705,14 +705,16 @@ body.chat-open{overflow:hidden}
   html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
   body>*{display:none!important}
   #printSheet{display:block!important;padding:0}
+  #printSheet,.pr,.pr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pr{position:relative;min-height:285mm;color:#111;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:10mm}
   .pr-hd{display:flex;align-items:flex-end;gap:6mm;margin:0 0 4mm}
   .pr-hd h1{flex:1 1 auto;min-width:0;padding-inline-start:2mm;margin:0;font-size:17pt;font-weight:800;color:var(--pi,#0b2545);line-height:1.2}
   .pr-logo{max-height:52px;max-width:200px;display:block;margin:0;flex:0 0 auto}
-  .pr-date{flex:0 0 auto;font-size:9.5pt;color:#6b7280;padding-bottom:1mm;white-space:nowrap}
+  .pr-date{font-size:9.5pt;color:#6b7280;white-space:nowrap}
+  .pr-when{flex:0 0 auto;padding-bottom:1mm;text-align:end}
   .pr-rule{height:2px;background:var(--pi,#0b2545);margin:0 0 4mm}
-  .pr-pname{font-size:10.5pt;font-weight:800;color:#111;margin:0 0 1.6mm}
-  .pr-note{font-size:9pt;color:#333;margin:0 0 2mm}
+  .pr-pname{font-size:10.5pt;font-weight:800;color:#111;margin:0 0 1mm}
+  .pr-line{font-size:9pt;color:#333;margin:0 0 1.2mm}
   .pr-grid{width:100%;border-collapse:collapse;margin:0;table-layout:fixed;word-break:break-word}
   .pr-grid th{background:transparent;color:var(--pi,#0b2545);font-size:8.5pt;font-weight:800;padding:2.6mm 2mm;
     border-bottom:2px solid var(--pi,#0b2545);border-top:none;text-align:start;line-height:1.35}
@@ -1043,7 +1045,11 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
 .pc-row{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
 .pc-pill{border:1px solid var(--sep);background:var(--input);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
 .pr-fields{display:grid;gap:9px;margin-top:12px}
-.pr-field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--secondary)}
+.pr-fl{display:flex;align-items:center;gap:10px}
+.pr-fl .pr-chk{margin:0}
+.pr-field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:#4b4b52}
+html[data-theme="dark"] .pr-field{color:var(--secondary)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .pr-field{color:var(--secondary)}}
 .pr-field input{height:40px;width:100%;border:1px solid var(--separator);border-radius:11px;background:var(--input);color:var(--text);font-family:inherit;font-size:13.5px;font-weight:600;padding:0 11px;outline:none}
 .pr-field input:focus{border-color:var(--blue)}
 .pc-pill.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -1658,7 +1664,7 @@ var VAR={
 };
 
 var S={lang:"ar",theme:"light",type:"6.01",sub:0,area:"",au:"m2",out:"ton",calcs:null,
-       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,cust:{on:false,a:"",v:""},pr:{cols:{},color:"blue",date:true,note:"",cardDate:true,cardTime:false}};
+       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,cust:{on:false,a:"",v:""},pr:{cols:{},color:"blue",date:true,note:"",pname:"",dname:"",pto:"",ptime:"",chkDate:true,chkTime:false,cardDate:true,cardTime:false}};
 var hasSavedTheme=false;
 try{var sv=JSON.parse(localStorage.getItem("clrot3")||"{}");for(var k in sv){if(k in S&&k!=="rooms"&&k!=="calcs"&&k!=="name"&&k!=="loads")S[k]=sv[k];if(k==="theme")hasSavedTheme=true;}}catch(e){}
 S.rooms=[];S.calcs=null;S.name="";S.loads={};
@@ -2386,6 +2392,8 @@ ar:{
  pBack:"رجوع", pNext:"متابعة",
  pColors:"ألوان الطباعة", pColDefault:"افتراضي", pColMono:"أبيض وأسود",
  prProj:"اسم المشروع (اختياري)", prProjPh:"مثلاً: فيلا 12",
+ prDesig:"اسم المصمم (اختياري)", prDesigPh:"مثلاً: م. محمد شعبان", prTime:"الوقت",
+ prTo:"مُقدَّم إلى (اختياري)", prToPh:"مثلاً: د. أحمد حسن",
  pHideCols:"إخفاء أعمدة",
  pHideColsSub:"علّم على الأعمدة اللي مش عايزها تظهر في الملف — لو معلّمتش على حاجة هتظهر كل الأعمدة",
  pShowAll:"إظهار الكل", pCardGo:"تحميل الكارت",
@@ -2437,6 +2445,8 @@ en:{
  pBack:"Back", pNext:"Continue",
  pColors:"Print colours", pColDefault:"Default", pColMono:"Black & white",
  prProj:"Project name (optional)", prProjPh:"e.g. Villa 12",
+ prDesig:"Designer name (optional)", prDesigPh:"e.g. Eng. Mohamed Shaban", prTime:"Time",
+ prTo:"Submitted to (optional)", prToPh:"e.g. Dr. Ahmed Hassan",
  pHideCols:"Hide columns",
  pHideColsSub:"Tick the columns you don't want in the file — if you tick nothing, all columns appear",
  pShowAll:"Show all", pCardGo:"Download the card",
@@ -3396,7 +3406,14 @@ function renderSheet(){
       +'</div><div class="pr-fields">'
       +'<label class="pr-field"><span>'+esc(t("prProj"))+'</span><input type="text" id="pcName" value="'+prAttr(S.pr.pname)+'" placeholder="'+prAttr(t("prProjPh"))+'"></label>'
       +'<label class="pr-field"><span>'+esc(t("prNote"))+'</span><input type="text" id="pcNote" value="'+prAttr(S.pr.note)+'" placeholder="'+prAttr(t("prNotePh"))+'"></label>'
-      +'<label class="pr-field"><span>'+esc(t("rDate"))+'</span><input type="date" id="pcDate" value="'+prAttr(prDateVal())+'"></label>'
+      +'<label class="pr-field"><span>'+esc(t("prDesig"))+'</span><input type="text" id="pcDesig" value="'+prAttr(S.pr.dname)+'" placeholder="'+prAttr(t("prDesigPh"))+'"></label>'
+      +'<label class="pr-field"><span>'+esc(t("prTo"))+'</span><input type="text" id="pcTo" value="'+prAttr(S.pr.pto)+'" placeholder="'+prAttr(t("prToPh"))+'"></label>'
+      +'<div class="pr-field"><span class="pr-fl"><span>'+esc(t("rDate"))+'</span>'
+      +'<label class="pr-chk"><input type="checkbox" id="chkDate"'+(S.pr.chkDate!==false?" checked":"")+'></label></span>'
+      +'<input type="date" id="pcDate" value="'+prAttr(prDateVal())+'"></div>'
+      +'<div class="pr-field"><span class="pr-fl"><span>'+esc(t("prTime"))+'</span>'
+      +'<label class="pr-chk"><input type="checkbox" id="chkTime"'+(S.pr.chkTime?" checked":"")+'></label></span>'
+      +'<input type="time" id="pcTime" value="'+prAttr(S.pr.ptime)+'"></div>'
       +'</div>'
       +'<div class="pr-logo-bar inline">'
       +'<span class="pc-label">'+esc(t("logoLbl"))+'</span>'
@@ -3460,6 +3477,11 @@ function renderSheet(){
   var pn=$("#pcName");if(pn)pn.oninput=function(){S.pr.pname=pn.value;C.save();};
   var pt=$("#pcNote");if(pt)pt.oninput=function(){S.pr.note=pt.value;C.save();};
   var pd=$("#pcDate");if(pd)pd.oninput=function(){S.pr.pdate=pd.value;C.save();};
+  var dg=$("#pcDesig");if(dg)dg.oninput=function(){S.pr.dname=dg.value;C.save();};
+  var pto=$("#pcTo");if(pto)pto.oninput=function(){S.pr.pto=pto.value;C.save();};
+  var tm=$("#pcTime");if(tm)tm.oninput=function(){S.pr.ptime=tm.value;C.save();};
+  var ckd=$("#chkDate");if(ckd)ckd.onchange=function(){S.pr.chkDate=ckd.checked;C.save();};
+  var ckt=$("#chkTime");if(ckt)ckt.onchange=function(){S.pr.chkTime=ckt.checked;C.save();};
   var lf=$("#logoFile");if(lf)lf.onchange=handleLogo;
   var lbf=$("#logoBarFile");if(lbf)lbf.onchange=handleLogo;
   var cd=$("#cardDate");if(cd)cd.onchange=function(){S.pr.cardDate=cd.checked;C.save();};
@@ -3512,11 +3534,18 @@ function buildPrint(){
   h+='<div class="pr-hd">';
   if(S.logo)h+='<img class="pr-logo" src="'+S.logo+'" alt="">';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
-  var dv=prDateVal();
-  if(dv)h+='<div class="pr-date">'+esc(t("rDate"))+': <bdi dir="ltr">'+esc(dv)+'</bdi></div>';
+  var dv=(S.pr.chkDate!==false)?prDateVal():"",tv=(S.pr.chkTime&&S.pr.ptime)?String(S.pr.ptime):"";
+  if(dv||tv){
+    h+='<div class="pr-when">';
+    if(dv)h+='<div class="pr-date">'+esc(t("rDate"))+': <bdi dir="ltr">'+esc(dv)+'</bdi></div>';
+    if(tv)h+='<div class="pr-date">'+esc(t("prTime"))+': <bdi dir="ltr">'+esc(tv)+'</bdi></div>';
+    h+='</div>';
+  }
   h+='</div><div class="pr-rule"></div>';
   if(S.pr.pname)h+='<div class="pr-pname">'+esc(S.pr.pname)+'</div>';
-  if(S.pr.note)h+='<div class="pr-note">'+esc(S.pr.note)+'</div>';
+  if(S.pr.note)h+='<div class="pr-line">'+esc(S.pr.note)+'</div>';
+  if(S.pr.dname)h+='<div class="pr-line">'+esc(S.pr.dname)+'</div>';
+  if(S.pr.pto)h+='<div class="pr-line">'+esc(S.pr.pto)+'</div>';
   h+='<table class="pr-grid"><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t)+(c.u?' <small>('+esc(c.u)+')</small>':'')+'</th>'});
   h+='</tr></thead><tbody>';
@@ -3557,8 +3586,8 @@ function buildDoc(){
   var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">'
    +'<title>'+esc(t("rTitle"))+'</title><style>'
    +'@page{size:A4;margin:14mm}body{font-family:Arial,"Segoe UI",Tahoma,sans-serif;color:#111;direction:'+(C.AR()?"rtl":"ltr")+';font-size:10pt}'
-   +'h1{font-size:17pt;margin:0 0 4px}.m{font-size:10pt;color:#333;margin:0 0 2px}'
-   +'table{border-collapse:collapse;width:100%;margin-top:10px}'
+   +'h1{font-size:17pt;margin:0 0 4px}.m{font-size:10pt;color:#333;margin:0 0 3px;line-height:1.35}'
+   +'table{border-collapse:collapse;width:100%;margin-top:18px}'
    +'th{background:'+band[0]+';color:#fff;font-size:9pt;padding:6px;border:1px solid #9aa6b8;text-align:start}'
    +'td{font-size:9.5pt;padding:5px;border:1px solid #c8cfda}'
    +'td.c{text-align:center}tfoot td{font-weight:bold;background:'+band[1]+';border-top:2px solid '+band[0]+'}'
@@ -3566,10 +3595,13 @@ function buildDoc(){
    +'</style></head><body>';
   if(S.logo)h+='<img src="'+S.logo+'" style="max-height:52px;max-width:200px"><br>';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
-  var dv=prDateVal();
+  var dv=(S.pr.chkDate!==false)?prDateVal():"",tv=(S.pr.chkTime&&S.pr.ptime)?String(S.pr.ptime):"";
   if(dv)h+='<p class="m">'+esc(t("rDate"))+': <span dir="ltr">'+esc(dv)+'</span></p>';
+  if(tv)h+='<p class="m">'+esc(t("prTime"))+': <span dir="ltr">'+esc(tv)+'</span></p>';
   if(S.pr.pname)h+='<p class="m"><b>'+esc(S.pr.pname)+'</b></p>';
   if(S.pr.note)h+='<p class="m">'+esc(S.pr.note)+'</p>';
+  if(S.pr.dname)h+='<p class="m">'+esc(S.pr.dname)+'</p>';
+  if(S.pr.pto)h+='<p class="m">'+esc(S.pr.pto)+'</p>';
   h+='<table><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t+(c.u?" ("+c.u+")":""))+'</th>'});
   h+='</tr></thead><tbody>';
