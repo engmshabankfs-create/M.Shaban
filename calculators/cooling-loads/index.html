@@ -732,7 +732,25 @@ body.chat-open{overflow:hidden}
   .pr-foot{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--pi,#0b2545)}
   @page{size:A4;margin:0}
 
-  .pr-hd h1,.pr-grid th{font-family:"SFSheetHead","SFLatin","SFSheet",-apple-system,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif}}
+  .pr-hd h1,.pr-grid th{font-family:"SFSheetHead","SFLatin","SFSheet",-apple-system,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif}
+  /* Default sheet: the soft-blue style the owner picked (pastel header band, one blue rule
+     under the title block, light blue value cells, thin blue-grey grid, blue total row).
+     Black and white and custom keep their own look. */
+  .pr.hap .pr-hd h1{font-size:12pt;font-weight:800;color:#1c2b3a}
+  .pr.hap .pr-date{font-size:8.5pt;color:#8a8a8e}
+  .pr.hap .pr-rule{height:2.2pt;background:#8fb0d6;border-radius:1pt;margin:0 0 4mm}
+  .pr.hap .pr-pname{font-size:8.7pt;font-weight:800;color:#1c1c1e;margin:0 0 1mm}
+  .pr.hap .pr-line{font-size:8.7pt;color:#464646;margin:0 0 1mm}
+  .pr.hap .pr-grid{font-size:7.8pt;margin-top:0}
+  .pr.hap .pr-grid th,.pr.hap .pr-grid td{font-size:7.8pt;color:#1c1c1e;text-align:center;
+    padding:1.5mm 1.4mm;border:0.4pt solid #ccd9e8;line-height:1.25;background:#fff}
+  .pr.hap .pr-grid thead th{background:#dbe7f5;color:#16324f;font-weight:700;font-size:7.4pt;
+    border-color:#c3d3e6;padding:1.6mm 1.4mm}
+  .pr.hap .pr-grid thead tr.u th{background:#eaf2fb;color:#33506e;font-size:6.6pt;
+    padding:0.9mm 1.4mm;border-top:none}
+  .pr.hap .pr-grid td.c,.pr.hap .pr-grid td.xin{background:#f2f7fd}
+  .pr.hap .pr-grid tfoot td{background:#e4edf8;color:#1c1c1e;font-weight:700;text-align:center;
+    border-top:1pt solid #8fb0d6;border-bottom:0.4pt solid #ccd9e8}}
 }
 
 /* ===== v10: single-row entry bar ===== */
@@ -3562,7 +3580,8 @@ function buildPrint(){
   var cm=(S.pr&&S.pr.colorMode)||"default",th=prTheme();
   var ink=th?th.title:"#0b2545",tint=th?th.cell:"#f3f7fd",line=th?th.line:"#e8ebf1";
   var hdFill=th?th.hd:"#0b2545",hdText=th?th.hdText:"#fff",hdLine=th?th.hdLine:"#0b2545",totalFill=th?th.total:"#e8ebf1";
-  var h='<div class="pr" style="--pi:'+ink+';--pt:'+tint+';--pl:'+line+';--ph:'+hdFill+';--pht:'+hdText+';--phb:'+hdLine+';--pf:'+totalFill+'">';
+  var hap=!th;
+  var h='<div class="pr'+(hap?' hap':'')+'" style="--pi:'+ink+';--pt:'+tint+';--pl:'+line+';--ph:'+hdFill+';--pht:'+hdText+';--phb:'+hdLine+';--pf:'+totalFill+'">';
   h+='<div class="pr-hd">';
   if(S.logo)h+='<img class="pr-logo" src="'+S.logo+'" alt="">';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
@@ -3579,8 +3598,10 @@ function buildPrint(){
   if(S.pr.dname)h+='<div class="pr-line">'+esc(S.pr.dname)+'</div>';
   if(S.pr.pto)h+='<div class="pr-line">'+esc(S.pr.pto)+'</div>';
   h+='<table class="pr-grid'+((th&&th.all)?" fill-all":"")+'"><thead><tr>';
-  cols.forEach(function(c){h+='<th>'+esc(c.t)+(c.u?' <small>('+esc(c.u)+')</small>':'')+'</th>'});
-  h+='</tr></thead><tbody>';
+  cols.forEach(function(c){h+='<th>'+esc(c.t)+((hap||!c.u)?'':' <small>('+esc(c.u)+')</small>')+'</th>'});
+  h+='</tr>';
+  if(hap){h+='<tr class="u">';cols.forEach(function(c){h+='<th>'+esc(c.u||'')+'</th>'});h+='</tr>'}
+  h+='</thead><tbody>';
   (S.rooms||[]).forEach(function(r,i){
     h+='<tr>';
     cols.forEach(function(c){
@@ -3588,7 +3609,7 @@ function buildPrint(){
       else if(c.k==="name")h+='<td class="in">'+((r.name&&String(r.name).trim())?esc(String(r.name).trim()):"—")+'</td>';
       else if(c.k==="type")h+='<td class="in">'+esc((r.custom?t("custTag"):typeNameOf(r))||"—")+'</td>';
       else if(c.k==="sub")h+='<td class="in">'+esc(caseNameOf(r)||"—")+'</td>';
-      else if(c.k==="input")h+='<td class="in">'+inSumHTML(r)+'</td>';
+      else if(c.k==="input")h+='<td class="in xin">'+inSumHTML(r)+'</td>';
       else h+='<td class="c">'+((r.m&&r.m[c.k]!=null&&r.m[c.k]!=="")?esc(cellVal(c.k,r.m[c.k])):"—")+'</td>';
     });
     h+='</tr>';
