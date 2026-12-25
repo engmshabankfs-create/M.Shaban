@@ -1058,6 +1058,7 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
 </style>
 <style>
 .pr-logo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:42px 0 16px;background:#f4f7fc;border:1px solid #e2e8f1;border-radius:12px}
+.pr-logo-bar.inline{margin:14px 0 2px}
 .pr-logo-bar .pc-label{margin:0;font-size:12px;color:#5b6472}
 .pr-logo-bar .pr-logo-prev{max-height:38px;max-width:130px;border-radius:6px;background:#fff;border:1px solid #e2e8f1;padding:2px}
 .pr-logo-bar .btn{padding:7px 14px;font-size:13px}
@@ -3396,6 +3397,13 @@ function renderSheet(){
       +'<label class="pr-field"><span>'+esc(t("prProj"))+'</span><input type="text" id="pcName" value="'+prAttr(S.pr.pname)+'" placeholder="'+prAttr(t("prProjPh"))+'"></label>'
       +'<label class="pr-field"><span>'+esc(t("prNote"))+'</span><input type="text" id="pcNote" value="'+prAttr(S.pr.note)+'" placeholder="'+prAttr(t("prNotePh"))+'"></label>'
       +'<label class="pr-field"><span>'+esc(t("rDate"))+'</span><input type="date" id="pcDate" value="'+prAttr(prDateVal())+'"></label>'
+      +'</div>'
+      +'<div class="pr-logo-bar inline">'
+      +'<span class="pc-label">'+esc(t("logoLbl"))+'</span>'
+      +'<img id="logoBarPrev" class="pr-logo-prev" src="'+(S.logo?S.logo:"")+'" alt=""'+(S.logo?"":" hidden")+'>'
+      +'<button class="btn b-ghost" type="button" data-act="picklogo" style="width:auto">'+esc(t("logoPick"))+'</button>'
+      +'<button class="btn b-ghost" type="button" data-act="dellogo" style="width:auto"'+(S.logo?"":" hidden")+'>'+esc(t("logoDel"))+'</button>'
+      +'<input type="file" id="logoBarFile" accept="image/*" hidden>'
       +'</div><div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="next">'+esc(t("pNext"))+'</button></div>';
   }else if(PR.step==="logo"){
@@ -3425,7 +3433,7 @@ function renderSheet(){
       +'<div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="cardgo">'+esc(t("pCardGo"))+'</button></div>';
   }
-  if(PR.type&&PR.type!=="excel"){
+  if(PR.type&&PR.type!=="excel"&&PR.step!=="colors"){
     h='<div class="pr-logo-bar">'
       +'<span class="pc-label">'+esc(t("logoLbl"))+'</span>'
       +'<img id="logoBarPrev" class="pr-logo-prev" src="'+(S.logo?S.logo:"")+'" alt=""'+(S.logo?"":" hidden")+'>'
