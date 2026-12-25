@@ -702,24 +702,25 @@ body.chat-open{overflow:hidden}
    ===================================================================== */
 #printSheet{display:none}
 @media print{
-  html,body{background:#fff!important;margin:0;padding:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
   body>*{display:none!important}
   #printSheet{display:block!important;padding:0}
-  .pr{color:#000;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:10mm}
-  .pr h1{font-size:17pt;margin:0 0 4px;font-weight:700}
-  .pr-date{font-size:9.5pt;color:#555;margin-bottom:3px}
-  .pr-meta{font-size:10pt;color:#333;margin-bottom:2px}
-  .pr-logo{max-height:52px;max-width:200px;display:block;margin:0 0 10px}
-  .pr-grid{width:100%;border-collapse:collapse;margin:10px 0 0;table-layout:fixed;word-break:break-word}
-  .pr-grid th{background:var(--ph,#0a58ca);color:#fff;font-size:8.5pt;font-weight:700;padding:6px 5px;
-    border:1px solid rgba(0,0,0,.18);text-align:start;line-height:1.35}
-  .pr-grid td{font-size:9pt;padding:5px;border:1px solid #d9dee7;color:#111}
-  .pr-grid tbody tr:nth-child(even) td{background:var(--pb,#eef3fd)}
-  .pr-grid tfoot td{background:var(--pb,#eef3fd);font-weight:700;border-top:2px solid var(--ph,#0a58ca)}
+  .pr{position:relative;min-height:285mm;color:#111;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:10mm}
+  .pr-hd{display:flex;align-items:flex-end;gap:6mm;margin:0 0 4mm}
+  .pr-hd h1{flex:1 1 auto;min-width:0;padding-inline-start:2mm;margin:0;font-size:17pt;font-weight:800;color:var(--pi,#0b2545);line-height:1.2}
+  .pr-logo{max-height:52px;max-width:200px;display:block;margin:0;flex:0 0 auto}
+  .pr-date{flex:0 0 auto;font-size:9.5pt;color:#6b7280;padding-bottom:1mm;white-space:nowrap}
+  .pr-rule{height:2px;background:var(--pi,#0b2545);margin:0 0 4mm}
+  .pr-note{font-size:9pt;color:#333;margin:0 0 2mm}
+  .pr-grid{width:100%;border-collapse:collapse;margin:0;table-layout:fixed;word-break:break-word}
+  .pr-grid th{background:transparent;color:var(--pi,#0b2545);font-size:8.5pt;font-weight:800;padding:2.6mm 2mm;
+    border-bottom:2px solid var(--pi,#0b2545);border-top:none;text-align:start;line-height:1.35}
+  .pr-grid td{font-size:9pt;padding:2.8mm 2mm;border-bottom:1px solid var(--pl,#e8ebf1);color:#111}
+  .pr-grid tbody tr:nth-child(even) td{background:transparent}
+  .pr-grid tfoot td{background:var(--pt,#f3f7fd);font-weight:800;color:var(--pi,#0b2545);border-top:2px solid var(--pi,#0b2545);border-bottom:none}
   .pr-grid td.c{text-align:center;font-variant-numeric:tabular-nums}
   .pr-grid th small{font-weight:600;opacity:.9}
-  .pr-foot{margin-top:18px;font-size:8.5pt;color:#666}
-  .pr-src{margin-top:2px;font-size:7.5pt;color:#888}
+  .pr-foot{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--pi,#0b2545)}
   @page{size:A4;margin:0}
 }
 }
@@ -2385,7 +2386,7 @@ ar:{
  pCard:"كارت صورة", pCardSub:"كارت صورة PNG", pCardSub2:"اختار شكل الكارت",
  pSubShapeX:"اختار شكل الملف", pSubShapeP:"اختار نوع الطباعة",
  pAsIs:"كما هو (ينصح به)", pAsIsSub:"الشيت زي ما هو",
- pCustom:"تقرير مخصص", pCustomSubX:"الجدول زي ما هو مع عنوان وتاريخ ونوع المبنى فوقه (من غير لوجو)",
+ pCustom:"تقرير مخصص", pCustomSubX:"الجدول زي ما هو مع عنوان وتاريخ فوقه (من غير لوجو)",
  pCustomSubP:"تقرير منسق واحترافي ببيانات المشروع",
  pSheetLike:"طباعة زي شيت الإكسل (ينصح به)", pSheetLikeSub:"نفس شكل وألوان الشيت الأصلي",
  pBack:"رجوع", pNext:"متابعة",
@@ -2441,7 +2442,7 @@ en:{
  pCard:"Image card", pCardSub:"PNG image card", pCardSub2:"Choose the card style",
  pSubShapeX:"Choose the file style", pSubShapeP:"Choose the print type",
  pAsIs:"As is (recommended)", pAsIsSub:"The sheet exactly as it is",
- pCustom:"Custom report", pCustomSubX:"The same table with a title, date and building type on top (no logo)",
+ pCustom:"Custom report", pCustomSubX:"The same table with a title and date on top (no logo)",
  pCustomSubP:"Formatted, professional report with the project data",
  pSheetLike:"Print like the Excel sheet (recommended)", pSheetLikeSub:"Same look and colours as the original sheet",
  pBack:"Back", pNext:"Continue",
@@ -3277,7 +3278,6 @@ function prRows(withHeader){
   if(withHeader){
     rows.push([{v:t("rTitle"),s:1}]);
     if(S.pr.date!==false)rows.push([{v:t("rDate")},{v:todayStr()}]);
-    rows.push([{v:t("rType")},{v:typeName(S.type,S.sub)}]);
     if(S.pr.note)rows.push([{v:t("prNote")},{v:S.pr.note}]);
     rows.push([]);
   }
@@ -3360,7 +3360,6 @@ function reportRows(){
   rows.push([{v:t("rTitle"),b:1}]);
   rows.push([{v:t("rDate")},{v:todayStr()}]);
   rows.push([]);
-  rows.push([{v:t("rType"),b:1},{v:typeName(S.type,S.sub),b:1}]);
   rows.push([{v:t("rArea")},{v:inSum(snap())}]);
   var all=resultsList();
   if(!all.length)all=[r];
@@ -3463,7 +3462,7 @@ function renderSheet(){
       +'<div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="cardgo">'+esc(t("pCardGo"))+'</button></div>';
   }
-  if(PR.type!=="excel"){
+  if(PR.type&&PR.type!=="excel"){
     h='<div class="pr-logo-bar">'
       +'<span class="pc-label">'+esc(t("logoLbl"))+'</span>'
       +'<img id="logoBarPrev" class="pr-logo-prev" src="'+(S.logo?S.logo:"")+'" alt=""'+(S.logo?"":" hidden")+'>'
@@ -3542,13 +3541,17 @@ function prRun(){
 }
 function buildPrint(){
   var p=$("#printSheet"),cols=prShow();
-  var band=prPalette();
-  var h='<div class="pr" style="--ph:'+band[0]+';--pb:'+band[1]+'">';
+  var band=prPalette(),cm=(S.pr&&S.pr.colorMode)||"default";
+  var ink=cm==="mono"?"#1c1c1e":(cm==="custom"?band[0]:"#0b2545");
+  var tint=cm==="mono"?"#f4f4f6":(cm==="custom"?band[1]:"#f3f7fd");
+  var line=cm==="mono"?"#d0d0d4":(cm==="custom"?band[2]:"#e8ebf1");
+  var h='<div class="pr" style="--pi:'+ink+';--pt:'+tint+';--pl:'+line+'">';
+  h+='<div class="pr-hd">';
   if(S.logo)h+='<img class="pr-logo" src="'+S.logo+'" alt="">';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
   if(S.pr.date!==false)h+='<div class="pr-date">'+esc(t("rDate"))+': <bdi dir="ltr">'+todayStr()+'</bdi></div>';
-  h+='<div class="pr-meta">'+esc(t("rType"))+': <b>'+esc(typeName(S.type,S.sub))+'</b></div>';
-  if(S.pr.note)h+='<div class="pr-meta">'+esc(S.pr.note)+'</div>';
+  h+='</div><div class="pr-rule"></div>';
+  if(S.pr.note)h+='<div class="pr-note">'+esc(S.pr.note)+'</div>';
   h+='<table class="pr-grid"><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t)+(c.u?' <small>('+esc(c.u)+')</small>':'')+'</th>'});
   h+='</tr></thead><tbody>';
@@ -3580,6 +3583,7 @@ function buildPrint(){
     h+='</tr></tfoot>';
   }
   h+='</table>';
+  h+='<div class="pr-foot"></div>';
   h+='</div>';
   p.innerHTML=h;
 }
@@ -3598,7 +3602,6 @@ function buildDoc(){
   if(S.logo)h+='<img src="'+S.logo+'" style="max-height:52px;max-width:200px"><br>';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
   if(S.pr.date!==false)h+='<p class="m">'+esc(t("rDate"))+': '+todayStr()+'</p>';
-  h+='<p class="m">'+esc(t("rType"))+': <b>'+esc(typeName(S.type,S.sub))+'</b></p>';
   if(S.pr.note)h+='<p class="m">'+esc(S.pr.note)+'</p>';
   h+='<table><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t+(c.u?" ("+c.u+")":""))+'</th>'});
