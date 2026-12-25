@@ -711,6 +711,7 @@ body.chat-open{overflow:hidden}
   .pr-logo{max-height:52px;max-width:200px;display:block;margin:0;flex:0 0 auto}
   .pr-date{flex:0 0 auto;font-size:9.5pt;color:#6b7280;padding-bottom:1mm;white-space:nowrap}
   .pr-rule{height:2px;background:var(--pi,#0b2545);margin:0 0 4mm}
+  .pr-pname{font-size:10.5pt;font-weight:800;color:#111;margin:0 0 1.6mm}
   .pr-note{font-size:9pt;color:#333;margin:0 0 2mm}
   .pr-grid{width:100%;border-collapse:collapse;margin:0;table-layout:fixed;word-break:break-word}
   .pr-grid th{background:transparent;color:var(--pi,#0b2545);font-size:8.5pt;font-weight:800;padding:2.6mm 2mm;
@@ -1032,8 +1033,7 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
 .icon-tile svg{width:20px;height:20px}
 .tile-indigo{background:linear-gradient(158deg,rgba(88,86,214,.22),rgba(88,86,214,.11));color:#5856d6}
 .mrow{display:flex;gap:10px;margin-top:14px}
-.mrow-col{display:grid;gap:10px;margin-top:14px}
-.mrow .btn,.mrow-col .btn{flex:1}
+.mrow .btn{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:none;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:700;line-height:1.25;cursor:pointer;font-family:inherit}
 .b-main{min-height:50px;padding:15px 18px;font-size:16px;background:var(--blue);color:#fff}
 .b-ghost{background:var(--input);color:var(--text);font-size:14px;font-weight:600}
@@ -1042,11 +1042,11 @@ table.xls{width:100%;border-collapse:collapse;min-width:780px;font-size:14px;bac
 .col-item input{width:17px;height:17px;accent-color:var(--blue);margin:0;flex:none}
 .pc-row{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
 .pc-pill{border:1px solid var(--sep);background:var(--input);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.pr-fields{display:grid;gap:9px;margin-top:12px}
+.pr-field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--secondary)}
+.pr-field input{height:40px;width:100%;border:1px solid var(--separator);border-radius:11px;background:var(--input);color:var(--text);font-family:inherit;font-size:13.5px;font-weight:600;padding:0 11px;outline:none}
+.pr-field input:focus{border-color:var(--blue)}
 .pc-pill.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.pc-custom{display:none;gap:10px;margin-top:10px}
-.pc-custom.on{display:flex}
-.pc-citem{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--secondary)}
-.pc-citem input[type=color]{width:100%;height:34px;border:1px solid var(--sep);border-radius:8px;background:none;padding:2px}
 .pc-label{flex:1;font-size:13.5px;font-weight:700;color:var(--secondary)}
 .pr-logo-box{margin-top:12px;padding:12px;border:1px dashed var(--sep);border-radius:14px}
 .pr-logo-row{display:flex;align-items:center;gap:8px}
@@ -2382,12 +2382,9 @@ ar:{
  pPdf:"طباعة PDF", pPdfSub:"ملف PDF جاهز للطباعة",
  pWord:"طباعة Word", pWordSub:"ملف Word منسق",
  pCard:"كارت صورة", pCardSub:"كارت صورة PNG",
- pSubShapeX:"اختار شكل الملف", pSubShapeP:"اختار نوع الطباعة",
- pAsIs:"كما هو (ينصح به)", pAsIsSub:"الشيت زي ما هو",
- pSheetLike:"طباعة زي شيت الإكسل (ينصح به)", pSheetLikeSub:"نفس شكل وألوان الشيت الأصلي",
  pBack:"رجوع", pNext:"متابعة",
- pColors:"ألوان الطباعة", pColDefault:"افتراضي", pColMono:"أبيض وأسود", pColCustom:"مخصص",
- pColHead:"لون الهيدر", pColCells:"لون الخانات", pColLines:"لون الفواصل",
+ pColors:"ألوان الطباعة", pColDefault:"افتراضي", pColMono:"أبيض وأسود",
+ prProj:"اسم المشروع (اختياري)", prProjPh:"مثلاً: فيلا 12",
  pHideCols:"إخفاء أعمدة",
  pHideColsSub:"علّم على الأعمدة اللي مش عايزها تظهر في الملف — لو معلّمتش على حاجة هتظهر كل الأعمدة",
  pShowAll:"إظهار الكل", pCardGo:"تحميل الكارت",
@@ -2436,12 +2433,9 @@ en:{
  pPdf:"Print PDF", pPdfSub:"Print-ready PDF file",
  pWord:"Print Word", pWordSub:"Formatted Word file",
  pCard:"Image card", pCardSub:"PNG image card",
- pSubShapeX:"Choose the file style", pSubShapeP:"Choose the print type",
- pAsIs:"As is (recommended)", pAsIsSub:"The sheet exactly as it is",
- pSheetLike:"Print like the Excel sheet (recommended)", pSheetLikeSub:"Same look and colours as the original sheet",
  pBack:"Back", pNext:"Continue",
- pColors:"Print colours", pColDefault:"Default", pColMono:"Black & white", pColCustom:"Custom",
- pColHead:"Header colour", pColCells:"Cells colour", pColLines:"Separators colour",
+ pColors:"Print colours", pColDefault:"Default", pColMono:"Black & white",
+ prProj:"Project name (optional)", prProjPh:"e.g. Villa 12",
  pHideCols:"Hide columns",
  pHideColsSub:"Tick the columns you don't want in the file — if you tick nothing, all columns appear",
  pShowAll:"Show all", pCardGo:"Download the card",
@@ -3248,10 +3242,11 @@ function prCols(){
 function prHidden(k){return !!(S.pr&&S.pr.hide&&S.pr.hide[k])}
 function prShow(){return prCols().filter(function(c){return !prHidden(c.k)})}
 function prEmpty(){return !((S.rooms||[]).length)}
+function prDateVal(){return (S.pr&&S.pr.pdate!==undefined)?String(S.pr.pdate||""):todayStr();}
+function prAttr(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function prPalette(){
   var m=(S.pr&&S.pr.colorMode)||"default";
   if(m==="mono")return ["#1c1c1e","#ffffff","#c7c7cc"];
-  if(m==="custom")return [S.pr.cHead||"#0a58ca",S.pr.cCells||"#eef3fd",S.pr.cLines||"#d9dee7"];
   return ["#0a58ca","#eef3fd","#d9dee7"];
 }
 function prHexOf(hex){
@@ -3392,27 +3387,15 @@ function renderSheet(){
       +prOpt("card",t("pCard"),t("pCardSub"),false)
       +'</div>';
     if(empty)h+='<p class="pr-warn">'+esc(t("prEmpty"))+'</p>';
-  }else if(PR.step==="shape"){
-    var isX=PR.type==="excel";
-    h='<div class="mtitle">'+esc(isX?t("pExcel"):(PR.type==="pdf"?t("pPdf"):t("pWord")))+'</div>'
-      +'<div class="msub">'+esc(isX?t("pSubShapeX"):t("pSubShapeP"))+'</div><div class="opt-btns">';
-    if(isX){
-      h+=prOpt("mode-sheet",t("pAsIs"),t("pAsIsSub"),false);
-    }else{
-      h+=prOpt("mode-sheet",t("pSheetLike"),t("pSheetLikeSub"),false);
-    }
-    h+='</div><div class="mrow-col"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button></div>';
   }else if(PR.step==="colors"){
-    var pal=prPalette();
-    h='<div class="mtitle">'+esc(t("pColors"))+'</div>'
+    h='<div class="mtitle">'+esc(PR.type==="word"?t("pWord"):t("pPdf"))+'</div>'
       +'<div class="pc-row"><span class="pc-label">'+esc(t("pColors"))+'</span>'
       +'<button class="pc-pill'+(((S.pr.colorMode)||"default")==="default"?" on":"")+'" type="button" data-color="default">'+esc(t("pColDefault"))+'</button>'
       +'<button class="pc-pill'+((S.pr.colorMode==="mono")?" on":"")+'" type="button" data-color="mono">'+esc(t("pColMono"))+'</button>'
-      +'<button class="pc-pill'+((S.pr.colorMode==="custom")?" on":"")+'" type="button" data-color="custom">'+esc(t("pColCustom"))+'</button></div>'
-      +'<div class="pc-custom'+(S.pr.colorMode==="custom"?" on":"")+'">'
-      +'<label class="pc-citem"><span>'+esc(t("pColHead"))+'</span><input type="color" id="pcHead" value="'+(S.pr.cHead||"#0a58ca")+'"></label>'
-      +'<label class="pc-citem"><span>'+esc(t("pColCells"))+'</span><input type="color" id="pcCells" value="'+(S.pr.cCells||"#eef3fd")+'"></label>'
-      +'<label class="pc-citem"><span>'+esc(t("pColLines"))+'</span><input type="color" id="pcLines" value="'+(S.pr.cLines||"#d9dee7")+'"></label>'
+      +'</div><div class="pr-fields">'
+      +'<label class="pr-field"><span>'+esc(t("prProj"))+'</span><input type="text" id="pcName" value="'+prAttr(S.pr.pname)+'" placeholder="'+prAttr(t("prProjPh"))+'"></label>'
+      +'<label class="pr-field"><span>'+esc(t("prNote"))+'</span><input type="text" id="pcNote" value="'+prAttr(S.pr.note)+'" placeholder="'+prAttr(t("prNotePh"))+'"></label>'
+      +'<label class="pr-field"><span>'+esc(t("rDate"))+'</span><input type="date" id="pcDate" value="'+prAttr(prDateVal())+'"></label>'
       +'</div><div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="next">'+esc(t("pNext"))+'</button></div>';
   }else if(PR.step==="logo"){
@@ -3466,10 +3449,9 @@ function renderSheet(){
       C.save();
     };
   });
-  ["pcHead","pcCells","pcLines"].forEach(function(id){
-    var el=$("#"+id);if(!el)return;
-    el.oninput=function(){S.pr[id==="pcHead"?"cHead":(id==="pcCells"?"cCells":"cLines")]=el.value;C.save();};
-  });
+  var pn=$("#pcName");if(pn)pn.oninput=function(){S.pr.pname=pn.value;C.save();};
+  var pt=$("#pcNote");if(pt)pt.oninput=function(){S.pr.note=pt.value;C.save();};
+  var pd=$("#pcDate");if(pd)pd.oninput=function(){S.pr.pdate=pd.value;C.save();};
   var lf=$("#logoFile");if(lf)lf.onchange=handleLogo;
   var lbf=$("#logoBarFile");if(lbf)lbf.onchange=handleLogo;
   var cd=$("#cardDate");if(cd)cd.onchange=function(){S.pr.cardDate=cd.checked;C.save();};
@@ -3477,23 +3459,23 @@ function renderSheet(){
 }
 function prAct(act){
   if(act==="back"){
-    if(PR.step==="shape"||PR.step==="card")PR.step="type";
-    else if(PR.step==="colors")PR.step="shape";
+    if(PR.step==="card"||PR.step==="colors")PR.step="type";
     else if(PR.step==="cols")PR.step="colors";
     else if(PR.step==="logo")PR.step="colors";
     renderSheet();return;
   }
-  if(act==="excel"||act==="pdf"||act==="word"||act==="card"){
-    if(act!=="card"&&prEmpty())return;
-    PR.type=act;
-    if(act==="card"){PR.step="card";renderSheet();return;}
-    PR.step="shape";renderSheet();return;
+  if(act==="excel"){
+    if(prEmpty())return;
+    PR.type="excel";closeX();doExcel(false);return;
   }
-  if(act==="mode-sheet"){
-    PR.step="colors";renderSheet();return;
+  if(act==="pdf"||act==="word"){
+    if(prEmpty())return;
+    PR.type=act;PR.step="colors";renderSheet();return;
+  }
+  if(act==="card"){
+    PR.type="card";PR.step="card";renderSheet();return;
   }
   if(act==="next"){
-    if(PR.step==="colors"){PR.step="cols";renderSheet();return;}
     PR.step="cols";renderSheet();return;
   }
   if(act==="picklogo"){pickLogo();return;}
@@ -3515,15 +3497,17 @@ function prRun(){
 function buildPrint(){
   var p=$("#printSheet"),cols=prShow();
   var band=prPalette(),cm=(S.pr&&S.pr.colorMode)||"default";
-  var ink=cm==="mono"?"#1c1c1e":(cm==="custom"?band[0]:"#0b2545");
-  var tint=cm==="mono"?"#f4f4f6":(cm==="custom"?band[1]:"#f3f7fd");
-  var line=cm==="mono"?"#d0d0d4":(cm==="custom"?band[2]:"#e8ebf1");
+  var ink=cm==="mono"?"#1c1c1e":"#0b2545";
+  var tint=cm==="mono"?"#f4f4f6":"#f3f7fd";
+  var line=cm==="mono"?"#d0d0d4":"#e8ebf1";
   var h='<div class="pr" style="--pi:'+ink+';--pt:'+tint+';--pl:'+line+'">';
   h+='<div class="pr-hd">';
   if(S.logo)h+='<img class="pr-logo" src="'+S.logo+'" alt="">';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
-  if(S.pr.date!==false)h+='<div class="pr-date">'+esc(t("rDate"))+': <bdi dir="ltr">'+todayStr()+'</bdi></div>';
+  var dv=prDateVal();
+  if(dv)h+='<div class="pr-date">'+esc(t("rDate"))+': <bdi dir="ltr">'+esc(dv)+'</bdi></div>';
   h+='</div><div class="pr-rule"></div>';
+  if(S.pr.pname)h+='<div class="pr-pname">'+esc(S.pr.pname)+'</div>';
   if(S.pr.note)h+='<div class="pr-note">'+esc(S.pr.note)+'</div>';
   h+='<table class="pr-grid"><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t)+(c.u?' <small>('+esc(c.u)+')</small>':'')+'</th>'});
@@ -3574,7 +3558,9 @@ function buildDoc(){
    +'</style></head><body>';
   if(S.logo)h+='<img src="'+S.logo+'" style="max-height:52px;max-width:200px"><br>';
   h+='<h1>'+esc(t("rTitle"))+'</h1>';
-  if(S.pr.date!==false)h+='<p class="m">'+esc(t("rDate"))+': '+todayStr()+'</p>';
+  var dv=prDateVal();
+  if(dv)h+='<p class="m">'+esc(t("rDate"))+': <span dir="ltr">'+esc(dv)+'</span></p>';
+  if(S.pr.pname)h+='<p class="m"><b>'+esc(S.pr.pname)+'</b></p>';
   if(S.pr.note)h+='<p class="m">'+esc(S.pr.note)+'</p>';
   h+='<table><thead><tr>';
   cols.forEach(function(c){h+='<th>'+esc(c.t+(c.u?" ("+c.u+")":""))+'</th>'});
@@ -3663,23 +3649,9 @@ var CT={
  single: {logoY:46,logoH:88,hr:150,ttl:204,meta:257,hero:369,capT:403,capH:67,cardsT:494,cardsH:109,date:72,heroSize:86,capSize:23,lb:532,val:576}
 };
 function cHex2rgb(h){h=String(h||"#000000").replace("#","");if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var n=parseInt(h,16);if(isNaN(n))n=0;return [(n>>16)&255,(n>>8)&255,n&255];}
-function cMix(h,to,p){var c=cHex2rgb(h),d=cHex2rgb(to);return "rgb("+Math.round(c[0]*(1-p)+d[0]*p)+","+Math.round(c[1]*(1-p)+d[1]*p)+","+Math.round(c[2]*(1-p)+d[2]*p)+")";}
-function cLum(h){var c=cHex2rgb(h);return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255;}
 function cardTheme(){
-  var m=(S.pr&&S.pr.colorMode)||"default",pal=prPalette();
+  var m=(S.pr&&S.pr.colorMode)||"default";
   if(m==="mono")return {bg:null,glow:null,ink:"#1c1c1e",mute:"#5b6472",soft:"#8a929e",line:"#e3e7ee",cardBg:"#ffffff",cardLine:"#d9dee3",pillBg:"#f4f5f7",pillLine:"#d3d8e0",white:false};
-  if(m==="custom"){
-    var dark=cLum(pal[0])<0.62;
-    return {bg:[pal[0],cMix(pal[0],dark?"#000000":"#ffffff",dark?0.28:0.16),cMix(pal[0],dark?"#000000":"#ffffff",dark?0.5:0.3)],
-      glow:null,ink:dark?"#ffffff":"#0f1a2a",
-      mute:dark?"rgba(255,255,255,.66)":"rgba(15,26,42,.68)",
-      soft:dark?"rgba(255,255,255,.55)":"rgba(15,26,42,.55)",
-      line:dark?"rgba(255,255,255,.20)":"rgba(15,26,42,.14)",
-      cardBg:dark?"rgba(255,255,255,.08)":"rgba(255,255,255,.55)",
-      cardLine:dark?"rgba(255,255,255,.15)":pal[2],
-      pillBg:dark?"rgba(255,255,255,.06)":"rgba(255,255,255,.55)",
-      pillLine:dark?"rgba(255,255,255,.35)":"rgba(15,26,42,.20)",white:dark};
-  }
   return {bg:["#06122b","#0e2f5e","#124a8c"],glow:"rgba(64,140,235,.32)",ink:"#ffffff",
     mute:"rgba(255,255,255,.62)",soft:"rgba(255,255,255,.55)",line:"rgba(255,255,255,.20)",
     cardBg:"rgba(255,255,255,.08)",cardLine:"rgba(255,255,255,.15)",
