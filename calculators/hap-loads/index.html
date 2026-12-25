@@ -4564,6 +4564,47 @@ body.ent-docked #btnEntryMenu, body:has(.form-card.ewin-open) #btnEntryMenu{ opa
       try{
         var y=hapPdfHeader(this);
         if(y){ opts=Object.assign({},opts||{}); opts.startY=y; }
+        if(getPrintColor()==='default'){
+          opts=Object.assign({},opts||{});
+          var totIdx=(opts.body||[]).length-1;
+          var prevDefP=opts.didParseCell;
+          opts.didParseCell=function(data){
+            if(prevDefP){ try{ prevDefP.call(this,data); }catch(e){} }
+            try{
+              var st=data.cell.styles||{};
+              if(data.section==='head'){
+                if(data.row&&data.row.index===0){ st.fillColor=[219,231,245]; st.textColor=[22,50,79]; }
+                else { st.fillColor=[234,242,251]; st.textColor=[51,80,110]; }
+                st.lineColor=[195,211,230]; st.lineWidth=0.4;
+              }else if(data.section==='body'){
+                var raw=data.cell.raw, isObj=!!(raw&&typeof raw==='object'), f=st.fillColor;
+                if(isObj&&raw.styles&&raw.styles.fillColor){
+                  st.fillColor=(data.row.index===totIdx)?[228,237,248]:[234,242,251];
+                  st.textColor=[28,28,30];
+                }else{
+                  var un=(opts.head&&opts.head[1])?opts.head[1]:[];
+                  var uv=un[data.column.index];
+                  var isVal=!!(uv&&String(uv).replace(/\s+/g,'')!=='');
+                  st.fillColor=isVal?[242,247,253]:[255,255,255];
+                }
+                st.lineColor=[204,217,232]; st.lineWidth=0.4;
+              }
+            }catch(e){}
+          };
+          var prevDefD=opts.didDrawCell;
+          opts.didDrawCell=function(data){
+            if(prevDefD){ try{ prevDefD.call(this,data); }catch(e){} }
+            try{
+              if(data.section==='body'&&data.row.index===totIdx&&data.column.index===0){
+                var d=data.doc, t=data.table;
+                var x0=t.settings.margin.left, x1=d.internal.pageSize.getWidth()-t.settings.margin.right;
+                d.setDrawColor(143,176,214); d.setLineWidth(1);
+                d.line(x0,data.cell.y,x1,data.cell.y);
+              }
+            }catch(e){}
+          };
+          opts.styles=Object.assign({},opts.styles||{},{lineColor:[204,217,232],lineWidth:0.4});
+        }
         if(getPrintColor()==='bw'){
           var prevDraw=(opts||{}).didDrawCell;
           opts=Object.assign({},opts||{});
@@ -4626,6 +4667,13 @@ body.ent-docked #btnEntryMenu, body:has(.form-card.ewin-open) #btnEntryMenu{ opa
       y+=(l.b?7:5);
       hapDrawRuns(doc,M,y,l.t,l.b?12:9,l.b?[28,28,30]:[70,70,70],l.b?'ArabicUIDisplay-Bold':'ArabicUIText-Bold');
     });
+    if(getPrintColor()==='default'){
+      try{
+        doc.setFillColor(143,176,214);
+        doc.rect(M,y+2.2,W-2*M,0.78,'F');
+      }catch(e){}
+      return y+8;
+    }
     return y+6;
   }
 
