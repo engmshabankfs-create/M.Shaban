@@ -951,8 +951,6 @@ html[data-theme="dark"]{
 .pr-chk input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:0 0 auto}
 .pr-chks{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
 .pr-chks .pr-chk{margin:0}
-#cardCustom{margin-top:10px}
-#cardCustom .pr-note{margin-bottom:8px}
 .pr-note{width:100%;height:44px}
 .pr-warn{margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--orange);line-height:1.5}
 .xbtn:disabled{opacity:.42;cursor:not-allowed}
@@ -1659,7 +1657,7 @@ var VAR={
 };
 
 var S={lang:"ar",theme:"light",type:"6.01",sub:0,area:"",au:"m2",out:"ton",calcs:null,
-       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,cust:{on:false,a:"",v:""},pr:{cols:{},color:"blue",date:true,note:"",cardMode:"normal",cardName:"",cardNote:"",cardDate:true,cardTime:false}};
+       seats:"",lanes:"",tons:"",name:"",rooms:[],logo:"",loads:{},rev:false,cust:{on:false,a:"",v:""},pr:{cols:{},color:"blue",date:true,note:"",cardDate:true,cardTime:false}};
 var hasSavedTheme=false;
 try{var sv=JSON.parse(localStorage.getItem("clrot3")||"{}");for(var k in sv){if(k in S&&k!=="rooms"&&k!=="calcs"&&k!=="name"&&k!=="loads")S[k]=sv[k];if(k==="theme")hasSavedTheme=true;}}catch(e){}
 S.rooms=[];S.calcs=null;S.name="";S.loads={};
@@ -2377,17 +2375,15 @@ ar:{
  prCols:"الأعمدة", prColors:"ألوان التقرير", prOpts:"خيارات التقرير", prDate:"إظهار التاريخ والوقت",
  prNote:"ملاحظة في التقرير (اختياري)", prNotePh:"مثلاً: مشروع فيلا 12 — الدور الأرضي",
  prEmpty:"مفيش قيم في الجدول — ضيف صف الأول عشان تطبع PDF أو Excel. كارت الصورة شغال عادي.",
- prCard:"كارت الصورة", cardNormal:"كارت عادي", cardCustom:"كارت مخصص", num:"No.",
+ prCard:"كارت الصورة", cardNormal:"كارت عادي", num:"No.",
  pTitle:"طباعة", pSubType:"اختار نوع الطباعة",
  pLogoTitle:"اللوجو", pLogoSub:"اللوجو بيظهر في المخرج — تقدر ترفعه من جهازك أو تشيله، ولو مفيش لوجو المخرج يطلع من غيره.",
  pExcel:"تحميل ملف Excel", pExcelSub:"ملف Excel",
  pPdf:"طباعة PDF", pPdfSub:"ملف PDF جاهز للطباعة",
  pWord:"طباعة Word", pWordSub:"ملف Word منسق",
- pCard:"كارت صورة", pCardSub:"كارت صورة PNG", pCardSub2:"اختار شكل الكارت",
+ pCard:"كارت صورة", pCardSub:"كارت صورة PNG",
  pSubShapeX:"اختار شكل الملف", pSubShapeP:"اختار نوع الطباعة",
  pAsIs:"كما هو (ينصح به)", pAsIsSub:"الشيت زي ما هو",
- pCustom:"تقرير مخصص", pCustomSubX:"الجدول زي ما هو مع عنوان وتاريخ فوقه (من غير لوجو)",
- pCustomSubP:"تقرير منسق واحترافي ببيانات المشروع",
  pSheetLike:"طباعة زي شيت الإكسل (ينصح به)", pSheetLikeSub:"نفس شكل وألوان الشيت الأصلي",
  pBack:"رجوع", pNext:"متابعة",
  pColors:"ألوان الطباعة", pColDefault:"افتراضي", pColMono:"أبيض وأسود", pColCustom:"مخصص",
@@ -2395,8 +2391,8 @@ ar:{
  pHideCols:"إخفاء أعمدة",
  pHideColsSub:"علّم على الأعمدة اللي مش عايزها تظهر في الملف — لو معلّمتش على حاجة هتظهر كل الأعمدة",
  pShowAll:"إظهار الكل", pCardGo:"تحميل الكارت",
- cardNormalSub:"الحمل والمساحة بس", cardCustomSub:"اسم/مكتب + ملاحظة + التاريخ",
- cardNamePh:"الاسم أو اسم المكتب", cardNotePh:"سطر كلام / ملاحظة", cardDateLbl:"التاريخ", cardTimeLbl:"الوقت",
+ cardNormalSub:"الحمل والمساحة بس",
+ cardDateLbl:"التاريخ", cardTimeLbl:"الوقت",
  colBlue:"أزرق", colGrey:"رمادي", colGreen:"أخضر", colMono:"أبيض وأسود",
  xNote:"الإكسل من غير لوجو. الـPDF والكارت من غير لوجو إلا لو أضفت واحد.",
  logoLbl:"لوجو يظهر في الـPDF والـWord والكارت (اختياري)",
@@ -2433,17 +2429,15 @@ en:{
  prCols:"Columns", prColors:"Report colours", prOpts:"Report options", prDate:"Show date & time",
  prNote:"Report note (optional)", prNotePh:"e.g. Villa 12 — ground floor",
  prEmpty:"No values in the table — add a row to print PDF or Excel. The image card still works.",
- prCard:"Image card", cardNormal:"Standard card", cardCustom:"Custom card", num:"No.",
+ prCard:"Image card", cardNormal:"Standard card", num:"No.",
  pTitle:"Print", pSubType:"Choose the print type",
  pLogoTitle:"Logo", pLogoSub:"The logo appears in the output — upload one from your device or remove it. With no logo, the output prints without one.",
  pExcel:"Download Excel file", pExcelSub:"Excel file",
  pPdf:"Print PDF", pPdfSub:"Print-ready PDF file",
  pWord:"Print Word", pWordSub:"Formatted Word file",
- pCard:"Image card", pCardSub:"PNG image card", pCardSub2:"Choose the card style",
+ pCard:"Image card", pCardSub:"PNG image card",
  pSubShapeX:"Choose the file style", pSubShapeP:"Choose the print type",
  pAsIs:"As is (recommended)", pAsIsSub:"The sheet exactly as it is",
- pCustom:"Custom report", pCustomSubX:"The same table with a title and date on top (no logo)",
- pCustomSubP:"Formatted, professional report with the project data",
  pSheetLike:"Print like the Excel sheet (recommended)", pSheetLikeSub:"Same look and colours as the original sheet",
  pBack:"Back", pNext:"Continue",
  pColors:"Print colours", pColDefault:"Default", pColMono:"Black & white", pColCustom:"Custom",
@@ -2451,8 +2445,8 @@ en:{
  pHideCols:"Hide columns",
  pHideColsSub:"Tick the columns you don't want in the file — if you tick nothing, all columns appear",
  pShowAll:"Show all", pCardGo:"Download the card",
- cardNormalSub:"Load and area only", cardCustomSub:"Name/office + note + date",
- cardNamePh:"Your name or office", cardNotePh:"A line of text / note", cardDateLbl:"Date", cardTimeLbl:"Time",
+ cardNormalSub:"Load and area only",
+ cardDateLbl:"Date", cardTimeLbl:"Time",
  colBlue:"Blue", colGrey:"Grey", colGreen:"Green", colMono:"Mono",
  xNote:"Excel has no logo. The PDF and the card have no logo unless you add one.",
  logoLbl:"Logo shown in the PDF, Word and the card (optional)",
@@ -3273,14 +3267,8 @@ function xlsCols(){
   });
   return out;
 }
-function prRows(withHeader){
+function prRows(){
   var cols=xlsCols(),rows=[];
-  if(withHeader){
-    rows.push([{v:t("rTitle"),s:1}]);
-    if(S.pr.date!==false)rows.push([{v:t("rDate")},{v:todayStr()}]);
-    if(S.pr.note)rows.push([{v:t("prNote")},{v:S.pr.note}]);
-    rows.push([]);
-  }
   rows.push(cols.map(function(c){return {v:c.t+(c.u?" ("+c.u+")":""),s:2}}));
   var band=false;
   (S.rooms||[]).forEach(function(r,i){
@@ -3409,11 +3397,9 @@ function renderSheet(){
     h='<div class="mtitle">'+esc(isX?t("pExcel"):(PR.type==="pdf"?t("pPdf"):t("pWord")))+'</div>'
       +'<div class="msub">'+esc(isX?t("pSubShapeX"):t("pSubShapeP"))+'</div><div class="opt-btns">';
     if(isX){
-      h+=prOpt("mode-sheet",t("pAsIs"),t("pAsIsSub"),false)
-        +prOpt("mode-report",t("pCustom"),t("pCustomSubX"),false);
+      h+=prOpt("mode-sheet",t("pAsIs"),t("pAsIsSub"),false);
     }else{
-      h+=prOpt("mode-report",t("pCustom"),t("pCustomSubP"),false)
-        +prOpt("mode-sheet",t("pSheetLike"),t("pSheetLikeSub"),false);
+      h+=prOpt("mode-sheet",t("pSheetLike"),t("pSheetLikeSub"),false);
     }
     h+='</div><div class="mrow-col"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button></div>';
   }else if(PR.step==="colors"){
@@ -3448,15 +3434,9 @@ function renderSheet(){
       +'<button class="btn b-ghost" type="button" data-act="showall">'+esc(t("pShowAll"))+'</button>'
       +'<button class="btn b-main" type="button" data-act="go">'+esc(t("pNext"))+'</button></div>';
   }else if(PR.step==="card"){
-    var isCustom=((S.pr.cardMode||"normal")==="custom");
-    h='<div class="mtitle">'+esc(t("pCard"))+'</div><div class="msub">'+esc(t("pCardSub2"))+'</div><div class="opt-btns">'
-      +'<button class="opt-btn'+(isCustom?"":" sel")+'" type="button" data-card="normal"><span class="icon-tile tile-indigo" aria-hidden="true">'+prIcon("card")+'</span><span>'+esc(t("cardNormal"))+'<small>'+esc(t("cardNormalSub"))+'</small></span></button>'
-      +'<button class="opt-btn'+(isCustom?" sel":"")+'" type="button" data-card="custom"><span class="icon-tile tile-indigo" aria-hidden="true">'+prIcon("card")+'</span><span>'+esc(t("cardCustom"))+'<small>'+esc(t("cardCustomSub"))+'</small></span></button>'
+    h='<div class="mtitle">'+esc(t("pCard"))+'</div><div class="opt-btns">'
+      +'<button class="opt-btn sel" type="button"><span class="icon-tile tile-indigo" aria-hidden="true">'+prIcon("card")+'</span><span>'+esc(t("cardNormal"))+'<small>'+esc(t("cardNormalSub"))+'</small></span></button>'
       +'</div>';
-    if(isCustom){
-      h+='<div style="margin-top:12px"><input class="ntxt pr-note" id="cardName" type="text" maxlength="40" placeholder="'+esc(t("cardNamePh"))+'" value="'+esc(S.pr.cardName||"")+'">'
-        +'<input class="ntxt pr-note" id="cardNote" type="text" maxlength="60" placeholder="'+esc(t("cardNotePh"))+'" value="'+esc(S.pr.cardNote||"")+'"></div>';
-    }
     h+='<div class="pr-chks"><label class="pr-chk"><input type="checkbox" id="cardDate"'+(S.pr.cardDate!==false?" checked":"")+'><span>'+esc(t("cardDateLbl"))+'</span></label>'
       +'<label class="pr-chk"><input type="checkbox" id="cardTime"'+(S.pr.cardTime?" checked":"")+'><span>'+esc(t("cardTimeLbl"))+'</span></label></div>'
       +'<div class="mrow"><button class="btn b-ghost" type="button" data-act="back">'+esc(t("pBack"))+'</button>'
@@ -3478,9 +3458,6 @@ function renderSheet(){
   Array.prototype.forEach.call(c.querySelectorAll("[data-color]"),function(b){
     b.onclick=function(){S.pr.colorMode=b.getAttribute("data-color");C.save();renderSheet();};
   });
-  Array.prototype.forEach.call(c.querySelectorAll("[data-card]"),function(b){
-    b.onclick=function(){S.pr.cardMode=b.getAttribute("data-card");C.save();renderSheet();};
-  });
   Array.prototype.forEach.call(c.querySelectorAll("[data-col]"),function(b){
     b.onchange=function(){
       S.pr.hide=S.pr.hide||{};
@@ -3495,8 +3472,6 @@ function renderSheet(){
   });
   var lf=$("#logoFile");if(lf)lf.onchange=handleLogo;
   var lbf=$("#logoBarFile");if(lbf)lbf.onchange=handleLogo;
-  var cn=$("#cardName");if(cn)cn.oninput=function(){S.pr.cardName=cn.value;C.save();};
-  var ct=$("#cardNote");if(ct)ct.oninput=function(){S.pr.cardNote=ct.value;C.save();};
   var cd=$("#cardDate");if(cd)cd.onchange=function(){S.pr.cardDate=cd.checked;C.save();};
   var ctm=$("#cardTime");if(ctm)ctm.onchange=function(){S.pr.cardTime=ctm.checked;C.save();};
 }
@@ -3504,7 +3479,7 @@ function prAct(act){
   if(act==="back"){
     if(PR.step==="shape"||PR.step==="card")PR.step="type";
     else if(PR.step==="colors")PR.step="shape";
-    else if(PR.step==="cols")PR.step=(PR.mode==="report")?"colors":"shape";
+    else if(PR.step==="cols")PR.step="colors";
     else if(PR.step==="logo")PR.step="colors";
     renderSheet();return;
   }
@@ -3514,10 +3489,8 @@ function prAct(act){
     if(act==="card"){PR.step="card";renderSheet();return;}
     PR.step="shape";renderSheet();return;
   }
-  if(act==="mode-sheet"||act==="mode-report"){
-    PR.mode=(act==="mode-report")?"report":"sheet";
-    if(PR.mode==="report"){PR.step="colors";renderSheet();return;}
-    PR.step="cols";renderSheet();return;
+  if(act==="mode-sheet"){
+    PR.step="colors";renderSheet();return;
   }
   if(act==="next"){
     if(PR.step==="colors"){PR.step="cols";renderSheet();return;}
@@ -3537,7 +3510,7 @@ function prRun(){
   closeX();
   if(PR.type==="pdf")doPdf();
   else if(PR.type==="word")doWord();
-  else doExcel(PR.mode==="report");
+  else doExcel(false);
 }
 function buildPrint(){
   var p=$("#printSheet"),cols=prShow();
@@ -3683,12 +3656,11 @@ function cardMeta(){
   var stamp="";
   if(p.cardDate!==false)stamp=dateStr;
   if(p.cardTime)stamp=stamp?stamp+"   ·   "+timeStr:timeStr;
-  return {mode:(p.cardMode||"normal"),name:String(p.cardName||"").trim(),note:String(p.cardNote||"").trim(),stamp:stamp};
+  return {stamp:stamp};
 }
 /* ---------- PNG card: design-1 layout, navy theme ---------- */
 var CT={
- single: {logoY:46,logoH:88,hr:150,ttl:204,meta:257,hero:369,capT:403,capH:67,cardsT:494,cardsH:109,date:72,heroSize:86,capSize:23,lb:532,val:576},
- singleC:{logoY:40,logoH:80,hr:136,ttl:186,meta:234,hero:334,capT:366,capH:62,cardsT:436,cardsH:96,date:64,heroSize:78,capSize:22,lb:472,val:512,name:560,note:596}
+ single: {logoY:46,logoH:88,hr:150,ttl:204,meta:257,hero:369,capT:403,capH:67,cardsT:494,cardsH:109,date:72,heroSize:86,capSize:23,lb:532,val:576}
 };
 function cHex2rgb(h){h=String(h||"#000000").replace("#","");if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var n=parseInt(h,16);if(isNaN(n))n=0;return [(n>>16)&255,(n>>8)&255,n&255];}
 function cMix(h,to,p){var c=cHex2rgb(h),d=cHex2rgb(to);return "rgb("+Math.round(c[0]*(1-p)+d[0]*p)+","+Math.round(c[1]*(1-p)+d[1]*p)+","+Math.round(c[2]*(1-p)+d[2]*p)+")";}
@@ -3783,7 +3755,7 @@ function paintCard(cv,img){
   var W=1200,H=630,x=cv.getContext("2d"),ar=C.AR(),pad=70;
   var FAM='Cairo,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif';
   var r=resultLine(),avg=r.avg,meta=cardMeta();
-  var cu=(meta.mode==="custom"),L=cu?CT.singleC:CT.single,T=cardTheme();
+  var L=CT.single,T=cardTheme();
   var LR=ar?"rtl":"ltr";
   x.setTransform(1,0,0,1,0,0);
   cardBg(x,W,H,T);
@@ -3837,18 +3809,6 @@ function paintCard(cv,img){
     cardFit(x,cells[ci].v,cw2-36,22,13,"700",FAM);
     x.fillStyle=T.ink;x.direction=/^[0-9]/.test(cells[ci].v)?"ltr":LR;
     x.fillText(cells[ci].v,ccx,L.val);
-  }
-  if(cu){
-    if(meta.name){
-      x.direction=LR;x.textAlign="center";x.fillStyle=T.ink;
-      cardFit(x,meta.name,W-pad*2,26,15,"700",FAM);
-      x.fillText(meta.name,W/2,L.name);
-    }
-    if(meta.note){
-      x.direction=LR;x.textAlign="center";x.fillStyle=T.mute;
-      cardFit(x,meta.note,W-pad*2,20,13,"400",FAM);
-      x.fillText(meta.note,W/2,L.note);
-    }
   }
   cv.toBlob(function(b){download(b,"cooling-load-"+todayStr()+".png")},"image/png");
 }
