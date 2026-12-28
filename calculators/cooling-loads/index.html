@@ -529,6 +529,8 @@ html[data-theme="dark"] .ask-bg{background:rgba(0,0,0,.55)}
 .sheet .close svg{width:15px;height:15px;display:block}
 .sheet .close:hover{background:var(--red);color:#fff}
 .sheet .close:active{transform:scale(.92)}
+.sheet.vid{max-width:min(760px,96vw)}
+.sheet-vid{display:block;width:100%;max-height:62vh;border-radius:14px;background:#000;margin:0 0 6px}
 .sheet.x{width:min(420px,92vw)}
 #xsheet{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,calc(-50% + 18px)) scale(.97);opacity:0;
   border-radius:20px;max-height:88vh;padding:20px 18px}
@@ -1632,7 +1634,7 @@ var T27NOTE = {
 "use strict";
 var $=function(s){return document.querySelector(s)};
 var K_UA=10.7639, TON=12000, KW=3412.142;
-var VIDEO_URL="";   /* ضع رابط فيديو الشرح هنا — الزرار جاهز */
+var VIDEO_URL="usage-guide.mp4";   /* فيديو الشرح من نفس الفولدر */
 
 var L={
 ar:{
@@ -2137,8 +2139,18 @@ $("#themeBtn").onclick=function(){S.theme=S.theme==="dark"?"light":"dark";save()
 $("#backBtn").onclick=function(){if(history.length>1)history.back();else location.href="../../index.html";};
 $("#homeBtn").onclick=function(){location.href="../../index.html";};
 $("#videoBtn").onclick=function(){
-  if(VIDEO_URL){window.open(VIDEO_URL,"_blank","noopener");return;}
+  var v=$("#sheetVid");
+  if(VIDEO_URL&&!v){
+    v=document.createElement("video");
+    v.id="sheetVid";v.className="sheet-vid";
+    v.controls=true;v.setAttribute("controls","");v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");
+    v.preload="metadata";v.src=VIDEO_URL;
+    $("#sheet").classList.add("vid");
+    $("#sheet").insertBefore(v,$("#sheetBody"));
+    $("#sheetBody").style.display="none";
+  }
   $("#sheetBg").classList.add("on");$("#sheet").classList.add("on");
+  if(v){try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
 };
 $("#refreshBtn").onclick=function(){
   var b=this;b.classList.add("spin");
@@ -2148,7 +2160,7 @@ $("#refreshBtn").onclick=function(){
   });}else location.reload();
   setTimeout(function(){b.classList.remove("spin");},1200);
 };
-function closeSheet(){$("#sheetBg").classList.remove("on");$("#sheet").classList.remove("on");}
+function closeSheet(){$("#sheetBg").classList.remove("on");$("#sheet").classList.remove("on");var v=$("#sheetVid");if(v){try{v.pause();}catch(e){}}}
 $("#sheetBg").onclick=closeSheet;$("#sheetClose").onclick=closeSheet;
 
 var deferred=null;
